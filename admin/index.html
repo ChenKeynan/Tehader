@@ -460,9 +460,11 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cph { display: flex; gap: 8px; align-items: center; }
 .cpname { flex: 1; min-width: 0; font-weight: 700; }
 .cpr .pdel, .cdl .pdel { flex: none; background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
+.cdl .pdel { padding: 2px 3px; }
 .cpf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .cpf select.cpin, .cdl select.cpin:not(.cdp), .cprow select.cpin { width: 70px; flex: none; padding: 0 4px; }
-.cdl select.cpin:not(.cdp) { width: auto; min-width: 70px; max-width: 150px; }
+.cdl select.cpin:not(.cdp) { width: 64px; min-width: 0; max-width: 64px; padding: 0 2px; }
+.cdl .cpw { width: 52px !important; }
 .cpw { position: relative; display: inline-block; flex: none; }
 .cpw .cpin { width: 100%; }
 .cpw i { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); pointer-events: none; font-size: .85rem; }
@@ -475,10 +477,17 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cport .chip { flex: 1; padding: 6px 4px; }
 .cdbox { padding: 10px 8px; }
 .cdl { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .9rem; }
-.cdl .cdp { flex: 100 1 auto; min-width: 70px; max-width: 100%; padding: 0 6px; }   /* רוחב לפי אורך השם; גדל לפי המקום הפנוי */
-.cdl .cdr { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; }
+.cdl .cdp { flex: 100 1 auto; min-width: 60px; max-width: 100%; padding: 0 6px; }   /* רוחב לפי אורך השם; גדל לפי המקום הפנוי */
+.cdl .cdr { display: flex; align-items: center; gap: 3px; flex: 1 1 auto; }
+/* תיבות הפרודוקט (כמות, יחידה, מחיר, פחת) בשורה אחת בדיוק לפי רוחב שם הפרודוקט, בלי לחרוג */
+.cpf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px; }
+.cpf .cpw { display: block; width: 100% !important; }
+.cpf select.cpin { width: 100%; padding: 0 2px; }
+.cpf .cpin { font-size: .85rem; padding-inline: 4px; }
+.cpf .cpw:has(i) .cpin { padding-left: 15px; }
+.cpf .cpw i { left: 4px; font-size: .75rem; }
 .cdl .cdc { margin-inline-start: auto; }
-.cdl .uinfo { flex: none; background: none; border: 0; color: var(--muted); font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.cdl .uinfo { flex: none; background: none; border: 0; color: var(--muted); font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 2px 1px; }
 .cdl .uinfo[aria-expanded="true"] { color: var(--ink); }
 .cdl .uinfop { flex: 1 1 100%; background: var(--orange-soft); border-radius: 8px; padding: 8px 10px; font-size: .85rem; line-height: 1.7; text-align: right; }
 .cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
@@ -1602,8 +1611,8 @@ section.rcat .rc { text-align: right; }
     }).join('');
     h += '<div class="rc cdbox">' + (d.lines || []).map(function (l, i) {
       var p = cProd(l.p), f = p ? cFam(p.unit) : null, keys = p ? Object.keys(f) : C_LINE_UNITS, u = keys.indexOf(l.u) >= 0 ? l.u : keys[0];
-      var nl = Math.max(8, String(p ? p.name : '').length);   // רוחב השם שנבחר: אם הכל נכנס בשורה אחת הוא נשאר בה, אחרת הפקדים יורדים לשורה חדשה
-      return '<div class="cdl"><select class="cpin cdp" style="flex-basis:calc(' + nl + 'ch + 42px)" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + (l.p || '') + '"', 'value="' + (l.p || '') + '" selected') + '</select><span class="cdr">' +
+      var nl = Math.max(4, String(p ? p.name : '').length);   // רוחב השם שנבחר: אם הכל נכנס בשורה אחת הוא נשאר בה, אחרת הפקדים יורדים לשורה חדשה
+      return '<div class="cdl"><select class="cpin cdp" style="flex-basis:calc(' + nl + 'ch + 30px)" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + (l.p || '') + '"', 'value="' + (l.p || '') + '" selected') + '</select><span class="cdr">' +
         cField('data-dl="' + i + '" data-f="q" aria-label="כמות"', cRnd((Number(l.q) || 0) * sc), '', '', 58) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידת מידה"', keys, u) +
         '<button type="button" class="uinfo" data-uinfo="' + i + '" aria-label="מידע על יחידות מידה" aria-expanded="' + (cUinfo === i) + '">ⓘ</button>' +
         '<span class="cdc">' + money2(cLineCost(l) * sc) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
