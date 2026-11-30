@@ -449,25 +449,35 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .cnote input:focus { outline: none; border-bottom-width: 2.5px; }
 /* עלויות */
 .cbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
-.cpin { font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; box-sizing: border-box; }
-.cpr { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: start; background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 75%, transparent); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; text-align: right; }
-.cpr .pi { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: var(--orange-soft); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-.cpimg { cursor: pointer; display: block; }
-.cpm { min-width: 0; }
-.cpt { display: flex; gap: 6px; align-items: center; }
+.cpin { font: inherit; font-size: .9rem; height: 32px; box-sizing: border-box; padding: 0 8px; line-height: 1.2; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
+.cpin[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.cpin[type=number]::-webkit-inner-spin-button, .cpin[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.cpr { background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 75%, transparent); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; text-align: right; }
+.cpr .pi { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: var(--orange-soft); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.cpimg { cursor: pointer; display: block; flex: none; }
+.cph { display: flex; gap: 8px; align-items: center; }
 .cpname { flex: 1; min-width: 0; font-weight: 700; }
-.cpf { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 6px; font-size: .85rem; }
-.cpf select.cpin, .cprow select.cpin { width: auto !important; flex: none; }
-.cpf > span { white-space: nowrap; }
-.cpu { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+.cpr .pdel, .cdl .pdel { flex: none; background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
+.cpf { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; margin-top: 8px; }
+.cpf select.cpin, .cdl select.cpin:not(.cdp), .cprow select.cpin { width: 70px; flex: none; padding: 0 4px; }
+.cpw { position: relative; display: inline-block; flex: none; }
+.cpw .cpin { width: 100%; }
+.cpw i { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); pointer-events: none; font-size: .85rem; }
+.cpw:has(i) .cpin { padding-left: 22px; }
+.cpu { font-size: calc(.8rem + 2pt); color: var(--muted); margin-top: 8px; }
 .cprow { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: .92rem; }
 .cprow > span:first-child { flex: 1; min-width: 0; }
-.cdl .cdp { width: 100%; }
-.cdc { margin-inline-start: auto; white-space: nowrap; }
+.cdname { width: 100%; font-weight: 800; font-size: calc(1rem + 1pt); height: 38px; }
+.cport { display: flex; gap: 8px; margin: 4px 0; }
+.cport .chip { flex: 1; padding: 6px 4px; }
+.cdbox { padding: 10px 8px; }
+.cdl { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; margin: 0 0 8px; font-size: .9rem; }
+.cdl .cdp { flex: 1; min-width: 0; width: auto; padding: 0 4px; }
+.cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
 .stm .stmr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .stm .stmr:first-of-type { border-top: 0; }
 .stm .stmr.tot { font-weight: 800; border-top: 2px solid var(--line); }
-.stm b.neg, .cp-neg, b.neg { color: #b3261e; }
+b.neg { color: #b3261e; }
 b.pos { color: #1f6b3a; }
 /* אזור צור קשר בתחתית האתר */
 .sitefoot { background: #1c1c1a; color: #e9e4d8; text-align: center; font-family: 'Heebo', sans-serif; padding: 46px 20px calc(116px + env(safe-area-inset-bottom)); margin: 34px 0 -96px; }
@@ -1454,7 +1464,8 @@ section.rcat .rc { text-align: right; }
   }
   function bomSave() { return store.saveBom({ items: BOM }); }
   // ---- עלויות: פרודוקטים, הרכב מנות, רווח גולמי / תפעולי / נקי. משותף לבעלים (settings/costs). ----
-  var C_WGT = { 'גרם': 1, 'ק"ג': 1000 }, C_VOL = { 'מ"ל': 1, 'כפית': 5, 'כף': 15, 'כוס': 250, 'ליטר': 1000 }, C_CNT = { 'יחידה': 1 };
+  var C_WGT = { 'גרם': 1, 'ק"ג': 1000, 'מ"ל': 1, 'כפית': 5, 'כף': 10, 'קורט': 2 }, C_CNT = { 'יחידה': 1 };   // מ"ל נחשב כגרם
+  var C_UL = { 'גרם': "גר'" };
   var C_UNITS = ['יחידה', 'גרם', 'ק"ג', 'ליטר'];
   var C_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   var C_PACKS = ['קופסת 250', 'קופסת 500', 'קופסת ליטר'];
@@ -1472,6 +1483,14 @@ section.rcat .rc { text-align: right; }
       c.pk = {}; if (pack) C_PACKS.forEach(function (n) { c.pk[n] = pack; });
     }
     c.dish = c.dish || {}; c.pk = c.pk || {};
+    Object.keys(c.dish).forEach(function (id) {   // כל הכמויות נשמרות לפי 250 גר' (או ליחידה אחת); יחידות מידה ישנות מומרות
+      var d = c.dish[id], it = findItem(id); d.lines = d.lines || []; if (!it) return;
+      var tgt = cMode(it) === 'g' ? 250 : 1, y = Number(d.yield) || tgt, k = tgt / y;
+      d.lines.forEach(function (l) {
+        l.q = (Number(l.q) || 0) * k;
+        if (l.u === 'כוס') { l.u = 'מ"ל'; l.q *= 250; } else if (l.u === 'ליטר') l.u = 'ק"ג';
+      }); d.yield = tgt;
+    });
     if (!c.opex) c.opex = ['שכירות', 'חשמל', 'מים', 'גז', 'פרסום ושיווק', 'אינטרנט וטלפון', 'ביטוח', 'תחזוקה'].map(function (n) { return { n: n, v: 0 }; });
     if (!c.below) c.below = ['ריבית', 'פחת ציוד'].map(function (n) { return { n: n, v: 0 }; });
     return c;
@@ -1481,20 +1500,23 @@ section.rcat .rc { text-align: right; }
   function costsSave() { return store.saveCosts(COSTS); }
   function money2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
   function optGrams(o) { return /ליטר/.test(o.n) ? 1000 : (/250/.test(o.n) ? 250 : (/500/.test(o.n) ? 500 : 0)); }
-  function cFam(u) { return u === 'ליטר' ? C_VOL : (u === 'יחידה' ? C_CNT : C_WGT); }
+  function cFam(u) { return u === 'יחידה' ? C_CNT : C_WGT; }
+  var cPort = 250;   // אחת משלוש המנות (250/500/1000 גר') שמוצגת ונערכת; הנתונים נשמרים לפי 250 גר'
+  function cScale(it) { return cMode(it) === 'g' ? cPort / 250 : 1; }
+  function cRnd(x) { return Number((Number(x) || 0).toFixed(3)); }
   function cProd(id) { for (var i = 0; i < COSTS.prods.length; i++) if (COSTS.prods[i].id === id) return COSTS.prods[i]; return null; }
   // מחיר לגרם / למ"ל / ליחידה (כולל פחת)
   function cBase(p) { var q = Number(p.qty) || 0, pr = Number(p.price) || 0, w = Math.min(Number(p.waste) || 0, 95), bf = (p.unit === 'ק"ג' || p.unit === 'ליטר') ? 1000 : 1; return q > 0 ? pr / (q * bf) / (1 - w / 100) : 0; }
   function cLineCost(l) { var p = cProd(l.p); if (!p) return 0; var f = cFam(p.unit), u = f[l.u] ? l.u : Object.keys(f)[0]; return (Number(l.q) || 0) * f[u] * cBase(p); }
   function cDishCost(id) { var d = COSTS.dish[id]; return d ? (d.lines || []).reduce(function (s, l) { return s + cLineCost(l); }, 0) : 0; }
-  function cD(id) { return COSTS.dish[id] || (COSTS.dish[id] = { yield: 0, lines: [] }); }
+  function cD(id) { var it = findItem(id); return COSTS.dish[id] || (COSTS.dish[id] = { yield: it && cMode(it) === 'g' ? 250 : 1, lines: [] }); }
   function cMode(it) { return (it.opts || []).some(function (o) { return optGrams(o) > 0; }) ? 'g' : 'u'; }
   function cAllItems() { var a = []; MENU.forEach(function (c) { c.items.forEach(function (it) { a.push({ it: it, cat: c.name }); }); }); return a; }
   function cPack(n) { return Number(COSTS.pk[n]) || 0; }
   // עלות רכיבים של מנה (קופסה באופציה, או יחידה); null אם אין הרכב או תפוקה
   function cIngr(it, opt) {
-    var d = COSTS.dish[it.id], y = d ? Number(d.yield) || 0 : 0; if (!d || !(d.lines || []).length || y <= 0) return null;
-    var tot = cDishCost(it.id); return cMode(it) === 'g' ? tot / y * (opt ? optGrams(opt) : 0) : tot / y;
+    var d = COSTS.dish[it.id]; if (!d || !(d.lines || []).length) return null;
+    var tot = cDishCost(it.id); return cMode(it) === 'g' ? tot / 250 * (opt ? optGrams(opt) : 0) : tot;
   }
   function cMonthKey(ms) { var d = new Date(ms); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
   function cMonthLbl(k) { var p = k.split('-'); return C_MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
@@ -1524,16 +1546,17 @@ section.rcat .rc { text-align: right; }
     img.onerror = function () { URL.revokeObjectURL(url); cb(''); }; img.src = url;
   }
   function cNum(attr, v, w) { return '<input type="number" class="cpin" min="0" step="any" inputmode="decimal" ' + attr + ' value="' + esc(v == null || v === 0 ? (v === 0 ? '0' : '') : v) + '" style="width:' + (w || 76) + 'px">'; }
-  function cSel(attr, opts, cur) { return '<select class="cpin" ' + attr + '>' + opts.map(function (u) { return '<option' + (u === cur ? ' selected' : '') + '>' + esc(u) + '</option>'; }).join('') + '</select>'; }
-  function cUnitTxt(u) { return u === 'גרם' ? "גר'" : u; }
+  // שדה מספר עם סימן בתוך התיבה (₪ / %) וללא תווית
+  function cField(attr, v, ph, suf, w) { return '<span class="cpw" style="width:' + w + 'px"><input type="number" class="cpin" min="0" step="any" inputmode="decimal" ' + attr + ' placeholder="' + esc(ph || '') + '" value="' + esc(v ? v : '') + '">' + (suf ? '<i>' + suf + '</i>' : '') + '</span>'; }
+  function cSel(attr, opts, cur) { return '<select class="cpin" ' + attr + '>' + opts.map(function (u) { return '<option value="' + esc(u) + '"' + (u === cur ? ' selected' : '') + '>' + esc(C_UL[u] || u) + '</option>'; }).join('') + '</select>'; }
   // ----- פרודוקטים -----
   function cpRow(p) {
-    var src = p.img || pnPic(p.name), f = cFam(p.unit), per = cBase(p), pu = p.unit === 'יחידה' ? 'ליחידה' : (p.unit === 'ליטר' ? 'ל-100 מ"ל' : 'ל-100 גרם');
-    var im = '<label class="cpimg" title="לחץ להחלפת תמונה">' + (src ? '<img class="pi" alt="" src="' + esc(src) + '" onerror="var d=document.createElement(\'span\');d.className=\'pi\';d.textContent=\'📦\';this.replaceWith(d)">' : '<span class="pi" aria-hidden="true">📦</span>') + '<input type="file" accept="image/*" data-cpimg="' + esc(p.id) + '" hidden></label>';
-    return '<div class="cpr">' + im + '<div class="cpm"><div class="cpt"><input type="text" class="cpin cpname" maxlength="40" data-cp="' + esc(p.id) + '" data-f="name" value="' + esc(p.name) + '" aria-label="שם"><button type="button" class="pdel" data-cpdel="' + esc(p.id) + '" aria-label="מחק פרודוקט">✕</button></div>' +
-      '<div class="cpf"><span>כמות</span>' + cNum('data-cp="' + esc(p.id) + '" data-f="qty" aria-label="כמות באריזה"', p.qty, 64) + cSel('data-cp="' + esc(p.id) + '" data-f="unit" aria-label="יחידה"', C_UNITS, p.unit) +
-      '<span>מחיר ₪</span>' + cNum('data-cp="' + esc(p.id) + '" data-f="price" aria-label="מחיר"', p.price, 70) + '<span>פחת %</span>' + cNum('data-cp="' + esc(p.id) + '" data-f="waste" aria-label="פחת"', p.waste || 0, 52) + '</div>' +
-      '<div class="cpu">עלות ' + pu + ': <b>' + money2(per * (p.unit === 'יחידה' ? 1 : 100)) + ' ₪</b></div></div></div>';
+    var src = p.img || pnPic(p.name), per = cBase(p), pu = p.unit === 'יחידה' ? 'ליחידה' : (p.unit === 'ליטר' ? 'ל-100 מ"ל' : "ל-100 גר'"), id = esc(p.id);
+    var im = '<label class="cpimg" title="לחץ להחלפת תמונה">' + (src ? '<img class="pi" alt="" src="' + esc(src) + '" onerror="var d=document.createElement(\'span\');d.className=\'pi\';d.textContent=\'📦\';this.replaceWith(d)">' : '<span class="pi" aria-hidden="true">📦</span>') + '<input type="file" accept="image/*" data-cpimg="' + id + '" hidden></label>';
+    return '<div class="cpr"><div class="cph">' + im + '<input type="text" class="cpin cpname" maxlength="40" data-cp="' + id + '" data-f="name" value="' + esc(p.name) + '" aria-label="שם"><button type="button" class="pdel" data-cpdel="' + id + '" aria-label="מחק פרודוקט">✕</button></div>' +
+      '<div class="cpf">' + cField('data-cp="' + id + '" data-f="qty" aria-label="כמות באריזה"', p.qty, 'כמות', '', 62) + cSel('data-cp="' + id + '" data-f="unit" aria-label="יחידת מידה"', C_UNITS, p.unit) +
+      cField('data-cp="' + id + '" data-f="price" aria-label="מחיר"', p.price, '', '₪', 82) + cField('data-cp="' + id + '" data-f="waste" aria-label="פחת"', p.waste || 0, 'פחת', '%', 66) + '</div>' +
+      '<div class="cpu">עלות ' + pu + ': <b>' + money2(per * (p.unit === 'יחידה' ? 1 : 100)) + ' ₪</b></div></div>';
   }
   function cProdsHtml() {
     var h = '<div class="cbar"><button type="button" class="btn alt" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
@@ -1550,31 +1573,30 @@ section.rcat .rc { text-align: right; }
     return h;
   }
   // ----- הרכב מנות -----
+  var C_LINE_UNITS = ['גרם', 'ק"ג', 'יחידה', 'מ"ל', 'כפית', 'כף', 'קורט'];
   function cDishHtml() {
     var all = cAllItems(); if (!cDish || !findItem(cDish)) cDish = all[0].it.id;
-    var it = findItem(cDish), d = COSTS.dish[cDish] || { yield: 0, lines: [] }, mode = cMode(it), groups = {}, h = '';
+    var it = findItem(cDish), d = COSTS.dish[cDish] || { lines: [] }, mode = cMode(it), sc = cScale(it), groups = {}, h = '';
     all.forEach(function (x) { (groups[x.cat] = groups[x.cat] || []).push(x.it); });
-    h += '<section class="rcat"><h2>הרכב מנות</h2><label class="field" style="text-align:right"><span>מנה</span><select id="cdsel" class="cpin" style="width:100%">' + Object.keys(groups).map(function (g) {
+    h += '<section class="rcat"><h2>הרכב מנות</h2><label class="field" style="text-align:right"><span>מנה</span><select id="cdsel" class="cpin cdname">' + Object.keys(groups).map(function (g) {
       return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (x) { var has = COSTS.dish[x.id] && (COSTS.dish[x.id].lines || []).length; return '<option value="' + x.id + '"' + (x.id === cDish ? ' selected' : '') + '>' + esc(x.name) + (has ? ' ✓' : '') + '</option>'; }).join('') + '</optgroup>';
     }).join('') + '</select></label>';
     if (!COSTS.prods.length) return h + '<p class="meta">הוסף קודם פרודוקטים בלשונית "פרודוקטים".</p></section>';
-    h += '<label class="field" style="text-align:right"><span>' + (mode === 'g' ? "תפוקת המנה: כמה גרם יוצאים מהמתכון שלמטה" : 'תפוקת המנה: כמה יחידות יוצאות מהמתכון שלמטה') + '</span>' + cNum('id="cdy" aria-label="תפוקה"', d.yield || '', 110) + ' <span>' + (mode === 'g' ? "גר'" : 'יחידות') + '</span></label>';
-    h += '<p class="meta" style="text-align:right;margin:4px 0 8px">רכיבי המתכון (העלות נגזרת מהמחיר בפרודוקטים):</p>';
-    var opts = '<option value="">בחר פרודוקט</option>' + PN_CATS.concat([['', 'אחר']]).map(function (c) {
+    if (mode === 'g') h += '<div class="cport" role="group" aria-label="גודל מנה">' + [250, 500, 1000].map(function (g) { return '<button type="button" class="chip" data-cport="' + g + '"' + (g === cPort ? ' aria-current="true"' : '') + '>' + g + " גר'</button>"; }).join('') + '</div><p class="meta" style="text-align:right;margin:2px 0 8px">שינוי כמות באחת המנות מעדכן אוטומטית את כולן.</p>';
+    else h += '<p class="meta" style="text-align:right;margin:2px 0 8px">הרכב ליחידה אחת.</p>';
+    var opts = '<option value="">בחר רכיב</option>' + PN_CATS.concat([['', 'אחר']]).map(function (c) {
       var a = COSTS.prods.filter(function (p) { return c[0] ? p.cat === c[0] : !PN_CATS.some(function (k) { return k[0] === p.cat; }); }); if (!a.length) return '';
       return '<optgroup label="' + c[1] + '">' + a.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name || '—') + '</option>'; }).join('') + '</optgroup>';
     }).join('');
-    h += (d.lines || []).map(function (l, i) {
-      var p = cProd(l.p), f = p ? cFam(p.unit) : C_CNT, u = f[l.u] ? l.u : Object.keys(f)[0];
-      return '<div class="rc cdl"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="פרודוקט">' + opts.replace('value="' + (l.p || '') + '"', 'value="' + (l.p || '') + '" selected') + '</select>' +
-        '<div class="cpf">' + cNum('data-dl="' + i + '" data-f="q" aria-label="כמות"', l.q, 76) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידה"', Object.keys(f), u) + '<span class="cdc"><b>' + money2(cLineCost(l)) + '</b> ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></div></div>';
-    }).join('');
-    h += '<button type="button" class="btn alt" id="dlnew">➕ רכיב</button>';
-    var tot = cDishCost(cDish), y = Number(d.yield) || 0;
-    h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים למתכון: ' + money2(tot) + ' ₪</b>';
-    if (!y) h += '<p class="meta" style="margin:6px 0 0">הזן תפוקה כדי לחשב עלות למנה.</p>';
-    else if (mode === 'g') { h += '<p class="meta" style="margin:6px 0 0">עלות ל-100 גרם: <b>' + money2(tot / y * 100) + ' ₪</b></p>'; (it.opts || []).forEach(function (o) { h += '<p class="meta" style="margin:4px 0 0">' + esc(o.n) + ': רכיבים <b>' + money2(tot / y * optGrams(o)) + ' ₪</b></p>'; }); }
-    else h += '<p class="meta" style="margin:6px 0 0">עלות ליחידה: <b>' + money2(tot / y) + ' ₪</b></p>';
+    h += '<div class="rc cdbox">' + (d.lines || []).map(function (l, i) {
+      var p = cProd(l.p), f = p ? cFam(p.unit) : null, keys = p ? Object.keys(f) : C_LINE_UNITS, u = keys.indexOf(l.u) >= 0 ? l.u : keys[0];
+      return '<div class="cdl"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + (l.p || '') + '"', 'value="' + (l.p || '') + '" selected') + '</select>' +
+        cField('data-dl="' + i + '" data-f="q" aria-label="כמות"', cRnd((Number(l.q) || 0) * sc), '', '', 58) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידת מידה"', keys, u) +
+        '<span class="cdc">' + money2(cLineCost(l) * sc) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></div>';
+    }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
+    var tot = cDishCost(cDish);
+    h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים' + (mode === 'g' ? ' ל-' + cPort + " גר'" : ' ליחידה') + ': ' + money2(tot * sc) + ' ₪</b>';
+    if (mode === 'g') { h += '<p class="meta" style="margin:6px 0 0">עלות ל-100 גרם: <b>' + money2(tot / 250 * 100) + ' ₪</b></p>'; (it.opts || []).forEach(function (o) { h += '<p class="meta" style="margin:4px 0 0">' + esc(o.n) + ': רכיבים <b>' + money2(tot / 250 * optGrams(o)) + ' ₪</b></p>'; }); }
     return h + '</div></section>';
   }
   // ----- רווח גולמי -----
@@ -1772,6 +1794,7 @@ section.rcat .rc { text-align: right; }
     function costsClick(e) {
       var t = e.target, x; if (!t || !t.closest) return false;
       if ((x = t.closest('[data-ctab]'))) { cTab = x.dataset.ctab; paint(); return true; }
+      if ((x = t.closest('[data-cport]'))) { cPort = Number(x.dataset.cport) || 250; paint(); return true; }
       if ((x = t.closest('[data-ccat]'))) { cCat = x.dataset.ccat; paint(); return true; }
       if (t.id === 'cpadd') { cpForm = !cpForm; cpImg = ''; paint(); var nf = $('#cpname'); if (nf) nf.focus(); return true; }
       if (t.id === 'cpcancel') { cpForm = false; paint(); return true; }
@@ -1802,10 +1825,9 @@ section.rcat .rc { text-align: right; }
       if (d.cp != null) { p = cProd(d.cp); if (!p) return true; f = d.f; p[f] = f === 'name' ? String(t.value).trim().slice(0, 40) : (f === 'unit' ? t.value : Math.max(0, Number(t.value) || 0)); if (f === 'waste') p.waste = Math.min(95, p.waste); costsSave(); paint(); return true; }
       if (t.id === 'cmon') { cMonth = t.value; paint(); return true; }
       if (t.id === 'cdsel') { cDish = t.value; paint(); return true; }
-      if (t.id === 'cdy') { cD(cDish).yield = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
       if (d.dl != null) {
         l = cD(cDish).lines[Number(d.dl)]; if (!l) return true; f = d.f;
-        if (f === 'q') l.q = Math.max(0, Number(t.value) || 0); else { l[f] = t.value; if (f === 'p') { var pp = cProd(t.value); l.u = pp ? Object.keys(cFam(pp.unit))[0] : 'גרם'; } }
+        if (f === 'q') { var itd = findItem(cDish); l.q = Math.max(0, Number(t.value) || 0) / (itd ? cScale(itd) : 1); } else { l[f] = t.value; if (f === 'p') { var pp = cProd(t.value); l.u = pp && pp.unit === 'יחידה' ? 'יחידה' : 'גרם'; } }
         costsSave(); paint(); return true;
       }
       if (d.pk != null) { COSTS.pk[d.pk] = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
