@@ -475,8 +475,12 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cport .chip { flex: 1; padding: 6px 4px; }
 .cdbox { padding: 10px 8px; }
 .cdl { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .9rem; }
-.cdl .cdp { flex: 1 1 100%; min-width: 0; width: 100%; padding: 0 6px; }   /* שם הרכיב בשורה משלו, מוצג במלואו */
+.cdl .cdp { flex: 100 1 auto; min-width: 70px; max-width: 100%; padding: 0 6px; }   /* רוחב לפי אורך השם; גדל לפי המקום הפנוי */
+.cdl .cdr { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; }
 .cdl .cdc { margin-inline-start: auto; }
+.cdl .uinfo { flex: none; background: none; border: 0; color: var(--muted); font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.cdl .uinfo[aria-expanded="true"] { color: var(--ink); }
+.cdl .uinfop { flex: 1 1 100%; background: var(--orange-soft); border-radius: 8px; padding: 8px 10px; font-size: .85rem; line-height: 1.7; text-align: right; }
 .cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
 .stm .stmr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .stm .stmr:first-of-type { border-top: 0; }
@@ -1468,8 +1472,10 @@ section.rcat .rc { text-align: right; }
   }
   function bomSave() { return store.saveBom({ items: BOM }); }
   // ---- עלויות: פרודוקטים, הרכב מנות, רווח גולמי / תפעולי / נקי. משותף לבעלים (settings/costs). ----
-  var C_WGT = { 'גרם': 1, 'ק"ג': 1000, 'מ"ל': 1, 'כפית': 5, 'כף נוזל': 15, 'כף יבשה': 10, 'קורט': 0.5 }, C_CNT = { 'יחידה': 1 };   // מ"ל נחשב כגרם
-  var C_UL = { 'גרם': "גר'", 'כפית': 'כפית (5 מ"ל / 5 גר\')', 'כף נוזל': 'כף נוזל (15 מ"ל – מים/שמן)', 'כף יבשה': 'כף יבשה (10 גר\' – תבלינים יבשים)', 'קורט': 'קורט (0.5 גר\')' };
+  var C_WGT = { 'גרם': 1, 'מ"ל': 1, 'ק"ג': 1000 }, C_CNT = { 'יחידה': 1 };   // מ"ל נחשב כגרם
+  var C_UL = { 'גרם': "גר'" };
+  var cUinfo = -1;   // שורת הרכיב שבה פתוח מידע על יחידות המידה
+  var C_UINFO = '<div class="uinfop" role="note"><b>יחידות מידה</b><br>כפית = 5 מ"ל או 5 גר\'<br>כף נוזל = 15 מ"ל (מים / שמן)<br>כף יבשה = 10 גר\' (תבלינים יבשים)<br>קורט = 0.5 גר\'</div>';
   var C_UNITS = ['יחידה', 'גרם', 'ק"ג', 'ליטר'];
   var C_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   var C_PACKS = ['קופסת 250', 'קופסת 500', 'קופסת ליטר'];
@@ -1492,7 +1498,8 @@ section.rcat .rc { text-align: right; }
       var tgt = cMode(it) === 'g' ? 250 : 1, y = Number(d.yield) || tgt, k = tgt / y;
       d.lines.forEach(function (l) {
         l.q = (Number(l.q) || 0) * k;
-        if (l.u === 'כף') l.u = 'כף יבשה';
+        var SP = { 'כפית': [5, 'גרם'], 'כף': [10, 'גרם'], 'כף יבשה': [10, 'גרם'], 'כף נוזל': [15, 'מ"ל'], 'קורט': [0.5, 'גרם'] };   // יחידות ישנות מומרות לגרם / מ"ל
+        if (SP[l.u]) { l.q *= SP[l.u][0]; l.u = SP[l.u][1]; }
         if (l.u === 'כוס') { l.u = 'מ"ל'; l.q *= 250; } else if (l.u === 'ליטר') l.u = 'ק"ג';
       }); d.yield = tgt;
     });
@@ -1578,7 +1585,7 @@ section.rcat .rc { text-align: right; }
     return h;
   }
   // ----- הרכב מנות -----
-  var C_LINE_UNITS = ['גרם', 'ק"ג', 'יחידה', 'מ"ל', 'כפית', 'כף נוזל', 'כף יבשה', 'קורט'];
+  var C_LINE_UNITS = ['גרם', 'מ"ל', 'ק"ג', 'יחידה'];
   function cDishHtml() {
     var all = cAllItems(); if (!cDish || !findItem(cDish)) cDish = all[0].it.id;
     var it = findItem(cDish), d = COSTS.dish[cDish] || { lines: [] }, mode = cMode(it), sc = cScale(it), groups = {}, h = '';
@@ -1595,9 +1602,11 @@ section.rcat .rc { text-align: right; }
     }).join('');
     h += '<div class="rc cdbox">' + (d.lines || []).map(function (l, i) {
       var p = cProd(l.p), f = p ? cFam(p.unit) : null, keys = p ? Object.keys(f) : C_LINE_UNITS, u = keys.indexOf(l.u) >= 0 ? l.u : keys[0];
-      return '<div class="cdl"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + (l.p || '') + '"', 'value="' + (l.p || '') + '" selected') + '</select>' +
+      var nl = Math.max(8, String(p ? p.name : '').length);   // רוחב השם שנבחר: אם הכל נכנס בשורה אחת הוא נשאר בה, אחרת הפקדים יורדים לשורה חדשה
+      return '<div class="cdl"><select class="cpin cdp" style="flex-basis:calc(' + nl + 'ch + 42px)" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + (l.p || '') + '"', 'value="' + (l.p || '') + '" selected') + '</select><span class="cdr">' +
         cField('data-dl="' + i + '" data-f="q" aria-label="כמות"', cRnd((Number(l.q) || 0) * sc), '', '', 58) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידת מידה"', keys, u) +
-        '<span class="cdc">' + money2(cLineCost(l) * sc) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></div>';
+        '<button type="button" class="uinfo" data-uinfo="' + i + '" aria-label="מידע על יחידות מידה" aria-expanded="' + (cUinfo === i) + '">ⓘ</button>' +
+        '<span class="cdc">' + money2(cLineCost(l) * sc) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
     }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
     var tot = cDishCost(cDish);
     h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים' + (mode === 'g' ? ' ל-' + cPort + " גר'" : ' ליחידה') + ': ' + money2(tot * sc) + ' ₪</b>';
@@ -1817,6 +1826,7 @@ section.rcat .rc { text-align: right; }
         if (added) costsSave(); alert(added ? 'יובאו ' + added + ' פרודוקטים מהמזווה. יש להזין להם כמות ומחיר.' : 'אין פרודוקטים חדשים לייבוא.'); paint(); return true;
       }
       if ((x = t.closest('[data-cpdel]'))) { if (!confirm('למחוק את הפרודוקט?')) return true; var did = x.dataset.cpdel; COSTS.prods = COSTS.prods.filter(function (p) { return p.id !== did; }); costsSave(); paint(); return true; }
+      if ((x = t.closest('[data-uinfo]'))) { var uix = Number(x.dataset.uinfo); cUinfo = cUinfo === uix ? -1 : uix; paint(); return true; }
       if (t.id === 'dlnew') { cD(cDish).lines.push({ p: '', q: 0, u: 'גרם' }); costsSave(); paint(); return true; }
       if ((x = t.closest('[data-dldel]'))) { cD(cDish).lines.splice(Number(x.dataset.dldel), 1); costsSave(); paint(); return true; }
       if ((x = t.closest('[data-cxadd]'))) { COSTS[x.dataset.cxadd].push({ n: '', v: 0 }); costsSave(); paint(); return true; }
