@@ -444,7 +444,8 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .crl { margin-inline-start: 8px; font-size: .85rem; }
 .cust .cnote { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; font-size: calc(1.1rem - 1pt); font-weight: 800; color: #1b2a5e; }
 .cust .cnote label { flex: none; font-weight: 800; color: #1b2a5e; }
-.cust .cnote input { flex: 1; min-width: 0; font: inherit; font-weight: 800; color: #1b2a5e; padding: 2px 4px; border: 0; border-bottom: 1.5px solid #1b2a5e; background: transparent; border-radius: 0; }
+.cust .cnote input { flex: 1; min-width: 0; font: inherit; font-size: calc(1.1rem - 2pt); font-weight: 400; color: #1b2a5e; padding: 2px 4px; border: 0; border-bottom: 1.5px solid #1b2a5e; background: transparent; border-radius: 0; }
+.cust .cnote .cnmore { flex: none; visibility: hidden; color: #000; font-size: .7rem; font-weight: 400; line-height: 1; }
 .cust .cnote input:focus { outline: none; border-bottom-width: 2.5px; }
 /* אזור צור קשר בתחתית האתר */
 .sitefoot { background: #1c1c1a; color: #e9e4d8; text-align: center; font-family: 'Heebo', sans-serif; padding: 46px 20px calc(116px + env(safe-area-inset-bottom)); margin: 34px 0 -96px; }
@@ -1533,6 +1534,13 @@ section.rcat .rc { text-align: right; }
     var keys = Object.keys(upd); if (!keys.length) return;
     Promise.all(keys.map(function (k) { return st.saveCustomer(upd[k]).catch(function () { }); })).then(function () { if (done) done(); });
   }
+  function cnoteArrow(inp) {   // משולש שחור משמאל כשההערה ארוכה מהשדה ויש המשך
+    var m = inp && inp.parentNode && inp.parentNode.querySelector('.cnmore'); if (!m) return;
+    var atEnd = Math.abs(inp.scrollLeft) + inp.clientWidth >= inp.scrollWidth - 2;
+    m.style.visibility = (inp.scrollWidth > inp.clientWidth + 1 && !atEnd) ? 'visible' : 'hidden';
+  }
+  function cnoteAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('[data-cnote]'), cnoteArrow); }
+  window.addEventListener('resize', function () { cnoteAll(); });
   function customersHtml() {
     if (custErr) return '<p>אין הרשאה לקרוא או לשמור לקוחות. יש להוסיף ל-Firestore Rules כלל לאוסף <b>customers</b>.</p>';
     var lastOf = function (c) { var m = Number(c.last) || 0; (c.orders || []).forEach(function (o) { if ((o.d || 0) > m) m = o.d; }); return m; };   // תאריך ההזמנה האחרונה של הלקוח
@@ -1544,7 +1552,7 @@ section.rcat .rc { text-align: right; }
         '<div class="ca">(' + (c.address ? esc(c.address) : 'ללא כתובת, איסוף עצמי') + ')</div>' +
         '<ul class="co">' + ords.map(function (o) { return '<li><bdi dir="ltr">' + dmyOnly(o.d) + '</bdi> · ' + esc(o.items) + ' · <b>' + money(o.total) + '</b></li>'; }).join('') + '</ul>' +
         '<div class="cr" role="radiogroup" aria-label="דירוג לקוח">' + [1, 2, 3].map(function (n) { return '<button type="button" class="star' + (n <= r ? ' on' : '') + '" role="radio" aria-checked="' + (r === n) + '" data-ck="' + esc(c.phone) + '" data-rate="' + n + '" aria-label="' + RATE_T[n] + '" title="' + RATE_T[n] + '">' + STAR + '</button>'; }).join('') + '<span class="crl">' + RATE_T[r] + '</span></div>' +
-        '<div class="cnote"><label for="cn-' + esc(c.phone) + '">הערת מנהל:</label><input id="cn-' + esc(c.phone) + '" type="text" maxlength="300" data-cnote="' + esc(c.phone) + '" value="' + esc(c.note || '') + '"></div></div>';
+        '<div class="cnote"><label for="cn-' + esc(c.phone) + '">הערת מנהל:</label><input id="cn-' + esc(c.phone) + '" type="text" maxlength="300" data-cnote="' + esc(c.phone) + '" value="' + esc(c.note || '') + '"><span class="cnmore" aria-hidden="true" title="להערה יש המשך">◀</span></div></div>';
     }).join('');
   }
   function renderAdmin() {
@@ -1598,7 +1606,7 @@ section.rcat .rc { text-align: right; }
       } else if (tab === 'promo') {
         p.innerHTML = '<h3 style="margin-top:0">הודעות מלאי / מבצע (בלשונית באתר)</h3><p style="margin:0 0 8px;color:var(--muted)">עד 5 שורות. כל שורה שאינה ריקה מוצגת בתורה. האימוג\'י נבחר אוטומטית לפי המילים בהודעה.</p>' + [0, 1, 2, 3, 4].map(function (i) { var PL = promo.lines && promo.lines.length ? promo.lines : [promo.text || '']; return '<label class="field"><span>שורה ' + (i + 1) + (i === 0 ? ' (למשל: נשארו 6 חלות להיום)' : '') + '</span><input class="ptext" type="text" maxlength="80" value="' + esc(PL[i] || '') + '"></label>'; }).join('') + '<label class="field" style="display:flex;gap:12px;align-items:center"><span style="margin:0">להציג באתר</span><span class="tg"><input id="pon" type="checkbox" role="switch"' + (promo.on ? ' checked' : '') + '><i></i></span></label><button class="btn alt" id="psave">שמור הודעות</button><div class="msg" id="pmsg"></div>';
       } else {
-        if (tab === 'customers') p.innerHTML = customersHtml();
+        if (tab === 'customers') { p.innerHTML = customersHtml(); cnoteAll(p); }
         else if (tab === 'recipes') p.innerHTML = recipesHtml();
         else if (tab === 'pantry') p.innerHTML = pantryHtml();
         else if (tab === 'bom') p.innerHTML = bomHtml();
@@ -1606,6 +1614,8 @@ section.rcat .rc { text-align: right; }
         else p.innerHTML = '<div class="soon">הלשונית הזו עדיין בבנייה.</div>';
       }
     }
+    box.addEventListener('input', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); });
+    box.addEventListener('scroll', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); }, true);
     box.addEventListener('change', function (e) {
       var t = e.target; if (!t) return;
       if (t.dataset && t.dataset.cnote != null) { var cn = CUSTOMERS.filter(function (x) { return x.phone === t.dataset.cnote; })[0]; if (cn) { cn.note = t.value.trim().slice(0, 300); store.saveCustomer({ phone: cn.phone, note: cn.note }).catch(function () { alert('שמירת ההערה נכשלה'); }); } return; }
