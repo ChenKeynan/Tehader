@@ -442,6 +442,10 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .star.on svg { fill: #f5b301; }
 .cust .star:focus-visible { outline: 3px solid #e8892b; outline-offset: 2px; border-radius: 8px; }
 .cust .crl { margin-inline-start: 8px; font-size: .85rem; }
+.cust .cnote { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; font-size: calc(1.1rem - 1pt); font-weight: 800; color: #1b2a5e; }
+.cust .cnote label { flex: none; font-weight: 800; color: #1b2a5e; }
+.cust .cnote input { flex: 1; min-width: 0; font: inherit; font-weight: 800; color: #1b2a5e; padding: 2px 4px; border: 0; border-bottom: 1.5px solid #1b2a5e; background: transparent; border-radius: 0; }
+.cust .cnote input:focus { outline: none; border-bottom-width: 2.5px; }
 /* אזור צור קשר בתחתית האתר */
 .sitefoot { background: #1c1c1a; color: #e9e4d8; text-align: center; font-family: 'Heebo', sans-serif; padding: 46px 20px calc(116px + env(safe-area-inset-bottom)); margin: 34px 0 -96px; }
 .sitefoot .sfblock { max-width: 520px; margin: 0 auto; scroll-margin-top: 90px; }
@@ -1539,7 +1543,8 @@ section.rcat .rc { text-align: right; }
       return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
         '<div class="ca">(' + (c.address ? esc(c.address) : 'ללא כתובת, איסוף עצמי') + ')</div>' +
         '<ul class="co">' + ords.map(function (o) { return '<li><bdi dir="ltr">' + dmyOnly(o.d) + '</bdi> · ' + esc(o.items) + ' · <b>' + money(o.total) + '</b></li>'; }).join('') + '</ul>' +
-        '<div class="cr" role="radiogroup" aria-label="דירוג לקוח">' + [1, 2, 3].map(function (n) { return '<button type="button" class="star' + (n <= r ? ' on' : '') + '" role="radio" aria-checked="' + (r === n) + '" data-ck="' + esc(c.phone) + '" data-rate="' + n + '" aria-label="' + RATE_T[n] + '" title="' + RATE_T[n] + '">' + STAR + '</button>'; }).join('') + '<span class="crl">' + RATE_T[r] + '</span></div></div>';
+        '<div class="cr" role="radiogroup" aria-label="דירוג לקוח">' + [1, 2, 3].map(function (n) { return '<button type="button" class="star' + (n <= r ? ' on' : '') + '" role="radio" aria-checked="' + (r === n) + '" data-ck="' + esc(c.phone) + '" data-rate="' + n + '" aria-label="' + RATE_T[n] + '" title="' + RATE_T[n] + '">' + STAR + '</button>'; }).join('') + '<span class="crl">' + RATE_T[r] + '</span></div>' +
+        '<div class="cnote"><label for="cn-' + esc(c.phone) + '">הערת מנהל:</label><input id="cn-' + esc(c.phone) + '" type="text" maxlength="300" data-cnote="' + esc(c.phone) + '" value="' + esc(c.note || '') + '"></div></div>';
     }).join('');
   }
   function renderAdmin() {
@@ -1603,6 +1608,7 @@ section.rcat .rc { text-align: right; }
     }
     box.addEventListener('change', function (e) {
       var t = e.target; if (!t) return;
+      if (t.dataset && t.dataset.cnote != null) { var cn = CUSTOMERS.filter(function (x) { return x.phone === t.dataset.cnote; })[0]; if (cn) { cn.note = t.value.trim().slice(0, 300); store.saveCustomer({ phone: cn.phone, note: cn.note }).catch(function () { alert('שמירת ההערה נכשלה'); }); } return; }
       if (t.id === 'crsel') { crSel = t.value; paint(); return; }
       if (t.id === 'crpack') { (COSTS.recs[crSel] || (COSTS.recs[crSel] = { lines: [] })).pack = Number(t.value) || 0; costsSave(); paint(); return; }
       if (t.dataset && t.dataset.ci != null) { var g = COSTS.ings[Number(t.dataset.ci)], f = t.dataset.f; if (g) { g[f] = (f === 'name' || f === 'unit') ? t.value.trim().slice(0, 40) : Math.max(0, Number(t.value) || 0); costsSave(); paint(); } return; }

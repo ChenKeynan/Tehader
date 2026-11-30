@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head><script>try{if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#admin')}catch(e){}</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תהדר – סלטים לשבת, אוכל מוכן, חלות</title>
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="תהדר">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="תהדר">
 <meta name="theme-color" content="#fbead4">
 <meta name="description" content="סלטים לשבת, אוכל מוכן וחלות. טעם של בית, חומרי גלם איכותיים. מזמינים אונליין ואוספים באשדוד או במשלוח.">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="תהדר">
@@ -442,6 +442,10 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .star.on svg { fill: #f5b301; }
 .cust .star:focus-visible { outline: 3px solid #e8892b; outline-offset: 2px; border-radius: 8px; }
 .cust .crl { margin-inline-start: 8px; font-size: .85rem; }
+.cust .cnote { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; font-size: calc(1.1rem - 1pt); font-weight: 800; color: #1b2a5e; }
+.cust .cnote label { flex: none; font-weight: 800; color: #1b2a5e; }
+.cust .cnote input { flex: 1; min-width: 0; font: inherit; font-weight: 800; color: #1b2a5e; padding: 2px 4px; border: 0; border-bottom: 1.5px solid #1b2a5e; background: transparent; border-radius: 0; }
+.cust .cnote input:focus { outline: none; border-bottom-width: 2.5px; }
 /* אזור צור קשר בתחתית האתר */
 .sitefoot { background: #1c1c1a; color: #e9e4d8; text-align: center; font-family: 'Heebo', sans-serif; padding: 46px 20px calc(116px + env(safe-area-inset-bottom)); margin: 34px 0 -96px; }
 .sitefoot .sfblock { max-width: 520px; margin: 0 auto; scroll-margin-top: 90px; }
@@ -511,7 +515,7 @@ section.rcat .rc { text-align: right; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="branch" viewBox="0 0 170 210"><path d="M4,196 Q30,90 140,16" fill="none" stroke="#4a4a1c" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(11.4,171.0) rotate(-115.7) scale(0.96)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(11.4,171.0) rotate(-24.2) scale(0.96)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(20.4,148.9) rotate(-106.5) scale(0.92)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(20.4,148.9) rotate(-23.8) scale(0.92)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(31.4,127.6) rotate(-101.1) scale(0.88)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(31.4,127.6) rotate(-16.7) scale(0.88)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(44.4,107.1) rotate(-102.1) scale(0.84)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(44.4,107.1) rotate(-11.3) scale(0.84)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(59.5,87.3) rotate(-97.1) scale(0.80)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(59.5,87.3) rotate(-8.4) scale(0.80)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(76.5,68.3) rotate(-95.9) scale(0.76)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(76.5,68.3) rotate(9.4) scale(0.76)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(95.7,50.1) rotate(-90.9) scale(0.72)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(95.7,50.1) rotate(14.1) scale(0.72)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(116.8,32.7) rotate(-86.5) scale(0.68)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(116.8,32.7) rotate(7.1) scale(0.68)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(140.0,16.0) rotate(-82.6) scale(0.64)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(140.0,16.0) rotate(11.0) scale(0.64)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#33501b"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(140.0,16.0) rotate(-33.9) scale(.75)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#5d6a22"/></g></symbol><filter id="rough" x="-6%" y="-30%" width="112%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.45" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8"/></filter></defs></svg><img class="lf tl" src="../images/leaf-tl.png" alt="" aria-hidden="true"><img class="lf tr" src="../images/leaf-tr.png" alt="" aria-hidden="true"><img class="lf bl" src="../images/leaf-bl.png" alt="" aria-hidden="true"><img class="lf br" src="../images/leaf-br.png" alt="" aria-hidden="true"><div id="splash"><img src="../images/logo.png" alt="תהדר"><img class="chef" src="../images/chef.png" alt="" width="110"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="branch" viewBox="0 0 170 210"><path d="M4,196 Q30,90 140,16" fill="none" stroke="#4a4a1c" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(11.4,171.0) rotate(-115.7) scale(0.96)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(11.4,171.0) rotate(-24.2) scale(0.96)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(20.4,148.9) rotate(-106.5) scale(0.92)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(20.4,148.9) rotate(-23.8) scale(0.92)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(31.4,127.6) rotate(-101.1) scale(0.88)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(31.4,127.6) rotate(-16.7) scale(0.88)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(44.4,107.1) rotate(-102.1) scale(0.84)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(44.4,107.1) rotate(-11.3) scale(0.84)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(59.5,87.3) rotate(-97.1) scale(0.80)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(59.5,87.3) rotate(-8.4) scale(0.80)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(76.5,68.3) rotate(-95.9) scale(0.76)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(76.5,68.3) rotate(9.4) scale(0.76)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(95.7,50.1) rotate(-90.9) scale(0.72)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(95.7,50.1) rotate(14.1) scale(0.72)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#2f4a1c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(116.8,32.7) rotate(-86.5) scale(0.68)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(116.8,32.7) rotate(7.1) scale(0.68)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#3d5a1e"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(140.0,16.0) rotate(-82.6) scale(0.64)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#8c7a2c"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(140.0,16.0) rotate(11.0) scale(0.64)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#33501b"/><path d="M2,0 L42,0" stroke="#d8d28a" stroke-opacity=".35" stroke-width="1"/></g><g transform="translate(140.0,16.0) rotate(-33.9) scale(.75)"><path d="M0,0 C10,-12 32,-13 48,0 C32,13 10,12 0,0Z" fill="#5d6a22"/></g></symbol><filter id="rough" x="-6%" y="-30%" width="112%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.45" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8"/></filter></defs></svg><img class="lf tl" src="images/leaf-tl.png" alt="" aria-hidden="true"><img class="lf tr" src="images/leaf-tr.png" alt="" aria-hidden="true"><img class="lf bl" src="images/leaf-bl.png" alt="" aria-hidden="true"><img class="lf br" src="images/leaf-br.png" alt="" aria-hidden="true"><div id="splash"><img src="images/logo.png" alt="תהדר"><img class="chef" src="images/chef.png" alt="" width="110"></div>
 <div id="app"></div>
 <script>setTimeout(function () { var e = document.getElementById("splash"); if (!e) return; e.classList.add("out"); setTimeout(function () { e.remove(); }, 400); }, 2500);</script>
 <button id="fcart" type="button" aria-label="העגלה שלי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.55-1.2L20.7 7.5H6.3"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg><span class="bdg" id="fbdg" hidden>0</span></button>
@@ -549,26 +553,26 @@ section.rcat .rc { text-align: right; }
   function sid(id, name, desc, p500, pL, img) { return { id: id, name: name, desc: desc, price: p500, img: img || '', opts: [{ n: 'קופסת 500', d: 0 }, { n: 'קופסת ליטר', d: pL - p500 }] }; }
   var MENU = [
     { id: 'salads', name: 'סלטים', emoji: '🥗', items: [
-      sal('s1', 'חומוס ביתי', 'חומוס חלק עם גרגירי חומוס ושמן זית', 16, 30, '../images/hummus.jpg'),
-      sal('s2', 'מטבוחה', 'עגבניות ופלפלים מבושלים בתיבול פיקנטי', 18, 34, '../images/red-spread.jpg'),
-      sal('s3', 'טחינה ירוקה', 'טחינה עם פטרוזיליה במרקם סמיך', 18, 34, '../images/green-sauce.jpg'),
-      sal('s4', 'כרוב לבן', 'כרוב לבן בלימון', 16, 30, '../images/cabbage.jpg'),
-      sal('s5', 'כרוב סגול', 'כרוב סגול טרי קצוץ דק ברוטב מיונז ותיבול עדין', 16, 30, '../images/red-cabbage.jpg'),
-      sal('s6', 'כרוב עם תירס', 'כרוב לבן, תירס ושמיר ברוטב קליל', 16, 30, '../images/cabbage-corn.jpg'),
-      sal('s7', 'שומר', 'שומר עם שמן זית ופלפל', 16, 30, '../images/fennel.jpg'),
-      sal('s8', 'בטטה', 'קוביות בטטה אפויות עם שומשום', 18, 34, '../images/sweet-potato.jpg'),
-      sal('s9', 'זעלוק', 'חציל קלוי פלפל אדום עגבנייה פלפל חריף וכוסברה', 16, 30, '../images/eggplant.jpg'),
-      sal('s10', 'סלק', 'קוביות סלק רכות עם עשבי תיבול', 16, 30, '../images/beets.jpg'),
-      sal('s11', 'גזר מרוקאי', 'גזר מבושל בתיבול שום וכוסברה טריה', 16, 30, '../images/carrots.jpg'),
+      sal('s1', 'חומוס ביתי', 'חומוס חלק עם גרגירי חומוס ושמן זית', 16, 30, 'images/hummus.jpg'),
+      sal('s2', 'מטבוחה', 'עגבניות ופלפלים מבושלים בתיבול פיקנטי', 18, 34, 'images/red-spread.jpg'),
+      sal('s3', 'טחינה ירוקה', 'טחינה עם פטרוזיליה במרקם סמיך', 18, 34, 'images/green-sauce.jpg'),
+      sal('s4', 'כרוב לבן', 'כרוב לבן בלימון', 16, 30, 'images/cabbage.jpg'),
+      sal('s5', 'כרוב סגול', 'כרוב סגול טרי קצוץ דק ברוטב מיונז ותיבול עדין', 16, 30, 'images/red-cabbage.jpg'),
+      sal('s6', 'כרוב עם תירס', 'כרוב לבן, תירס ושמיר ברוטב קליל', 16, 30, 'images/cabbage-corn.jpg'),
+      sal('s7', 'שומר', 'שומר עם שמן זית ופלפל', 16, 30, 'images/fennel.jpg'),
+      sal('s8', 'בטטה', 'קוביות בטטה אפויות עם שומשום', 18, 34, 'images/sweet-potato.jpg'),
+      sal('s9', 'זעלוק', 'חציל קלוי פלפל אדום עגבנייה פלפל חריף וכוסברה', 16, 30, 'images/eggplant.jpg'),
+      sal('s10', 'סלק', 'קוביות סלק רכות עם עשבי תיבול', 16, 30, 'images/beets.jpg'),
+      sal('s11', 'גזר מרוקאי', 'גזר מבושל בתיבול שום וכוסברה טריה', 16, 30, 'images/carrots.jpg'),
       sal('s12', 'גזר חי', 'גזר מגורר טרי ומתובל', 16, 30, ''),
-      sal('s13', 'פלפל חריף', 'פלפלים ירוקים ואדומים חריפים קלויים בשמן זית', 18, 34, '../images/hot-peppers.jpg'),
-      sal('s14', 'פלפלים קלויים', 'פלפלים צהובים אדומים וירוקים קלויים מתובלים', 18, 34, '../images/roasted-peppers.jpg'),
+      sal('s13', 'פלפל חריף', 'פלפלים ירוקים ואדומים חריפים קלויים בשמן זית', 18, 34, 'images/hot-peppers.jpg'),
+      sal('s14', 'פלפלים קלויים', 'פלפלים צהובים אדומים וירוקים קלויים מתובלים', 18, 34, 'images/roasted-peppers.jpg'),
       sal('s15', 'חציל בטחינה', 'חציל קלוי בטחינה', 16, 30, ''),
       sal('s16', 'חציל במיונז', 'חציל קלוי במיונז', 16, 30, ''),
       sal('s17', 'טחינה', 'טחינה ביתית', 16, 30, '')
     ] },
     { id: 'sides', name: 'תוספות', emoji: '🍚', note: 'תוספות בקופסת 500 או בקופסת ליטר', items: [
-      sid('d1', 'אורז לבן', 'אורז לבן', 16, 32, '../images/rice.jpg'),
+      sid('d1', 'אורז לבן', 'אורז לבן', 16, 32, 'images/rice.jpg'),
       sid('d2', 'אורז צהוב', 'אורז מתובל בכורכום', 16, 32, ''),
       sid('d3', 'קוסקוס עבודת יד', 'קוסקוס מפורר ביד, רך ומאודה', 20, 40, ''),
       sid('d4', 'תפודים', 'תפוחי אדמה מוזהבים', 20, 40, ''),
@@ -577,8 +581,8 @@ section.rcat .rc { text-align: right; }
       sid('d7', 'אפונה', 'אפונה מבושלת בתיבול ביתי', 16, 32, ''),
       sid('d8', 'שעועית', 'שעועית ירוקה מוקפצת עם שומשום', 16, 32, ''),
       sid('d9', 'זיתים מרוקאים', 'זיתים בתיבול מרוקאי', 25, 50, ''),
-      sid('d10', 'מרק לקוסקוס', 'מרק ירקות ביתי ועשיר', 20, 40, '../images/soup.jpg'),
-      sid('d11', 'פתיתים', 'פתיתים מוזהבים בתיבול פפריקה', 18, 35, '../images/couscous.jpg'),
+      sid('d10', 'מרק לקוסקוס', 'מרק ירקות ביתי ועשיר', 20, 40, 'images/soup.jpg'),
+      sid('d11', 'פתיתים', 'פתיתים מוזהבים בתיבול פפריקה', 18, 35, 'images/couscous.jpg'),
       sid('d12', 'פסטה', 'פסטה ברוטב עגבניות', 18, 35, '')
     ] },
     { id: 'mains', name: 'עיקריות', emoji: '🍗', note: 'העיקריות נמכרות לפי יחידה אחת', items: [
@@ -587,11 +591,11 @@ section.rcat .rc { text-align: right; }
       { id: 'm3', name: 'עוף בתנור', desc: 'עוף אפוי בתנור בתיבול ביתי', price: 25, img: '' },
       { id: 'm4', name: 'דג מושט', desc: 'דג מושט ברוטב מרוקאי', price: 20, img: '' },
       { id: 'm5', name: 'דג סלומון', desc: 'פילה סלומון בתיבול עדין', price: 30, img: '' },
-      { id: 'm6', name: 'קציצות בשר', desc: 'קציצות בשר ברוטב עגבניות ופלפלים', price: 9, img: '../images/meatballs.jpg' },
+      { id: 'm6', name: 'קציצות בשר', desc: 'קציצות בשר ברוטב עגבניות ופלפלים', price: 9, img: 'images/meatballs.jpg' },
       { id: 'm7', name: 'סטייק פרגית', desc: 'סטייק פרגית עסיסי', price: 18, img: '' }
     ] },
     { id: 'challah', name: 'חלות', emoji: '🥖', items: [
-      { id: 'c1', name: 'חלה ביתית', desc: 'חלה קלועה, מבריקה, מכוסה שומשום', price: 16, img: '../images/challah.jpg' },
+      { id: 'c1', name: 'חלה ביתית', desc: 'חלה קלועה, מבריקה, מכוסה שומשום', price: 16, img: 'images/challah.jpg' },
       { id: 'c2', name: 'לחמניה', desc: 'לחמניה רכה', price: 6, img: '' }
     ] }
   ];
@@ -751,9 +755,9 @@ section.rcat .rc { text-align: right; }
   var selOpt = {};   // itemId -> option index (default 0)
   function optPic(it, op) {   // תמונת מיכל + משקל משוער לכל אפשרות (סלטים: 250/500; תוספות: 500/ליטר)
     var n = String(op.n), salads = !!op.g;
-    if (/250/.test(n)) return { src: '../images/opts/salads-250-v2.svg', g: 250 };
-    if (/500/.test(n)) return salads ? { src: '../images/opts/salads-500-v2.svg', g: 500 } : { src: '../images/opts/extras-500-v3.svg', g: 500 };
-    if (/ליטר/.test(n)) return { src: '../images/opts/extras-1000-v3.svg', g: 1000 };
+    if (/250/.test(n)) return { src: 'images/opts/salads-250-v2.svg', g: 250 };
+    if (/500/.test(n)) return salads ? { src: 'images/opts/salads-500-v2.svg', g: 500 } : { src: 'images/opts/extras-500-v3.svg', g: 500 };
+    if (/ליטר/.test(n)) return { src: 'images/opts/extras-1000-v3.svg', g: 1000 };
     return null;
   }
   function showOptPic(btn) {
@@ -770,7 +774,7 @@ section.rcat .rc { text-align: right; }
   var zoomOpt = {};  // itemId -> אינדקס הגודל המוגדל
   var openOpt = {};  // itemId -> האם פאנל האפשרויות פתוח
   function renderMenu() {
-    var h = '<header class="hero"><span class="bsd">בס"ד</span><div class="wrap"><h1 class="sr">' + esc(CONFIG.name) + '</h1><img class="hlogo" src="../images/logo.png" alt="תהדר">' + newBarHtml() + tagHtml() + '</div><div id="pulse" aria-live="polite"><div class="pt" id="pt"></div></div></header>';
+    var h = '<header class="hero"><span class="bsd">בס"ד</span><div class="wrap"><h1 class="sr">' + esc(CONFIG.name) + '</h1><img class="hlogo" src="images/logo.png" alt="תהדר">' + newBarHtml() + tagHtml() + '</div><div id="pulse" aria-live="polite"><div class="pt" id="pt"></div></div></header>';
     h += '<nav class="cats"><div class="row">' + MENU.map(function (c, i) { return '<button class="chip" data-cat="' + c.id + '"' + (c.id === activeCat ? ' aria-current="true"' : '') + '>' + esc(c.name) + '</button>'; }).join('') + '</div></nav><main class="wrap"><p class="ordernote">נא לשלוח הזמנות עד יום חמישי בשעה 16:00</p>';
     MENU.forEach(function (c) {
       h += '<section class="cat" id="cat-' + c.id + '"><h2>' + esc(c.name) + '</h2><div class="cardlist">' + (c.note ? '<p class="catnote">' + esc(c.note) + '</p>' : '');
@@ -1065,7 +1069,7 @@ section.rcat .rc { text-align: right; }
   }
   function closeLb() { var d = $('#lb'); if (!d) return false; d.remove(); return true; }
   function emptyCart() {
-    $('#modal').innerHTML = '<div class="overlay" id="ov"><div class="sheet"><div class="done"><img class="chef" src="../images/chef.png" alt="" width="140"><h2>הסל ריק</h2><p>הוסיפו משהו טעים מהתפריט</p><button class="btn big" id="eback" type="button">חזרה לתפריט</button></div></div></div>';
+    $('#modal').innerHTML = '<div class="overlay" id="ov"><div class="sheet"><div class="done"><img class="chef" src="images/chef.png" alt="" width="140"><h2>הסל ריק</h2><p>הוסיפו משהו טעים מהתפריט</p><button class="btn big" id="eback" type="button">חזרה לתפריט</button></div></div></div>';
     $('#eback').onclick = closeModal;
     $('#ov').addEventListener('click', function (e) { if (e.target.id === 'ov') closeModal(); });
   }
@@ -1298,7 +1302,7 @@ section.rcat .rc { text-align: right; }
   }
   function receiptHtml(o) {
     var d = new Date(o.tsd || Date.now()), when = d.toLocaleDateString('he-IL') + ' · ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-    var r = '<div class="rwrap"><div class="receipt"><img class="rlogo" src="../images/logo.png" alt="תהדר"><div class="rbsd">בס"ד</div><div class="rtitle">קבלה · הזמנה #' + esc(o.id) + '</div><div class="rmeta">' + esc(when) + '</div><div class="rsep"></div>';
+    var r = '<div class="rwrap"><div class="receipt"><img class="rlogo" src="images/logo.png" alt="תהדר"><div class="rbsd">בס"ד</div><div class="rtitle">קבלה · הזמנה #' + esc(o.id) + '</div><div class="rmeta">' + esc(when) + '</div><div class="rsep"></div>';
     r += '<div class="rrow"><span>שם</span><b>' + esc(o.name) + '</b></div><div class="rrow"><span>טלפון</span><b dir="ltr">' + esc(o.phone) + '</b></div>' + (o.delivery ? '<div class="rrow"><span>משלוח</span><b>' + esc(o.address) + '</b></div><div class="rrow"><span>שעה רצויה</span><b>' + esc(o.pickup) + '</b></div>' : '<div class="rrow"><span>איסוף</span><b>' + esc(o.pickup) + '</b></div>') + '<div class="rsep"></div>';
     o.items.forEach(function (i) { r += '<div class="ritem"><span>' + i.qty + '× ' + esc(i.name) + (i.opt ? ' <small>(' + esc(i.opt) + ')</small>' : '') + '</span><b>' + money(i.price * i.qty) + '</b></div>'; });
     r += '<div class="rsep"></div><div class="rrow"><span>סכום ביניים</span><b>' + money(o.subtotal) + '</b></div>';
@@ -1310,7 +1314,7 @@ section.rcat .rc { text-align: right; }
     return r;
   }
   function done(o) {
-    var h = '<div class="overlay"><div class="sheet"><div class="done"><img class="chef" src="../images/chef.png" alt="" width="96"><h2>ההזמנה התקבלה!</h2></div>' + receiptHtml(o);
+    var h = '<div class="overlay"><div class="sheet"><div class="done"><img class="chef" src="images/chef.png" alt="" width="96"><h2>ההזמנה התקבלה!</h2></div>' + receiptHtml(o);
     if (CONFIG.whatsapp) h += '<a class="btn alt big" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp) + '?text=' + encodeURIComponent(waText(o)) + '">שלח גם בוואטסאפ</a>';
     if (store.mode === 'local') h += '<div class="note">מצב הדגמה: ההזמנה נשמרה רק במכשיר הזה.</div>';
     h += '<button class="btn ghost big" id="dclose">סגור</button></div></div>';
@@ -1371,7 +1375,7 @@ section.rcat .rc { text-align: right; }
   function pnMark() { Array.prototype.forEach.call(document.querySelectorAll('#pnnav .chip'), function (c) { if (c.dataset.pcat === pnActive) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); }); }
   var PANTRY = [], pnForm = null, pnImg = '', PN_UNITS = ['גרם', 'יחידה', 'שקית', 'ק"ג', 'חבילה', 'מגשית', 'צרור', 'בקבוק', 'מארז', 'מיכל'];
   function pnUnitSel(cur, attr) { return '<select ' + attr + ' aria-label="יחידת מידה">' + PN_UNITS.map(function (u) { return '<option' + (u === cur ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select>'; }
-  /* תמונות מוכנות (../images/pantry/): נבחרות אוטומטית לפי מילה בשם המוצר, אם לא הועלתה תמונה לפריט */
+  /* תמונות מוכנות (images/pantry/): נבחרות אוטומטית לפי מילה בשם המוצר, אם לא הועלתה תמונה לפריט */
   var PN_PICS = [
     [['לאוכל', '1000'], 'kufsa-500-tavshil'], [['לאוכל', '500'], 'kufsa-1000-tavshil'], [['פלפל', 'אדום', 'חריף'], 'chili'], [['כרפס'], 'selery'], [['תפוח אדמה'], 'tapuhei-adama'], [['תפוחי'], 'tapuhei-adama'], [['תפו"א'], 'tapuhei-adama'],
     [['טחינה'], 'tahina'], [['תירס'], 'tiras'], [['צלי'], 'tzli-katef'], [['כתף'], 'tzli-katef'], [['זיתים'], 'zetim'],
@@ -1385,7 +1389,7 @@ section.rcat .rc { text-align: right; }
     [['חרדל'], 'hardal'], [['חציל'], 'hatzil'], [['חזה'], 'haze-of'], [['פרגי'], 'pargit'], [['חומוס'], 'humus-kafu'], [['גרגרי'], 'humus-kafu'], [['כמון'], 'kamun'], [['קמח'], 'kemah-lavan'],
     [['קישוא'], 'kishu'], [['כרוב'], 'kruv-lavan'], [['כורכום'], 'kurkum'], [['כוסברה'], 'kusbara'], [['לימון'], 'limon'], [['מיונז'], 'mayonez'], [['מלח'], 'melah'], [['אורז'], 'orez'],
     [['פסטה'], 'pasta'], [['פטרוזיליה'], 'petrozilya']];
-  function pnPic(name) { name = String(name || ''); for (var i = 0; i < PN_PICS.length; i++) { var k = PN_PICS[i][0], ok = true; for (var q = 0; q < k.length; q++) if (name.indexOf(k[q]) < 0) ok = false; if (ok) return '../images/pantry/' + PN_PICS[i][1] + '.jpg'; } return ''; }
+  function pnPic(name) { name = String(name || ''); for (var i = 0; i < PN_PICS.length; i++) { var k = PN_PICS[i][0], ok = true; for (var q = 0; q < k.length; q++) if (name.indexOf(k[q]) < 0) ok = false; if (ok) return 'images/pantry/' + PN_PICS[i][1] + '.jpg'; } return ''; }
   var PN_STEP = { 'גרם': 50, 'יחידה': 1, 'שקית': 0.5, 'ק"ג': 0.5, 'חבילה': 0.5, 'מגשית': 1, 'צרור': 1, 'בקבוק': 0.5, 'מארז': 1, 'מיכל': 0.5 };
   function pnStepOf(unit) { return PN_STEP[unit || 'יחידה'] || 1; }
   function pnRound(n) { return Math.round(n * 100) / 100; }
@@ -1539,7 +1543,8 @@ section.rcat .rc { text-align: right; }
       return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
         '<div class="ca">(' + (c.address ? esc(c.address) : 'ללא כתובת, איסוף עצמי') + ')</div>' +
         '<ul class="co">' + ords.map(function (o) { return '<li><bdi dir="ltr">' + dmyOnly(o.d) + '</bdi> · ' + esc(o.items) + ' · <b>' + money(o.total) + '</b></li>'; }).join('') + '</ul>' +
-        '<div class="cr" role="radiogroup" aria-label="דירוג לקוח">' + [1, 2, 3].map(function (n) { return '<button type="button" class="star' + (n <= r ? ' on' : '') + '" role="radio" aria-checked="' + (r === n) + '" data-ck="' + esc(c.phone) + '" data-rate="' + n + '" aria-label="' + RATE_T[n] + '" title="' + RATE_T[n] + '">' + STAR + '</button>'; }).join('') + '<span class="crl">' + RATE_T[r] + '</span></div></div>';
+        '<div class="cr" role="radiogroup" aria-label="דירוג לקוח">' + [1, 2, 3].map(function (n) { return '<button type="button" class="star' + (n <= r ? ' on' : '') + '" role="radio" aria-checked="' + (r === n) + '" data-ck="' + esc(c.phone) + '" data-rate="' + n + '" aria-label="' + RATE_T[n] + '" title="' + RATE_T[n] + '">' + STAR + '</button>'; }).join('') + '<span class="crl">' + RATE_T[r] + '</span></div>' +
+        '<div class="cnote"><label for="cn-' + esc(c.phone) + '">הערת מנהל:</label><input id="cn-' + esc(c.phone) + '" type="text" maxlength="300" data-cnote="' + esc(c.phone) + '" value="' + esc(c.note || '') + '"></div></div>';
     }).join('');
   }
   function renderAdmin() {
@@ -1603,6 +1608,7 @@ section.rcat .rc { text-align: right; }
     }
     box.addEventListener('change', function (e) {
       var t = e.target; if (!t) return;
+      if (t.dataset && t.dataset.cnote != null) { var cn = CUSTOMERS.filter(function (x) { return x.phone === t.dataset.cnote; })[0]; if (cn) { cn.note = t.value.trim().slice(0, 300); store.saveCustomer({ phone: cn.phone, note: cn.note }).catch(function () { alert('שמירת ההערה נכשלה'); }); } return; }
       if (t.id === 'crsel') { crSel = t.value; paint(); return; }
       if (t.id === 'crpack') { (COSTS.recs[crSel] || (COSTS.recs[crSel] = { lines: [] })).pack = Number(t.value) || 0; costsSave(); paint(); return; }
       if (t.dataset && t.dataset.ci != null) { var g = COSTS.ings[Number(t.dataset.ci)], f = t.dataset.f; if (g) { g[f] = (f === 'name' || f === 'unit') ? t.value.trim().slice(0, 40) : Math.max(0, Number(t.value) || 0); costsSave(); paint(); } return; }
