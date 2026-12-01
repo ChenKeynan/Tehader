@@ -212,11 +212,12 @@ footer a { color: inherit; }
 .tbl.cpt th, .tbl.cpt td { padding: 8px 4px; font-size: .82rem; }
 .tbl .nw { white-space: nowrap; direction: ltr; text-align: right; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-/* שדות פרודוקט חדש: קטגוריה, כמות, יחידת מידה ומחיר בשורה אחת כשיש מקום, אחרת בשתי שורות */
-.cpfields { display: flex; flex-wrap: wrap; gap: 0 8px; }
-.cpfields .field { flex: 1 1 110px; min-width: 0; }
-.cpfields .field > span { white-space: nowrap; }
-.cpfields select, .cpfields input { width: 100%; min-width: 0; box-sizing: border-box; }
+/* פרודוקט חדש: שם + קטגוריה בשורה, מתחת כמות / יחידת מידה / מחיר בשורה, התיבות בגובה הפונט */
+.cpnew .cpr1 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.cpnew .cpr2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cpnew .cpr1 .field, .cpnew .cpr2 .field { margin: 6px 0; min-width: 0; }
+.cpnew .field > span { white-space: nowrap; margin-bottom: 2px; }
+.cpnew input[type=text], .cpnew input[type=number], .cpnew select { width: 100%; min-width: 0; box-sizing: border-box; height: 28px; padding: 0 8px; font-size: .95rem; line-height: 1.2; border-radius: 10px; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: up .25s ease; } @keyframes up { from { transform: translateY(40px); opacity: .4; } } }
 
@@ -1603,9 +1604,9 @@ section.rcat .rc { text-align: right; }
   }
   function cProdsHtml() {
     var h = '<div class="cbar"><button type="button" class="btn alt" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
-    if (cpForm) h += '<div class="rc"><label class="field"><span>שם פרודוקט</span><input id="cpname" type="text" maxlength="40"></label>' +
-      '<div class="cpfields"><label class="field"><span>קטגוריה</span><select id="cpcat">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
-      '<label class="field"><span>כמות</span><input id="cpqty" type="number" min="0" step="any" inputmode="decimal" value="1"></label>' +
+    if (cpForm) h += '<div class="rc cpnew"><div class="cpr1"><label class="field"><span>שם פרודוקט</span><input id="cpname" type="text" maxlength="40"></label>' +
+      '<label class="field"><span>קטגוריה</span><select id="cpcat">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="cpr2"><label class="field"><span>כמות</span><input id="cpqty" type="number" min="0" step="any" inputmode="decimal" value="1"></label>' +
       '<label class="field"><span>יחידת מידה</span>' + cSel('id="cpunit"', C_UNITS, 'יחידה') + '</label>' +
       '<label class="field"><span>מחיר (₪)</span><input id="cppr" type="number" min="0" step="any" inputmode="decimal"></label></div>' +
       '<label class="field"><span>תמונה (אופציונלי)</span><input id="cpfile" type="file" accept="image/*"></label>' +
