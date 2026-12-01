@@ -213,7 +213,8 @@ footer a { color: inherit; }
 .tbl .nw { white-space: nowrap; direction: ltr; text-align: right; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 /* פרודוקט חדש: שם + קטגוריה בשורה, מתחת כמות / יחידת מידה / מחיר בשורה, התיבות בגובה הפונט */
-.cpnew .cpr1 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.cpnew .cpr1 { display: grid; grid-template-columns: minmax(80px, 1fr) max-content; gap: 8px; }   /* הקטגוריה לפי הטקסט הארוך ביותר (בשר, עופות ודגים), השם מקבל את השאר */
+.cpnew .cpr1 select { width: auto; max-width: 100%; }
 .cpnew .cpr2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .cpnew .cpr1 .field, .cpnew .cpr2 .field { margin: 6px 0; min-width: 0; }
 .cpnew .field > span { white-space: nowrap; margin-bottom: 2px; }
