@@ -212,6 +212,11 @@ footer a { color: inherit; }
 .tbl.cpt th, .tbl.cpt td { padding: 8px 4px; font-size: .82rem; }
 .tbl .nw { white-space: nowrap; direction: ltr; text-align: right; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* שדות פרודוקט חדש: קטגוריה, כמות, יחידת מידה ומחיר בשורה אחת כשיש מקום, אחרת בשתי שורות */
+.cpfields { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.cpfields .field { flex: 1 1 110px; min-width: 0; }
+.cpfields .field > span { white-space: nowrap; }
+.cpfields select, .cpfields input { width: 100%; min-width: 0; box-sizing: border-box; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: up .25s ease; } @keyframes up { from { transform: translateY(40px); opacity: .4; } } }
 
@@ -1598,8 +1603,13 @@ section.rcat .rc { text-align: right; }
   }
   function cProdsHtml() {
     var h = '<div class="cbar"><button type="button" class="btn alt" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
-    if (cpForm) h += '<div class="rc"><label class="field"><span>שם</span><input id="cpname" type="text" maxlength="40"></label><div class="grid2"><label class="field"><span>קטגוריה</span><select id="cpcat">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label><label class="field"><span>תמונה (אופציונלי)</span><input id="cpfile" type="file" accept="image/*"></label></div>' +
-      '<div class="grid2"><label class="field"><span>כמות</span><input id="cpqty" type="number" min="0" step="any" inputmode="decimal" value="1"></label><label class="field"><span>יחידה</span>' + cSel('id="cpunit"', C_UNITS, 'יחידה') + '</label></div><label class="field"><span>מחיר (₪)</span><input id="cppr" type="number" min="0" step="any" inputmode="decimal"></label><button type="button" class="btn" id="cpsave">הוסף</button> <button type="button" class="btn ghost" id="cpcancel">ביטול</button><div class="msg err" id="cperr"></div></div>';
+    if (cpForm) h += '<div class="rc"><label class="field"><span>שם פרודוקט</span><input id="cpname" type="text" maxlength="40"></label>' +
+      '<div class="cpfields"><label class="field"><span>קטגוריה</span><select id="cpcat">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>כמות</span><input id="cpqty" type="number" min="0" step="any" inputmode="decimal" value="1"></label>' +
+      '<label class="field"><span>יחידת מידה</span>' + cSel('id="cpunit"', C_UNITS, 'יחידה') + '</label>' +
+      '<label class="field"><span>מחיר (₪)</span><input id="cppr" type="number" min="0" step="any" inputmode="decimal"></label></div>' +
+      '<label class="field"><span>תמונה (אופציונלי)</span><input id="cpfile" type="file" accept="image/*"></label>' +
+      '<button type="button" class="btn" id="cpsave">הוסף</button> <button type="button" class="btn ghost" id="cpcancel">ביטול</button><div class="msg err" id="cperr"></div></div>';
     h += '<nav class="rcnav cpchips"><div class="row">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<button type="button" class="chip" data-ccat="' + c[0] + '"' + (c[0] === cCat ? ' aria-current="true"' : '') + '>' + c[1] + '</button>'; }).join('') + '</div></nav>';
     var cats = PN_CATS.filter(function (c) { return cCat === 'all' || cCat === c[0]; }), seen = {};
     h += cats.map(function (c) {
