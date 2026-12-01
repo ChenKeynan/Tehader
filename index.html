@@ -144,6 +144,8 @@ footer a { color: inherit; }
 .soon { text-align: center; padding: 36px 12px; background: var(--card); border: 1px dashed var(--gold); border-radius: 16px; }
 .soon b { display: block; font-size: 1.2rem; margin-bottom: 6px; }
 .wrap.admin { padding-top: calc(var(--lf) * 1.15); }
+.wrap.admin { position: relative; }
+.wrap.admin > .bsd { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: .75rem; opacity: .75; letter-spacing: .3px; color: var(--ink); z-index: 6; }
 .ord { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
 .ord header { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; }
 .pickbtn { cursor: pointer; background: #fff; }
@@ -492,9 +494,9 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .uinfop { flex: 1 1 100%; background: var(--orange-soft); border-radius: 8px; padding: 8px 10px; font-size: .85rem; line-height: 1.7; text-align: right; margin-top: 6px; }
 .cpr { flex-wrap: wrap; }
 .cpr > .uinfop { flex: 1 1 100%; }
-.cpc { display: flex; flex-direction: column; align-items: flex-start; }
-.cpc > small { display: flex; align-items: center; gap: 3px; font-size: .6rem; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 2px; white-space: nowrap; }
-.cpc .winfo { width: 14px; height: 14px; font-size: .58rem; border-width: 1.2px; }
+.cpc { display: flex; flex-direction: column; align-items: center; }
+.cpc > small { display: flex; align-items: center; justify-content: center; gap: 3px; text-align: center; font-size: .6rem; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 2px; white-space: nowrap; }
+.cpc .winfo, .cdl .uinfo { width: 14px; height: 14px; font-size: .58rem; border-width: 1.2px; }
 .cdpack { padding: 8px; margin-top: 8px; }
 .cdpn { flex: 1; font-weight: 700; }
 .cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
@@ -1771,7 +1773,7 @@ section.rcat .rc { text-align: right; }
   function renderAdmin() {
     $('#cartbar').hidden = true; closeModal();
     var root = $('#app');
-    root.innerHTML = '<div class="wrap admin"><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
+    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
     if (store.mode === 'firebase') {
       fb.auth.onAuthStateChanged(function (u) {
         var box = $('#adm'); if (!box) return;
