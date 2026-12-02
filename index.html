@@ -418,6 +418,8 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .tip .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 .cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; }
 .cust .ccons input { width: 20px; height: 20px; accent-color: var(--green); }
+.chefh.adm { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); margin: 0; width: min(24vw, 84px); z-index: 6; pointer-events: none; }
+.wrap.admin .backrow { min-height: 225px; align-items: flex-start; }
 .chefh { display: block; height: auto; margin: 22px auto 0; width: min(34vw, 130px); }
 .custwarn { color: #c0141c; font-weight: 800; margin: 6px 0 8px; }
 #pnwa { background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; border: 3px solid #4a3519; border-radius: 99px; font-weight: 800; box-shadow: none; }
@@ -1812,7 +1814,7 @@ section.rcat .rc { text-align: right; }
   function renderAdmin() {
     $('#cartbar').hidden = true; closeModal();
     var root = $('#app');
-    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
+    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><img class="chefh adm" src="images/chef.png" alt=""><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
     if (store.mode === 'firebase') {
       fb.auth.onAuthStateChanged(function (u) {
         var box = $('#adm'); if (!box) return;
