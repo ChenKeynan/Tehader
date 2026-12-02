@@ -459,6 +459,17 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .cnote .cnmore { flex: none; visibility: hidden; color: #000; font-size: .7rem; font-weight: 400; line-height: 1; }
 .cust .cnote input:focus { outline: none; border-bottom-width: 2.5px; }
 /* עלויות */
+.cbar .cbs, .cpnew .cbs { padding: 0 8px; line-height: 1.4; font-size: .9rem; flex: none; border-radius: 10px; }
+.cbar .btn.ghost.cbs, .cpnew .btn.ghost.cbs { border-width: 1.5px; }
+.cpnew .cfr { display: flex; gap: 6px; margin: 0 0 6px; }
+.cpnew .cfr > .cpc { flex: 1 1 0; min-width: 0; align-items: stretch; }
+.cpnew .cpc > small { justify-content: flex-start; }
+.cpnew .cpin { height: 1.65em; font-size: .9rem; padding: 0 6px; width: 100%; }
+.cpnew .cfx { position: relative; display: block; }
+.cpnew .cfx select.cpin { padding-left: 16px; }
+.cpnew .cfm { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; visibility: hidden; pointer-events: none; }
+.cpnew input[type=file] { font-size: .75rem; max-width: 100%; }
+.cpnew .cfb { display: flex; gap: 8px; margin-top: 4px; }
 .cbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .cpin { font: inherit; font-size: .9rem; height: 32px; box-sizing: border-box; padding: 0 8px; line-height: 1.2; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
 .cpin[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -1613,6 +1624,18 @@ section.rcat .rc { text-align: right; }
   }
   window.addEventListener('resize', function () { cMoreAll(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cMoreAll(); });
+  function cfMark(w) {   // משולש שחור ◀ כשהטקסט ארוך מהתיבה ויש המשך
+    var el = w.querySelector('input,select'), m = w.querySelector('.cfm'); if (!el || !m) return;
+    var more;
+    if (el.tagName === 'SELECT') {
+      var ctx = cMoreAll.cx || (cMoreAll.cx = document.createElement('canvas').getContext('2d')), cs = getComputedStyle(el), o = el.options[el.selectedIndex];
+      ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      more = !!o && ctx.measureText(o.textContent).width > el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 14;
+    } else more = el.scrollWidth > el.clientWidth + 1 && Math.abs(el.scrollLeft) + el.clientWidth < el.scrollWidth - 2;
+    m.style.visibility = more ? 'visible' : 'hidden';
+  }
+  function cfAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('.cfx'), cfMark); }
+  window.addEventListener('resize', function () { cfAll(); });
   function cLbl(t, html) { return '<div class="cpc"><small>' + t + '</small>' + html + '</div>'; }
   function cpRow(p) {
     var src = p.img || pnPic(p.name), per = cBase(p), pu = p.unit === 'יחידה' ? 'ליחידה' : (p.unit === 'ליטר' || p.unit === 'מ"ל' ? 'ל-100 מ"ל' : "ל-100 גר'"), id = esc(p.id);
@@ -1624,9 +1647,13 @@ section.rcat .rc { text-align: right; }
       '<div class="cpu">עלות ' + pu + ': <b>' + money2(per * (p.unit === 'יחידה' ? 1 : 100)) + ' ₪</b></div></div>' + (cWinfo === p.id ? C_WINFO : '') + '</div>';
   }
   function cProdsHtml() {
-    var h = '<div class="cbar"><button type="button" class="btn alt" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
-    if (cpForm) h += '<div class="rc"><label class="field"><span>שם</span><input id="cpname" type="text" maxlength="40"></label><div class="grid2"><label class="field"><span>קטגוריה</span><select id="cpcat">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label><label class="field"><span>תמונה (אופציונלי)</span><input id="cpfile" type="file" accept="image/*"></label></div>' +
-      '<div class="grid2"><label class="field"><span>כמות</span><input id="cpqty" type="number" min="0" step="any" inputmode="decimal" value="1"></label><label class="field"><span>יחידה</span>' + cSel('id="cpunit"', C_UNITS, 'יחידה') + '</label></div><label class="field"><span>מחיר (₪)</span><input id="cppr" type="number" min="0" step="any" inputmode="decimal"></label><button type="button" class="btn" id="cpsave">הוסף</button> <button type="button" class="btn ghost" id="cpcancel">ביטול</button><div class="msg err" id="cperr"></div></div>';
+    var h = '<div class="cbar"><button type="button" class="btn alt cbs" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost cbs" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
+    if (cpForm) h += '<div class="rc cpnew"><div class="cfr">' +
+      '<div class="cpc cfw"><small>שם</small><span class="cfx"><input id="cpname" class="cpin" type="text" maxlength="40"><i class="cfm" aria-hidden="true">◀</i></span></div>' +
+      '<div class="cpc cfw"><small>קטגוריה</small><span class="cfx"><select id="cpcat" class="cpin">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span></div></div>' +
+      '<div class="cfr">' + cLbl('כמות', '<input id="cpqty" class="cpin" type="number" min="0" step="any" inputmode="decimal" value="1">') + cLbl("יח' מידה", cSel('id="cpunit"', C_UNITS, 'יחידה')) + cLbl('מחיר (₪)', '<input id="cppr" class="cpin" type="number" min="0" step="any" inputmode="decimal">') + '</div>' +
+      '<div class="cfr"><div class="cpc cfw"><small>תמונה (אופציונלי)</small><input id="cpfile" type="file" accept="image/*"></div></div>' +
+      '<div class="cfb"><button type="button" class="btn cbs" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
     h += '<nav class="rcnav cpchips"><div class="row">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<button type="button" class="chip" data-ccat="' + c[0] + '"' + (c[0] === cCat ? ' aria-current="true"' : '') + '>' + c[1] + '</button>'; }).join('') + '</div></nav>';
     var cats = PN_CATS.filter(function (c) { return cCat === 'all' || cCat === c[0]; }), seen = {};
     h += cats.map(function (c) {
@@ -1641,13 +1668,16 @@ section.rcat .rc { text-align: right; }
   var C_LINE_UNITS = ['גרם', 'מ"ל', 'ק"ג', 'יחידה'];
   function cDishHtml() {
     var all = cAllItems(); if (!cDish || !findItem(cDish)) cDish = all[0].it.id;
-    var it = findItem(cDish), d = COSTS.dish[cDish] || { lines: [] }, mode = cMode(it), sc = cScale(it), groups = {}, h = '';
+    var it = findItem(cDish), d = COSTS.dish[cDish] || { lines: [] }, mode = cMode(it), groups = {}, h = '';
+    var isSide = all.some(function (x) { return x.it.id === cDish && x.cat === 'תוספות'; }), sizes = isSide ? [500, 1000] : [250, 500, 1000];
+    if (sizes.indexOf(cPort) < 0) cPort = sizes[0];
+    var sc = cScale(it);
     all.forEach(function (x) { (groups[x.cat] = groups[x.cat] || []).push(x.it); });
     h += '<section class="rcat"><h2>הרכב מנות</h2><label class="field" style="text-align:right"><span>מנה</span><select id="cdsel" class="cpin cdname">' + Object.keys(groups).map(function (g) {
       return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (x) { var has = COSTS.dish[x.id] && (COSTS.dish[x.id].lines || []).length; return '<option value="' + x.id + '"' + (x.id === cDish ? ' selected' : '') + '>' + esc(x.name) + (has ? ' ✓' : '') + '</option>'; }).join('') + '</optgroup>';
     }).join('') + '</select></label>';
     if (!COSTS.prods.length) return h + '<p class="meta">הוסף קודם פרודוקטים בלשונית "פרודוקטים".</p></section>';
-    if (mode === 'g') h += '<div class="cport" role="group" aria-label="גודל מנה">' + [250, 500, 1000].map(function (g) { return '<button type="button" class="chip" data-cport="' + g + '"' + (g === cPort ? ' aria-current="true"' : '') + '>קופסת ' + g + '</button>'; }).join('') + '</div><p class="meta" style="text-align:right;margin:2px 0 8px">שינוי כמות באחת המנות מעדכן אוטומטית את כולן.</p>';
+    if (mode === 'g') h += '<div class="cport" role="group" aria-label="גודל מנה">' + sizes.map(function (g) { return '<button type="button" class="chip" data-cport="' + g + '"' + (g === cPort ? ' aria-current="true"' : '') + '>קופסת ' + g + '</button>'; }).join('') + '</div><p class="meta" style="text-align:right;margin:2px 0 8px">שינוי כמות באחת המנות מעדכן אוטומטית את כולן.</p>';
     else h += '<p class="meta" style="text-align:right;margin:2px 0 8px">הרכב ליחידה אחת.</p>';
     var opts = '<option value="">בחר רכיב</option>' + PN_CATS.concat([['', 'אחר']]).map(function (c) {
       var a = COSTS.prods.filter(function (p) { return c[0] ? p.cat === c[0] : !PN_CATS.some(function (k) { return k[0] === p.cat; }); }); if (!a.length) return '';
@@ -1865,7 +1895,7 @@ section.rcat .rc { text-align: right; }
         else if (tab === 'recipes') p.innerHTML = recipesHtml();
         else if (tab === 'pantry') p.innerHTML = pantryHtml();
         else if (tab === 'bom') p.innerHTML = bomHtml();
-        else if (tab === 'costs') { p.innerHTML = costsHtml(orders); cMoreAll(p); }
+        else if (tab === 'costs') { p.innerHTML = costsHtml(orders); cMoreAll(p); cfAll(p); }
         else if (tab === 'consent') p.innerHTML = consentHtml();
         else if (tab === 'tips') p.innerHTML = tipsHtml();
         else p.innerHTML = '<div class="soon">הלשונית הזו עדיין בבנייה.</div>';
@@ -1920,6 +1950,7 @@ section.rcat .rc { text-align: right; }
       if (d.cx != null) { var row = COSTS[d.cx][Number(d.i)]; if (!row) return true; if (d.f === 'n') row.n = String(t.value).trim().slice(0, 40); else row.v = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
       return false;
     }
+    box.addEventListener('input', function (e) { var cx = e.target && e.target.closest && e.target.closest('.cfx'); if (cx) cfMark(cx); });
     box.addEventListener('input', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); });
     box.addEventListener('scroll', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); }, true);
     box.addEventListener('change', function (e) {
