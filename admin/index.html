@@ -465,8 +465,8 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cdl .pdel { padding: 2px 3px; }
 .cpf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .cpf select.cpin, .cdl select.cpin:not(.cdp), .cprow select.cpin { width: 70px; flex: none; padding: 0 4px; }
-.cdl select.cpin:not(.cdp) { width: 52px; min-width: 0; max-width: 52px; padding: 0 2px 0 12px; font-size: .85rem; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23666'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 3px center; }
-.cdl .cpw { width: 54px !important; }
+.cdl select.cpin:not(.cdp) { width: 48px; min-width: 0; max-width: 48px; padding: 0 2px 0 12px; font-size: .85rem; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23666'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 3px center; }
+.cdl .cpw { width: 48px !important; }
 .cdl .cpw .cpin { padding: 0 4px; text-align: center; }
 .cpw { position: relative; display: inline-block; flex: none; }
 .cpw .cpin { width: 100%; }
@@ -478,10 +478,13 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cdname { width: 100%; font-weight: 800; font-size: calc(1rem + 1pt); height: 38px; }
 .cport { display: flex; gap: 8px; margin: 4px 0; }
 .cport .chip { flex: 1; padding: 6px 4px; }
-.cdbox { padding: 10px 8px; }
+.cdbox { padding: 10px 6px; }
 .cdl { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .9rem; }
-.cdl .cdp { flex: 100 1 auto; min-width: 60px; max-width: 100%; padding: 0 6px; }   /* רוחב לפי אורך השם; גדל לפי המקום הפנוי */
-.cdl .cdr { display: flex; align-items: center; gap: 3px; flex: 1 1 auto; }
+.cdl .cdpw { position: relative; flex: 1 1 0; min-width: 0; }   /* כל תיבות שם הרכיב באותו רוחב: מה שנשאר בשורה */
+.cdl .cdp { width: 100%; padding: 0 8px 0 28px; text-overflow: clip; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23444' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 7px center; }
+.cdl .cmore { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; display: none; pointer-events: none; }
+.cdl .cdpw.more .cmore { display: block; }
+.cdl .cdr { display: flex; align-items: center; gap: 3px; flex: none; }
 /* תיבות הפרודוקט (כמות, יחידה, מחיר, פחת) בשורה אחת בדיוק לפי רוחב שם הפרודוקט, בלי לחרוג */
 .cpf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px; }
 .cpf .cpw { display: block; width: 100% !important; }
@@ -489,7 +492,7 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cpf .cpin { font-size: .85rem; padding-inline: 4px; }
 .cpf .cpw:has(i) .cpin { padding-left: 15px; }
 .cpf .cpw i { left: 4px; font-size: .75rem; }
-.cdl .cdc { margin-inline-start: auto; min-width: 60px; text-align: center; }
+.cdl .cdc { margin-inline-start: auto; min-width: 56px; text-align: center; }
 .uinfo, .winfo { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border: 1.5px solid #d32f2f; border-radius: 50%; background: none; color: #d32f2f; font: italic 700 .72rem/1 Georgia, 'Times New Roman', serif; cursor: pointer; vertical-align: middle; -webkit-tap-highlight-color: transparent; }
 .uinfo[aria-expanded="true"], .winfo[aria-expanded="true"] { background: #d32f2f; color: #fff; }
 .uinfop { flex: 1 1 100%; background: var(--orange-soft); border-radius: 8px; padding: 8px 10px; font-size: .85rem; line-height: 1.7; text-align: right; margin-top: 6px; }
@@ -1590,6 +1593,17 @@ section.rcat .rc { text-align: right; }
   function cField(attr, v, ph, suf, w) { return '<span class="cpw" style="width:' + w + 'px"><input type="number" class="cpin" min="0" step="any" inputmode="decimal" ' + attr + ' placeholder="' + esc(ph || '') + '" value="' + esc(v ? v : '') + '">' + (suf ? '<i>' + suf + '</i>' : '') + '</span>'; }
   function cSel(attr, opts, cur) { return '<select class="cpin" ' + attr + '>' + opts.map(function (u) { return '<option value="' + esc(u) + '"' + (u === cur ? ' selected' : '') + '>' + esc(C_UL[u] || u) + '</option>'; }).join('') + '</select>'; }
   // ----- פרודוקטים -----
+  // משולש שחור משמאל לשם הרכיב כשהשם ארוך מהתיבה ויש המשך
+  function cMoreAll(root) {
+    var ctx = cMoreAll.cx || (cMoreAll.cx = document.createElement('canvas').getContext('2d'));
+    Array.prototype.forEach.call((root || document).querySelectorAll('.cdpw'), function (w) {
+      var sel = w.querySelector('select'), cs = getComputedStyle(sel), o = sel.options[sel.selectedIndex], txt = o ? o.textContent : '';
+      ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      w.classList.toggle('more', ctx.measureText(txt).width > sel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    });
+  }
+  window.addEventListener('resize', function () { cMoreAll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cMoreAll(); });
   function cLbl(t, html) { return '<div class="cpc"><small>' + t + '</small>' + html + '</div>'; }
   function cpRow(p) {
     var src = p.img || pnPic(p.name), per = cBase(p), pu = p.unit === 'יחידה' ? 'ליחידה' : (p.unit === 'ליטר' || p.unit === 'מ"ל' ? 'ל-100 מ"ל' : "ל-100 גר'"), id = esc(p.id);
@@ -1633,14 +1647,15 @@ section.rcat .rc { text-align: right; }
     h += '<div class="rc cdbox">' + (d.lines || []).map(function (l, i) {
       var size = mode === 'g' ? cPort : 0, p = cLineProd(l, size), isBox = cIsBox(l, size), lid = p ? p.id : (l.p || ''), f = p ? cFam(p.unit) : null, keys = p ? Object.keys(f) : C_LINE_UNITS, u = keys.indexOf(l.u) >= 0 ? l.u : keys[0];
       var nl = Math.max(4, String(p ? p.name : '').length);   // רוחב השם שנבחר: אם הכל נכנס בשורה אחת הוא נשאר בה, אחרת הפקדים יורדים לשורה חדשה
-      return '<div class="cdl"><select class="cpin cdp" style="flex-basis:calc(' + nl + 'ch + 30px)" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + lid + '"', 'value="' + lid + '" selected') + '</select><span class="cdr">' +
+      return '<div class="cdl"><span class="cdpw"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + lid + '"', 'value="' + lid + '" selected') + '</select><i class="cmore" aria-hidden="true">◀</i></span><span class="cdr">' +
         cField('data-dl="' + i + '" data-f="q" aria-label="כמות"', cRnd((Number(l.q) || 0) * (isBox ? 1 : sc)), '', '', 58) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידת מידה"', keys, u) +
         '<button type="button" class="uinfo" data-uinfo="' + i + '" aria-label="מידע על יחידות מידה" aria-expanded="' + (cUinfo === i) + '">i</button>' +
         '<span class="cdc">' + money2(cLineCostP(l, size)) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
     }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
+    var bxn = function (size) { return size && (d.lines || []).some(function (l) { return cIsBox(l, size); }) ? ' <small style="font-size:.7rem;font-weight:400">(כולל את הקופסא)</small>' : ''; };
     var tot = cDishCostP(cDish, mode === 'g' ? cPort : 0);
-    h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים' + (mode === 'g' ? ' ל-' + cPort + " גר'" : ' ליחידה') + ': ' + money2(tot) + ' ₪</b>';
-    if (mode === 'g') { h += '<p class="meta" style="margin:6px 0 0">עלות ל-100 גרם: <b>' + money2(cDishCostP(cDish, 250, true) / 250 * 100) + ' ₪</b> <small style="font-size:.7rem">(העלות ל-100 גר\' אינה כוללת את הקופסה)</small></p>'; (it.opts || []).forEach(function (o) { h += '<p class="meta" style="margin:4px 0 0">' + esc(o.n) + ': רכיבים <b>' + money2(cDishCostP(cDish, optGrams(o))) + ' ₪</b></p>'; }); }
+    h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים' + (mode === 'g' ? ' ל-' + cPort + " גר'" : ' ליחידה') + ': ' + money2(tot) + ' ₪' + bxn(mode === 'g' ? cPort : 0) + '</b>';
+    if (mode === 'g') { h += '<p class="meta" style="margin:6px 0 0">עלות ל-100 גרם: <b>' + money2(cDishCostP(cDish, 250, true) / 250 * 100) + ' ₪</b> <small style="font-size:.7rem">(לא כולל הקופסא)</small></p>'; (it.opts || []).forEach(function (o) { h += '<p class="meta" style="margin:4px 0 0">' + esc(o.n) + ': רכיבים <b>' + money2(cDishCostP(cDish, optGrams(o))) + ' ₪</b>' + bxn(optGrams(o)) + '</p>'; }); }
     return h + '</div></section>';
   }
   // ----- רווח גולמי -----
@@ -1830,7 +1845,7 @@ section.rcat .rc { text-align: right; }
         else if (tab === 'recipes') p.innerHTML = recipesHtml();
         else if (tab === 'pantry') p.innerHTML = pantryHtml();
         else if (tab === 'bom') p.innerHTML = bomHtml();
-        else if (tab === 'costs') p.innerHTML = costsHtml(orders);
+        else if (tab === 'costs') { p.innerHTML = costsHtml(orders); cMoreAll(p); }
         else p.innerHTML = '<div class="soon">הלשונית הזו עדיין בבנייה.</div>';
       }
     }
