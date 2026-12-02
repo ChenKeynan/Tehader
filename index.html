@@ -418,7 +418,7 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .tip .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 .cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; }
 .cust .ccons input { width: 20px; height: 20px; accent-color: var(--green); }
-.chefh.adm { display: block; position: static; transform: none; margin: -4px auto -16px; width: min(36vw, 126px); aspect-ratio: 345 / 400; object-fit: cover; object-position: 50% 54%; pointer-events: none; }
+.chefh.adm { display: block; position: static; transform: none; margin: -56px auto -6px; width: min(72vw, 252px); aspect-ratio: 345 / 400; object-fit: cover; object-position: 50% 54%; pointer-events: none; }
 .chefh { display: block; height: auto; margin: 22px auto 0; width: min(34vw, 130px); }
 .custwarn { color: #c0141c; font-weight: 800; margin: 6px 0 8px; }
 #pnwa { background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; border: 3px solid #4a3519; border-radius: 99px; font-weight: 800; box-shadow: none; }
@@ -1813,7 +1813,7 @@ section.rcat .rc { text-align: right; }
   function renderAdmin() {
     $('#cartbar').hidden = true; closeModal();
     var root = $('#app');
-    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><img class="chefh adm" src="images/chef.png" alt=""><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
+    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><img class="chefh adm" src="images/chef.png" alt=""><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
     if (store.mode === 'firebase') {
       fb.auth.onAuthStateChanged(function (u) {
         var box = $('#adm'); if (!box) return;
