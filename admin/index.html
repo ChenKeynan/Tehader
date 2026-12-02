@@ -460,6 +460,8 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .cnote input:focus { outline: none; border-bottom-width: 2.5px; }
 /* עלויות */
 .cbar .cbs, .cpnew .cbs { padding: 0 8px; line-height: 1.4; font-size: .9rem; flex: none; border-radius: 10px; }
+.cbar { padding-inline-start: 16px; }
+.cbar .cbs { padding: 4px 8px; }
 .cbar .btn.ghost.cbs, .cpnew .btn.ghost.cbs { border-width: 1.5px; }
 .cpnew .cfr { display: flex; gap: 6px; margin: 0 0 6px; }
 .cpnew .cfr > .cpc { flex: 1 1 0; min-width: 0; align-items: stretch; }
@@ -470,6 +472,13 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cpnew .cfm { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; visibility: hidden; pointer-events: none; }
 .cpnew input[type=file] { font-size: .75rem; max-width: 100%; }
 .cpnew .cfb { display: flex; gap: 8px; margin-top: 4px; }
+.cdt { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: center; table-layout: fixed; }
+.cdt th, .cdt td { border: 1px solid var(--line); padding: 5px 2px; }
+.cdt tr.cdh th { background: var(--green); color: var(--green-ink); font-weight: 800; font-size: .85rem; }
+.cdt th[scope=row] { background: var(--orange-soft); font-size: .72rem; font-weight: 800; width: 15%; }
+.cdt tr.cdh th[scope=row] { background: var(--green); }
+.cdt td.cdv { font-weight: 800; font-size: .92rem; }
+.cdt tr.cdn td { font-size: .68rem; line-height: 1.25; color: var(--muted); }
 .cbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .cpin { font: inherit; font-size: .9rem; height: 32px; box-sizing: border-box; padding: 0 8px; line-height: 1.2; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
 .cpin[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -1520,7 +1529,7 @@ section.rcat .rc { text-align: right; }
   var C_WINFO = "<div class=\"uinfop\" role=\"note\"><b>הדרך המקובלת לחישוב פחת</b><br>• <b><u>בדיקת תפוקה (Yield Test):</u></b> שוקלים מנה גולמית (למשל 5 ק\"ג), מנקים ומעבדים בדיוק כמו בעבודה השוטפת, שוקלים את מה שנשאר, ומחשבים: משקל נקי ÷ משקל גולמי × 100. זה אחוז התפוקה, והפחת הוא ההשלמה ל-100.<br>• <b><u>מדגם מייצג:</u></b> מחשבים על כמות גדולה ולא על ירק בודד, וכוללים ירקות בגדלים שונים מתוך המשלוח.<br>• <b><u>אותה שיטת עבודה:</u></b> הפחת תלוי בצורת הניקוי (קילוף ידני מול מכונה, עובי חיתוך, האם מסירים עלים חיצוניים בכרוב או חסה), ולכן בודקים עם העובד והכלים שעובדים בפועל.<br>• <b><u>עדכון תקופתי:</u></b> כדאי לחזור על הבדיקה בין עונות ובין ספקים, כי הפחת משתנה.<br><br>משתמשים בתוצאה לחישוב עלות מנה:<br>מחיר גולמי ÷ אחוז תפוקה = עלות לק\"ג נקי.<br><br>הפחת מחושב באחוזים, והוא ההשלמה ל-100 של אחוז התפוקה.<br>פחת % = 100 − תפוקה %<br><br>דוגמה: שוקלים 5 ק\"ג בצל גולמי, אחרי ניקוי נשארו 4.4 ק\"ג.<br>• תפוקה = 4.4 ÷ 5 × 100 = 88%<br>• פחת = 100 − 88 = 12%<br><br>ואם צריך את הפחת במשקל: 5 − 4.4 = 0.6 ק\"ג</div>";
   var cUinfo = -1;   // שורת הרכיב שבה פתוח מידע על יחידות המידה
   var C_UINFO = '<div class="uinfop" role="note"><b>יחידות מידה</b><br>כפית = 5 מ"ל או 5 גר\'<br>כף נוזל = 15 מ"ל (מים / שמן)<br>כף יבשה = 10 גר\' (תבלינים יבשים)<br>קורט = 0.5 גר\'</div>';
-  var C_UNITS = ['יחידה', 'גרם', 'ק"ג', 'מ"ל', 'ליטר'];
+  var C_UNITS = ['יחידה', 'מארז', 'גרם', 'ק"ג', 'מ"ל', 'ליטר'];
   var C_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   var C_PACKS = ['קופסת 250', 'קופסת 500', 'קופסת ליטר'];
   function costsNorm(v) {
@@ -1556,7 +1565,8 @@ section.rcat .rc { text-align: right; }
   function costsSave() { return store.saveCosts(COSTS); }
   function money2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
   function optGrams(o) { return /ליטר/.test(o.n) ? 1000 : (/250/.test(o.n) ? 250 : (/500/.test(o.n) ? 500 : 0)); }
-  function cFam(u) { return u === 'יחידה' ? C_CNT : C_WGT; }
+  function cIsCnt(u) { return u === 'יחידה' || u === 'מארז'; }
+  function cFam(u) { if (!cIsCnt(u)) return C_WGT; var o = {}; o[u] = 1; return o; }
   var cPort = 250;   // אחת משלוש המנות (250/500/1000 גר') שמוצגת ונערכת; הנתונים נשמרים לפי 250 גר'
   function cScale(it) { return cMode(it) === 'g' ? cPort / 250 : 1; }
   function cRnd(x) { return Number((Number(x) || 0).toFixed(3)); }
@@ -1638,13 +1648,13 @@ section.rcat .rc { text-align: right; }
   window.addEventListener('resize', function () { cfAll(); });
   function cLbl(t, html) { return '<div class="cpc"><small>' + t + '</small>' + html + '</div>'; }
   function cpRow(p) {
-    var src = p.img || pnPic(p.name), per = cBase(p), pu = p.unit === 'יחידה' ? 'ליחידה' : (p.unit === 'ליטר' || p.unit === 'מ"ל' ? 'ל-100 מ"ל' : "ל-100 גר'"), id = esc(p.id);
+    var src = p.img || pnPic(p.name), per = cBase(p), pu = p.unit === 'יחידה' ? 'ליחידה' : p.unit === 'מארז' ? 'למארז' : (p.unit === 'ליטר' || p.unit === 'מ"ל' ? 'ל-100 מ"ל' : "ל-100 גר'"), id = esc(p.id);
     var im = '<label class="cpimg" title="לחץ להחלפת תמונה">' + (src ? '<img class="pi" alt="" src="' + esc(src) + '" onerror="var d=document.createElement(\'span\');d.className=\'pi\';d.textContent=\'📦\';this.replaceWith(d)">' : '<span class="pi" aria-hidden="true">📦</span>') + '<input type="file" accept="image/*" data-cpimg="' + id + '" hidden></label>';
     return '<div class="cpr">' + im + '<div class="cpmain"><div class="cph"><input type="text" class="cpin cpname" maxlength="40" data-cp="' + id + '" data-f="name" value="' + esc(p.name) + '" aria-label="שם"><button type="button" class="pdel" data-cpdel="' + id + '" aria-label="מחק פרודוקט">✕</button></div>' +
       '<div class="cpf">' + cLbl('כמות', cField('data-cp="' + id + '" data-f="qty" aria-label="כמות באריזה"', p.qty, '', '', 62)) + cLbl("יח' מידה", cSel('data-cp="' + id + '" data-f="unit" aria-label="יחידת מידה"', C_UNITS, p.unit)) +
       cLbl('מחיר', cField('data-cp="' + id + '" data-f="price" aria-label="מחיר"', p.price, '', '₪', 82)) +
       cLbl('פחת (%)<button type="button" class="winfo" data-winfo="' + id + '" aria-label="איך מחשבים פחת" aria-expanded="' + (cWinfo === p.id) + '">i</button>', cField('data-cp="' + id + '" data-f="waste" aria-label="פחת"', p.waste || 0, '', '%', 66)) + '</div>' +
-      '<div class="cpu">עלות ' + pu + ': <b>' + money2(per * (p.unit === 'יחידה' ? 1 : 100)) + ' ₪</b></div></div>' + (cWinfo === p.id ? C_WINFO : '') + '</div>';
+      '<div class="cpu">עלות ' + pu + ': <b>' + money2(per * (cIsCnt(p.unit) ? 1 : 100)) + ' ₪</b></div></div>' + (cWinfo === p.id ? C_WINFO : '') + '</div>';
   }
   function cProdsHtml() {
     var h = '<div class="cbar"><button type="button" class="btn alt cbs" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost cbs" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
@@ -1691,10 +1701,17 @@ section.rcat .rc { text-align: right; }
         '<button type="button" class="uinfo" data-uinfo="' + i + '" aria-label="מידע על יחידות מידה" aria-expanded="' + (cUinfo === i) + '">i</button>' +
         '<span class="cdc">' + money2(cLineCostP(l, size)) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
     }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
-    var bxn = function (size) { return size && (d.lines || []).some(function (l) { return cIsBox(l, size); }) ? ' <small style="font-size:.7rem;font-weight:400">(כולל את הקופסא)</small>' : ''; };
-    var tot = cDishCostP(cDish, mode === 'g' ? cPort : 0);
-    h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים' + (mode === 'g' ? ' ל-' + cPort + " גר'" : ' ליחידה') + ': ' + money2(tot) + ' ₪' + bxn(mode === 'g' ? cPort : 0) + '</b>';
-    if (mode === 'g') { h += '<p class="meta" style="margin:6px 0 0">עלות ל-100 גרם: <b>' + money2(cDishCostP(cDish, 250, true) / 250 * 100) + ' ₪</b> <small style="font-size:.7rem">(לא כולל הקופסא)</small></p>'; (it.opts || []).forEach(function (o) { h += '<p class="meta" style="margin:4px 0 0">' + esc(o.n) + ': רכיבים <b>' + money2(cDishCostP(cDish, optGrams(o))) + ' ₪</b>' + bxn(optGrams(o)) + '</p>'; }); }
+    var hasBox = function (size) { return size && (d.lines || []).some(function (l) { return cIsBox(l, size); }); };
+    if (mode !== 'g') {
+      h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים ליחידה: ' + money2(cDishCostP(cDish, 0)) + ' ₪</b>';
+    } else {
+      var cols = [100].concat(sizes);
+      h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים</b><table class="cdt"><tbody>' +
+        '<tr class="cdh"><th scope="row">גודל</th>' + cols.map(function (g) { return '<th scope="col">' + g + " גר'" + '</th>'; }).join('') + '</tr>' +
+        '<tr><th scope="row">עלות</th>' + cols.map(function (g) { return '<td class="cdv">' + money2(g === 100 ? cDishCostP(cDish, 250, true) / 250 * 100 : cDishCostP(cDish, g)) + ' ₪</td>'; }).join('') + '</tr>' +
+        '<tr class="cdn"><th scope="row">הערה</th>' + cols.map(function (g) { return '<td>' + (g === 100 ? 'לא כולל הקופסא' : (hasBox(g) ? 'כולל את הקופסא' : 'ללא קופסא')) + '</td>'; }).join('') + '</tr>' +
+        '</tbody></table>';
+    }
     return h + '</div></section>';
   }
   // ----- רווח גולמי -----
@@ -1916,7 +1933,7 @@ section.rcat .rc { text-align: right; }
       if (t.id === 'cpimp') {
         var added = 0; (PANTRY || []).forEach(function (pi) {
           if (COSTS.prods.some(function (p) { return p.name === pi.name; })) return;
-          var u = (pi.unit === 'גרם' || pi.unit === 'ק"ג' || pi.unit === 'יחידה') ? pi.unit : 'יחידה', q = { id: 'p' + Date.now() + '_' + added, name: pi.name, cat: pi.cat || 'grocery', qty: 1, unit: u, price: 0, waste: 0 };
+          var u = (pi.unit === 'גרם' || pi.unit === 'ק"ג' || pi.unit === 'יחידה' || pi.unit === 'מארז') ? pi.unit : 'יחידה', q = { id: 'p' + Date.now() + '_' + added, name: pi.name, cat: pi.cat || 'grocery', qty: 1, unit: u, price: 0, waste: 0 };
           if (pi.img) q.img = pi.img; COSTS.prods.push(q); added++;
         });
         if (added) costsSave(); alert(added ? 'יובאו ' + added + ' פרודוקטים מהמזווה. יש להזין להם כמות ומחיר.' : 'אין פרודוקטים חדשים לייבוא.'); paint(); return true;
@@ -1939,7 +1956,7 @@ section.rcat .rc { text-align: right; }
       if (t.id === 'cdsel') { cDish = t.value; paint(); return true; }
       if (d.dl != null) {
         l = cD(cDish).lines[Number(d.dl)]; if (!l) return true; f = d.f;
-        if (f === 'q') { var itd = findItem(cDish); l.q = Math.max(0, Number(t.value) || 0) / (itd && !cIsBox(l, cMode(itd) === 'g' ? cPort : 0) ? cScale(itd) : 1); } else { l[f] = t.value; if (f === 'p') { var pp = cProd(t.value); l.u = pp && pp.unit === 'יחידה' ? 'יחידה' : 'גרם'; } }
+        if (f === 'q') { var itd = findItem(cDish); l.q = Math.max(0, Number(t.value) || 0) / (itd && !cIsBox(l, cMode(itd) === 'g' ? cPort : 0) ? cScale(itd) : 1); } else { l[f] = t.value; if (f === 'p') { var pp = cProd(t.value); l.u = pp && cIsCnt(pp.unit) ? pp.unit : 'גרם'; } }
         costsSave(); paint(); return true;
       }
       if (d.pk != null) { COSTS.pk[d.pk] = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
