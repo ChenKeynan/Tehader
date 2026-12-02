@@ -1559,6 +1559,7 @@ section.rcat .rc { text-align: right; }
       }); d.yield = tgt;
     });
     if (!c.opex) c.opex = ['שכירות', 'חשמל', 'מים', 'גז', 'פרסום ושיווק', 'אינטרנט וטלפון', 'ביטוח', 'תחזוקה'].map(function (n) { return { n: n, v: 0 }; });
+    if (!Array.isArray(c.months)) c.months = [];
     if (!c.below) c.below = ['ריבית', 'פחת ציוד'].map(function (n) { return { n: n, v: 0 }; });
     return c;
   }
@@ -1596,10 +1597,31 @@ section.rcat .rc { text-align: right; }
   function cMonthKey(ms) { var d = new Date(ms); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
   function cMonthLbl(k) { var p = k.split('-'); return C_MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
   function cFindItem(name) { var a = cAllItems(); for (var i = 0; i < a.length; i++) if (a[i].it.name === name) return a[i].it; return null; }
+  // תקופה: חודש (YYYY-MM), רבעון (Q:YYYY-N) או שנה (Y:YYYY). כל החודשים שנראו נשמרים ב-COSTS.months ולא נעלמים
+  function cKnownMonths(orders) {
+    var ks = {}, now = cMonthKey(Date.now());
+    ks[now] = 1; (COSTS.months || []).forEach(function (k) { ks[k] = 1; }); (orders || []).forEach(function (o) { if (o.tsd) ks[cMonthKey(o.tsd)] = 1; });
+    var a = Object.keys(ks).sort(), y = Number(a[0].split('-')[0]), m = Number(a[0].split('-')[1]);
+    for (; y * 12 + m <= Number(now.split('-')[0]) * 12 + Number(now.split('-')[1]); m++) { if (m > 12) { m = 1; y++; } ks[y + '-' + pad2(m)] = 1; }   // גם חודשים בלי הזמנות
+    return Object.keys(ks).sort();
+  }
+  function cPeriod(tok, known) {
+    tok = tok || cMonthKey(Date.now()); var ks;
+    if (/^Q:/.test(tok)) { var q = tok.slice(2).split('-'); ks = known.filter(function (k) { var p = k.split('-'); return p[0] === q[0] && Math.ceil(Number(p[1]) / 3) === Number(q[1]); }); }
+    else if (/^Y:/.test(tok)) { ks = known.filter(function (k) { return k.split('-')[0] === tok.slice(2); }); }
+    else ks = [tok];
+    return { has: function (k) { return ks.indexOf(k) >= 0; }, n: Math.max(1, ks.length) };
+  }
+  function cPeriodLbl(tok) {
+    if (/^Q:/.test(tok)) { var q = tok.slice(2).split('-'); return 'רבעון ' + q[1] + ' · ' + q[0]; }
+    if (/^Y:/.test(tok)) return 'שנת ' + tok.slice(2);
+    return cMonthLbl(tok);
+  }
   function cCalc(orders, month) {
-    var r = { n: 0, boxes: 0, rev: 0, ing: 0, pack: 0, bag: 0, miss: {} };
+    var per = cPeriod(month, cKnownMonths(orders));
+    var r = { n: 0, mn: per.n, boxes: 0, rev: 0, ing: 0, pack: 0, bag: 0, miss: {} };
     (orders || []).forEach(function (o) {
-      if (!o.tsd || cMonthKey(o.tsd) !== month) return;
+      if (!o.tsd || !per.has(cMonthKey(o.tsd))) return;
       r.n++; r.rev += Number(o.total) || 0; r.bag += (Number(COSTS.bag) || 0) + (Number(COSTS.brand) || 0);
       (o.items || []).forEach(function (l) {
         var it = cFindItem(l.name), q = Number(l.qty) || 0; r.boxes += q; if (!it) { r.miss[l.name] = 1; return; }
@@ -1609,9 +1631,9 @@ section.rcat .rc { text-align: right; }
       });
     });
     r.cogs = r.ing + r.pack + r.bag; r.gross = r.rev - r.cogs;
-    r.opex = COSTS.opex.reduce(function (s, x) { return s + (Number(x.v) || 0); }, 0); r.oper = r.gross - r.opex;
+    r.opex = per.n * COSTS.opex.reduce(function (s, x) { return s + (Number(x.v) || 0); }, 0); r.oper = r.gross - r.opex;
     r.fees = r.rev * (Number(COSTS.feePct) || 0) / 100;
-    r.other = COSTS.below.reduce(function (s, x) { return s + (Number(x.v) || 0); }, 0);
+    r.other = per.n * COSTS.below.reduce(function (s, x) { return s + (Number(x.v) || 0); }, 0);
     r.pre = r.oper - r.fees - r.other; r.tax = Math.max(0, r.pre) * (Number(COSTS.taxPct) || 0) / 100; r.net = r.pre - r.tax;
     return r;
   }
@@ -1737,9 +1759,16 @@ section.rcat .rc { text-align: right; }
   // ----- דוחות חודשיים -----
   function cMonthSel(orders) {
     if (!cMonth) cMonth = cMonthKey(Date.now());
-    var ks = {}; ks[cMonthKey(Date.now())] = 1; (orders || []).forEach(function (o) { if (o.tsd) ks[cMonthKey(o.tsd)] = 1; });
-    var a = Object.keys(ks).sort().reverse(); if (a.indexOf(cMonth) < 0) a.unshift(cMonth);
-    return '<label class="field" style="text-align:right"><span>חודש</span><select id="cmon" class="cpin">' + a.map(function (k) { return '<option value="' + k + '"' + (k === cMonth ? ' selected' : '') + '>' + cMonthLbl(k) + '</option>'; }).join('') + '</select></label>';
+    var known = cKnownMonths(orders), saved = COSTS.months || [], fresh = known.filter(function (k) { return saved.indexOf(k) < 0; });
+    if (fresh.length) { COSTS.months = known; costsSave(); }   // כל החודשים נשמרים
+    var rev = known.slice().reverse(), years = {}, qs = [];
+    known.forEach(function (k) { var p = k.split('-'); years[p[0]] = 1; var q = p[0] + '-' + Math.ceil(Number(p[1]) / 3); if (qs.indexOf(q) < 0) qs.push(q); });
+    qs.reverse(); var ys = Object.keys(years).sort().reverse();
+    var op = function (v, lbl) { return '<option value="' + v + '"' + (v === cMonth ? ' selected' : '') + '>' + lbl + '</option>'; };
+    return '<label class="field" style="text-align:right"><span>תקופה</span><select id="cmon" class="cpin cdname">' +
+      '<optgroup label="חודשים">' + rev.map(function (k) { return op(k, cMonthLbl(k)); }).join('') + '</optgroup>' +
+      '<optgroup label="רבעונים">' + qs.map(function (q) { return op('Q:' + q, cPeriodLbl('Q:' + q)); }).join('') + '</optgroup>' +
+      '<optgroup label="שנה כוללת">' + ys.map(function (y) { return op('Y:' + y, cPeriodLbl('Y:' + y)); }).join('') + '</optgroup></select></label>';
   }
   function cRow(lbl, v, cls) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span><b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
   function cMissTxt(r) { var k = Object.keys(r.miss); return k.length ? '<p class="meta" style="color:#a33">עלות הרכיבים לא כוללת מנות ללא הרכב: ' + k.map(esc).join(', ') + '</p>' : ''; }
@@ -1750,12 +1779,12 @@ section.rcat .rc { text-align: right; }
   }
   function cOperHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
-    return '<section class="rcat"><h2>רווח תפעולי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים</p>' +
+    return '<section class="rcat"><h2>רווח תפעולי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('הכנסות (כולל דמי משלוח)', r.rev) + cRow('עלות רכיבים', -r.ing) + cRow('שקיות ומיתוג', -r.bag) + cRow('רווח גולמי', r.gross, 'tot') + cRow('הוצאות תפעול', -r.opex) + cRow('רווח תפעולי', r.oper, 'tot') + cMissTxt(r) + '</div>' + cRowsEd('opex', 'הוצאות תפעול') + '</section>';
   }
   function cNetHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
-    return '<section class="rcat"><h2>רווח נקי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים</p>' +
+    return '<section class="rcat"><h2>רווח נקי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot') + cMissTxt(r) + '</div>' +
       '<div class="rc"><label class="cprow"><span>עמלות סליקה (% מההכנסות)</span>' + cNum('id="cfee" aria-label="עמלות"', COSTS.feePct || 0, 70) + '</label><label class="cprow"><span>מס (% מהרווח לפני מס)</span>' + cNum('id="ctax" aria-label="מס"', COSTS.taxPct || 0, 70) + '</label></div>' + cRowsEd('below', 'הוצאות נוספות') + '</section>';
   }
