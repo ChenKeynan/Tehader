@@ -472,6 +472,18 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cpnew .cfm { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; visibility: hidden; pointer-events: none; }
 .cpnew input[type=file] { font-size: .75rem; max-width: 100%; }
 .cpnew .cfb { display: flex; gap: 8px; margin-top: 4px; }
+.cpnew .cph { gap: 6px; }
+.cpnew .cpgrow { flex: 1 1 0; min-width: 0; }
+.cpnew .cpcatw { flex: 0 0 38%; min-width: 0; }
+.cpnew .cph .cpin { width: 100%; }
+.cpnew .cpname { font-weight: 800; }
+.cpnew .cfx select.cpin { padding-left: 22px; }
+.cpnew .cpfile { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 0; font-size: .8rem; font-weight: 700; }
+.cpnew .cpfile input[type=file] { font-size: .9rem; width: 100%; }
+.cpnew .cpfile input[type=file]::file-selector-button { font: inherit; font-weight: 800; font-size: 1rem; padding: 10px 18px; margin-inline-end: 10px; border-radius: 12px; border: 2px solid #c9a15a; background: var(--card); color: var(--ink); cursor: pointer; }
+.cpnew .cfb { gap: 10px; margin-top: 12px; }
+.cpnew .cbig { flex: 1; font-size: 1.1rem; padding: 12px 10px; line-height: 1.2; border-radius: 14px; }
+
 .cdt { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: center; table-layout: fixed; }
 .cdt th, .cdt td { border: 1px solid var(--line); padding: 5px 2px; }
 .cdt tr.cdh th { background: var(--green); color: var(--green-ink); font-weight: 800; font-size: .85rem; }
@@ -495,7 +507,7 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .admin .tabs { display: flex; gap: 6px; overflow: visible; margin: 8px 0; }
 .admin .tabs .chip { flex: 1 1 0; min-width: 0; padding: 7px 4px; font-size: .88rem; text-align: center; white-space: nowrap; }
 .admin .tabs.one { display: none; }
-nav.rcnav.cstabs .row { display: grid; padding: 2px 0 6px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+nav.rcnav.cstabs .row { display: grid; padding: 2px 0 6px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 6px; overflow: visible; }
 nav.rcnav.cstabs .chip { grid-column: span 2; padding: 8px 2px; font-size: .85rem; text-align: center; white-space: normal; line-height: 1.15; min-height: 44px; }
 nav.rcnav.cstabs .chip:nth-child(-n+2) { grid-column: span 3; font-size: 1rem; min-height: 52px; }
 .cfil { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; font-weight: 700; font-size: .9rem; }
@@ -535,10 +547,6 @@ nav.rcnav.cstabs .chip:nth-child(-n+2) { grid-column: span 3; font-size: 1rem; m
 #mk .mkerr { color: #a33; font-size: .8rem; min-height: 1.1em; margin: 4px 0 0; }
 .cdates { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 0 4px; font-size: .88rem; color: var(--muted); }
 .cdates label { display: flex; align-items: center; gap: 6px; font-weight: 700; }
-.cust .cnu { text-decoration: underline; text-underline-offset: 3px; }
-.cust .csend { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .85rem; font-weight: 700; }
-.cust .csend .btn { padding: 4px 12px; font-size: .85rem; text-decoration: none; display: inline-block; }
-.cdates { flex-wrap: nowrap; gap: 4px 10px; font-size: .82rem; white-space: nowrap; }   /* תאריך הצטרפות ותאריך עזיבה באותה שורה */
 .cdates input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
 .moffd { margin-inline-start: auto; font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .moffd input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
@@ -550,6 +558,13 @@ button.sw:disabled { cursor: not-allowed; opacity: .75; }
 #mk input[type=tel], #mk input[type=email] { direction: ltr; text-align: left; }
 #mk #mkcp { background: transparent; border: 2px solid #c9a15a; color: #4a3519; }
 #mk #mkok2 { background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); border: 3px solid #4a3519; color: #4a3519; }
+/* כפתורי ניווט תלת-ממדיים: ירוק כהה למעלה ← ירוק בהיר יותר למטה, שוקעים בלחיצה */
+.wrap.admin .chip { background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 46%), linear-gradient(180deg, #23401f 0%, #4f9a45 100%); color: #fff3dc; text-shadow: 0 1px 2px rgba(0,0,0,.45); border: 1.5px solid #12291a; transform: translateY(0); transition: transform .06s ease, box-shadow .06s ease; -webkit-tap-highlight-color: transparent; box-shadow: 0 6px 0 #0f2412, 0 9px 12px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.4), inset 0 -3px 4px rgba(0,0,0,.22); user-select: none; }
+.wrap.admin .chip:active { transform: translateY(5px); box-shadow: 0 1px 0 #0f2412, 0 2px 4px rgba(0,0,0,.3), inset 0 3px 7px rgba(0,0,0,.5); }
+.wrap.admin .chip[aria-current="true"] { background: linear-gradient(180deg, #172d14 0%, #347a31 100%); border-color: #b3862f; font-weight: 800; transform: translateY(5px); box-shadow: 0 0 0 2px #b3862f, 0 1px 0 #0f2412, inset 0 4px 8px rgba(0,0,0,.55); }
+nav.rcnav .row { padding-bottom: 10px; }
+.admin .tabs { padding-bottom: 9px; }
+@media (prefers-reduced-motion: reduce) { .wrap.admin .chip { transition: none; } }
 .cbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .cpin { font: inherit; font-size: .9rem; height: 32px; box-sizing: border-box; padding: 0 8px; line-height: 1.2; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
 .cpin[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -1254,7 +1269,7 @@ section.rcat .rc { text-align: right; }
     if (mode === 'delivery' && zone && subtotal() < zoneMin(zone)) s += '<div class="sum" style="color:#b3261e;font-weight:800"><span>מינימום הזמנה לאזור ' + zone + ': ' + money(zoneMin(zone)) + '</span><span>חסרים ' + money(zoneMin(zone) - subtotal()) + '</span></div>';
     s += '<div class="sum total"><span>סה״כ לתשלום</span><span>' + money(total()) + '</span></div>';
     $('#csum').innerHTML = s;
-    if (!mktPre) { var mci = $('#cin'), mk0 = mktGet(); if (mci) { mktPre = 1; } }
+    if (!mktPre) { var mci = $('#cin'), mk0 = mktGet(); if (mci) { mktPre = 1; if (mk0.coupon && !mci.value && !applied) mci.value = mk0.coupon; } }
     var rm = $('#crem'); if (rm) rm.onclick = function () { applied = null; $('#cin').value = ''; setMsg('', ''); paintCheckout(); updateBar(); };
   }
   function setMsg(t, cls) { var m = $('#cmsg'); if (m) { m.textContent = t; m.className = 'msg ' + (cls || ''); } }
@@ -1347,7 +1362,7 @@ section.rcat .rc { text-align: right; }
   function mktShow() {
     if (document.getElementById('mk') || location.hash === '#admin') return;
     var d = document.createElement('div'); d.id = 'mk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'אישור קבלת פרסום ודיוור');
-    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p class="mkgift">🎁 מצטרפים וזוכים ב-<b>5% הנחה</b> להזמנה. קוד ההנחה יישלח אליך בהודעה לנייד (חובה למלא טלפון נייד ואימייל)</p>' +
+    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p class="mkgift">🎁 מצטרפים וזוכים ב-<b>5% הנחה</b> להזמנה</p>' +
       '<input id="mkname" type="text" autocomplete="name" maxlength="40" placeholder="שם מלא" aria-label="שם מלא">' +
       '<input id="mkphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="טלפון נייד" aria-label="טלפון נייד" dir="ltr">' +
       '<input id="mkmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="כתובת מייל" aria-label="כתובת מייל" dir="ltr">' +
@@ -1362,11 +1377,12 @@ section.rcat .rc { text-align: right; }
     [nm, ph, mail].forEach(function (i) { i.addEventListener('input', function () { er.textContent = ''; upd(); }); });
     ok.addEventListener('click', function () {
       if (ok.disabled) return;
-      var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now() };
+      var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now(), coupon: 'WELCOME5' };
       mktSet(rec);
-      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false, couponReq: true, couponSent: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
-      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה (5% להזמנה) יישלח אליך בהודעה למספר <b dir="ltr">' + esc(rec.phone) + '</b>.</p><div class="mkb"><button type="button" id="mkok2">סגור</button></div>';
+      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
+      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה. הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
       d.querySelector('#mkok2').addEventListener('click', function () { d.remove(); });
+      d.querySelector('#mkcp').addEventListener('click', function (e) { try { navigator.clipboard.writeText('WELCOME5'); e.target.textContent = 'הועתק ✓'; } catch (x) { } });
     });
     d.querySelector('#mkno').addEventListener('click', function () { mktSet({ asked: 1, consent: false, ts: Date.now() }); d.remove(); });
   }
@@ -1795,12 +1811,12 @@ section.rcat .rc { text-align: right; }
   }
   function cProdsHtml() {
     var h = '<div class="cbar"><button type="button" class="btn alt cbs" id="cpadd">➕ פרודוקט חדש</button><button type="button" class="btn ghost cbs" id="cpimp">⬇️ ייבוא מהמזווה</button></div>';
-    if (cpForm) h += '<div class="rc cpnew"><div class="cfr">' +
-      '<div class="cpc cfw"><small>שם</small><span class="cfx"><input id="cpname" class="cpin" type="text" maxlength="40"><i class="cfm" aria-hidden="true">◀</i></span></div>' +
-      '<div class="cpc cfw"><small>קטגוריה</small><span class="cfx"><select id="cpcat" class="cpin">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span></div></div>' +
-      '<div class="cfr">' + cLbl('כמות', '<input id="cpqty" class="cpin" type="number" min="0" step="any" inputmode="decimal" value="1">') + cLbl("יח' מידה", cSel('id="cpunit"', C_UNITS, 'יחידה')) + cLbl('מחיר (₪)', '<input id="cppr" class="cpin" type="number" min="0" step="any" inputmode="decimal">') + '</div>' +
-      '<div class="cfr"><div class="cpc cfw"><small>תמונה (אופציונלי)</small><input id="cpfile" type="file" accept="image/*"></div></div>' +
-      '<div class="cfb"><button type="button" class="btn cbs" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
+    if (cpForm) h += '<div class="rc cpnew"><div class="cph">' +
+      '<span class="cfx cpgrow"><input id="cpname" class="cpin cpname" type="text" maxlength="40" placeholder="שם פרודוקט" aria-label="שם פרודוקט"><i class="cfm" aria-hidden="true">◀</i></span>' +
+      '<span class="cfx cpcatw"><select id="cpcat" class="cpin" aria-label="קטגוריה">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span></div>' +
+      '<div class="cpf">' + cLbl('כמות', cField('id="cpqty" aria-label="כמות באריזה"', 1, '', '', 62)) + cLbl("יח' מידה", cSel('id="cpunit" aria-label="יחידת מידה"', C_UNITS, 'יחידה')) + cLbl('מחיר', cField('id="cppr" aria-label="מחיר"', '', '', '₪', 82)) + cLbl('פחת (%)', cField('id="cpwaste" aria-label="פחת"', 0, '', '%', 66)) + '</div>' +
+      '<label class="cpfile"><span>תמונה (אופציונלי)</span><input id="cpfile" type="file" accept="image/*"></label>' +
+      '<div class="cfb"><button type="button" class="btn cbs cbig" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs cbig" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
     h += '<div class="cfil"><span>סינון קטגוריה</span><select id="ccatsel" class="cpin">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === cCat ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></div>';
     var cats = PN_CATS.filter(function (c) { return cCat === 'all' || cCat === c[0]; }), seen = {};
     h += cats.map(function (c) {
@@ -1994,14 +2010,10 @@ section.rcat .rc { text-align: right; }
     var on = list.filter(function (c) { return !c.mktOff; }).length;
     return '<p class="custn">' + on + ' לקוחות מקבלים דיוור' + (list.length - on ? ' · ' + (list.length - on) + ' ביקשו להפסיק' : '') + '</p>' + list.map(function (c) {
       var off = !!c.mktOff;
-      var firstOrd = (c.orders || []).reduce(function (m, o) { return o.d && (!m || o.d < m) ? o.d : m; }, 0);
-      var joinMs = c.consentTs || firstOrd || 0;   // תאריך הצטרפות: מועד אישור הדיוור, ואם חסר – ההזמנה הראשונה
-      var offTxt = c.mktOffDate ? String(c.mktOffDate).replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1') : '—';
-      return '<div class="cust"><h3 class="cn"><span class="cnu">' + esc(c.name) + '</span></h3>' +
-        '<p class="cmail">טלפון נייד: <a dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></p>' +
-        (c.email ? '<p class="cmail">אימייל: <a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אימייל: אין</p>') +
-        '<div class="cdates"><span>תאריך הצטרפות: <b>' + (joinMs ? dmyOnly(joinMs) : '—') + '</b></span><span>תאריך עזיבה: <b>' + offTxt + '</b></span></div>' +
-        (c.couponReq ? '<div class="csend">' + (c.couponSent ? '<span>קוד ההנחה נשלח ✓ ' + (c.couponSentTs ? dmyOnly(c.couponSentTs) : '') + '</span>' : '<span>ממתין לשליחת קוד הנחה</span>') + '<a class="btn" data-csend="' + esc(c.phone) + '" href="sms:' + esc(c.phone) + '?&body=' + encodeURIComponent('היי ' + (c.name || '') + ', קוד ההנחה שלך מתהדר: WELCOME5 (5% הנחה להזמנה). תודה שהצטרפת!') + '">📲 ' + (c.couponSent ? 'שלח שוב' : 'שלח קוד בהודעה') + '</a></div>' : '') +
+      return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
+        '<div class="cdates"><span>הצטרפות: <b>' + (c.consentTs ? new Date(c.consentTs).toLocaleDateString('he-IL') : '—') + '</b></span>' +
+        (off ? '<label>עזיבה: <input type="date" data-moffd="' + esc(c.phone) + '" value="' + esc(c.mktOffDate || '') + '"></label>' : '') + '</div>' +
+        (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') +
         '<div class="ccons"><button type="button" class="sw' + (off ? '' : ' on') + '" role="switch" aria-checked="' + (!off) + '" data-moff="' + esc(c.phone) + '" aria-label="דיוור פעיל"' + (off ? ' disabled title="רק הלקוח יכול לאשר שוב"' : '') + '><i></i></button><span>' + (off ? 'דיוור כבוי' : 'דיוור פעיל') + '</span></div></div>';
     }).join('');
   }
@@ -2128,7 +2140,7 @@ section.rcat .rc { text-align: right; }
       if (t.id === 'cpcancel') { cpForm = false; paint(); return true; }
       if (t.id === 'cpsave') {
         var nm = $('#cpname').value.trim(); if (!nm) { $('#cperr').textContent = 'חסר שם'; return true; }
-        var np = { id: 'p' + Date.now(), name: nm, cat: $('#cpcat').value, qty: Math.max(0, Number($('#cpqty').value) || 0), unit: $('#cpunit').value, price: Math.max(0, Number($('#cppr').value) || 0), waste: 0 };
+        var np = { id: 'p' + Date.now(), name: nm, cat: $('#cpcat').value, qty: Math.max(0, Number($('#cpqty').value) || 0), unit: $('#cpunit').value, price: Math.max(0, Number($('#cppr').value) || 0), waste: Math.min(99, Math.max(0, Number($('#cpwaste').value) || 0)) };
         if (cpImg) np.img = cpImg; COSTS.prods.push(np); cpForm = false; cpImg = ''; costsSave(); paint(); return true;
       }
       if (t.id === 'cpimp') {
@@ -2193,13 +2205,12 @@ section.rcat .rc { text-align: right; }
       var fi = t.closest('[data-fabid]'); if (fi) { var tg = $('#' + fi.dataset.fabid); if (tg) tg.click(); $('#fabm').hidden = true; return; }
       if (!t.closest('#fabw')) { var m2 = $('#fabm'); if (m2) m2.hidden = true; }
     });
+    try { document.addEventListener('touchstart', function () { }, { passive: true }); } catch (x) { }   // מאפשר :active ב-iOS
     box.addEventListener('focusin', function (e) { var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !(t.closest && t.closest('#gnav'))) box.classList.add('kb'); });
     box.addEventListener('focusout', function () { setTimeout(function () { var a = document.activeElement; if (!a || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) box.classList.remove('kb'); }, 120); });
     box.querySelector('.tabs').addEventListener('click', function (e) { var c = e.target.closest('[data-tab]'); if (!c) return; tab = c.dataset.tab; paint(); try { box.querySelector('.tabs').scrollIntoView({ block: 'start' }); } catch (x) { } });
     $('#ap').addEventListener('click', function (e) {
       if (costsClick(e)) return;
-      var csn = e.target.closest('[data-csend]');
-      if (csn) { var cc2 = CUSTOMERS.filter(function (x) { return x.phone === csn.dataset.csend; })[0]; if (cc2) { cc2.couponSent = true; cc2.couponSentTs = Date.now(); store.saveCustomer({ phone: cc2.phone, couponSent: true, couponSentTs: cc2.couponSentTs }).catch(function () { }); setTimeout(paint, 600); } return; }   // הקישור נפתח באפליקציית ההודעות; הסימון "נשלח" נשמר
       var mo = e.target.closest('[data-moff]');
       if (mo && !mo.disabled) { var mc = CUSTOMERS.filter(function (x) { return x.phone === mo.dataset.moff; })[0]; if (mc && confirm('לכבות דיוור ל' + (mc.name || 'לקוח זה') + '? (הלקוח ביקש להפסיק)')) { mc.mktOff = true; mc.mktOffDate = todayIso(); paint(); store.saveCustomer({ phone: mc.phone, mktOff: true, mktOffDate: mc.mktOffDate }).then(function () { if (store.mode === 'local') loadCustomers(); }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var rt = e.target.closest('[data-rate]');
