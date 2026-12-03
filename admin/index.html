@@ -535,6 +535,10 @@ nav.rcnav.cstabs .chip:nth-child(-n+2) { grid-column: span 3; font-size: 1rem; m
 #mk .mkerr { color: #a33; font-size: .8rem; min-height: 1.1em; margin: 4px 0 0; }
 .cdates { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 0 4px; font-size: .88rem; color: var(--muted); }
 .cdates label { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.cust .cnu { text-decoration: underline; text-underline-offset: 3px; }
+.cust .csend { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .85rem; font-weight: 700; }
+.cust .csend .btn { padding: 4px 12px; font-size: .85rem; text-decoration: none; display: inline-block; }
+.cdates { flex-wrap: nowrap; gap: 4px 10px; font-size: .82rem; white-space: nowrap; }   /* תאריך הצטרפות ותאריך עזיבה באותה שורה */
 .cdates input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
 .moffd { margin-inline-start: auto; font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .moffd input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
@@ -1250,7 +1254,7 @@ section.rcat .rc { text-align: right; }
     if (mode === 'delivery' && zone && subtotal() < zoneMin(zone)) s += '<div class="sum" style="color:#b3261e;font-weight:800"><span>מינימום הזמנה לאזור ' + zone + ': ' + money(zoneMin(zone)) + '</span><span>חסרים ' + money(zoneMin(zone) - subtotal()) + '</span></div>';
     s += '<div class="sum total"><span>סה״כ לתשלום</span><span>' + money(total()) + '</span></div>';
     $('#csum').innerHTML = s;
-    if (!mktPre) { var mci = $('#cin'), mk0 = mktGet(); if (mci) { mktPre = 1; if (mk0.coupon && !mci.value && !applied) mci.value = mk0.coupon; } }
+    if (!mktPre) { var mci = $('#cin'), mk0 = mktGet(); if (mci) { mktPre = 1; } }
     var rm = $('#crem'); if (rm) rm.onclick = function () { applied = null; $('#cin').value = ''; setMsg('', ''); paintCheckout(); updateBar(); };
   }
   function setMsg(t, cls) { var m = $('#cmsg'); if (m) { m.textContent = t; m.className = 'msg ' + (cls || ''); } }
@@ -1343,7 +1347,7 @@ section.rcat .rc { text-align: right; }
   function mktShow() {
     if (document.getElementById('mk') || location.hash === '#admin') return;
     var d = document.createElement('div'); d.id = 'mk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'אישור קבלת פרסום ודיוור');
-    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p class="mkgift">🎁 מצטרפים וזוכים ב-<b>5% הנחה</b> להזמנה (קוד WELCOME5)</p>' +
+    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p class="mkgift">🎁 מצטרפים וזוכים ב-<b>5% הנחה</b> להזמנה. קוד ההנחה יישלח אליך בהודעה לנייד (חובה למלא טלפון נייד ואימייל)</p>' +
       '<input id="mkname" type="text" autocomplete="name" maxlength="40" placeholder="שם מלא" aria-label="שם מלא">' +
       '<input id="mkphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="טלפון נייד" aria-label="טלפון נייד" dir="ltr">' +
       '<input id="mkmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="כתובת מייל" aria-label="כתובת מייל" dir="ltr">' +
@@ -1358,12 +1362,11 @@ section.rcat .rc { text-align: right; }
     [nm, ph, mail].forEach(function (i) { i.addEventListener('input', function () { er.textContent = ''; upd(); }); });
     ok.addEventListener('click', function () {
       if (ok.disabled) return;
-      var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now(), coupon: 'WELCOME5' };
+      var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now() };
       mktSet(rec);
-      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
-      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה. הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
+      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false, couponReq: true, couponSent: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
+      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה (5% להזמנה) יישלח אליך בהודעה למספר <b dir="ltr">' + esc(rec.phone) + '</b>.</p><div class="mkb"><button type="button" id="mkok2">סגור</button></div>';
       d.querySelector('#mkok2').addEventListener('click', function () { d.remove(); });
-      d.querySelector('#mkcp').addEventListener('click', function (e) { try { navigator.clipboard.writeText('WELCOME5'); e.target.textContent = 'הועתק ✓'; } catch (x) { } });
     });
     d.querySelector('#mkno').addEventListener('click', function () { mktSet({ asked: 1, consent: false, ts: Date.now() }); d.remove(); });
   }
@@ -1991,10 +1994,14 @@ section.rcat .rc { text-align: right; }
     var on = list.filter(function (c) { return !c.mktOff; }).length;
     return '<p class="custn">' + on + ' לקוחות מקבלים דיוור' + (list.length - on ? ' · ' + (list.length - on) + ' ביקשו להפסיק' : '') + '</p>' + list.map(function (c) {
       var off = !!c.mktOff;
-      return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
-        '<div class="cdates"><span>הצטרפות: <b>' + (c.consentTs ? new Date(c.consentTs).toLocaleDateString('he-IL') : '—') + '</b></span>' +
-        (off ? '<label>עזיבה: <input type="date" data-moffd="' + esc(c.phone) + '" value="' + esc(c.mktOffDate || '') + '"></label>' : '') + '</div>' +
-        (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') +
+      var firstOrd = (c.orders || []).reduce(function (m, o) { return o.d && (!m || o.d < m) ? o.d : m; }, 0);
+      var joinMs = c.consentTs || firstOrd || 0;   // תאריך הצטרפות: מועד אישור הדיוור, ואם חסר – ההזמנה הראשונה
+      var offTxt = c.mktOffDate ? String(c.mktOffDate).replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1') : '—';
+      return '<div class="cust"><h3 class="cn"><span class="cnu">' + esc(c.name) + '</span></h3>' +
+        '<p class="cmail">טלפון נייד: <a dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></p>' +
+        (c.email ? '<p class="cmail">אימייל: <a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אימייל: אין</p>') +
+        '<div class="cdates"><span>תאריך הצטרפות: <b>' + (joinMs ? dmyOnly(joinMs) : '—') + '</b></span><span>תאריך עזיבה: <b>' + offTxt + '</b></span></div>' +
+        (c.couponReq ? '<div class="csend">' + (c.couponSent ? '<span>קוד ההנחה נשלח ✓ ' + (c.couponSentTs ? dmyOnly(c.couponSentTs) : '') + '</span>' : '<span>ממתין לשליחת קוד הנחה</span>') + '<a class="btn" data-csend="' + esc(c.phone) + '" href="sms:' + esc(c.phone) + '?&body=' + encodeURIComponent('היי ' + (c.name || '') + ', קוד ההנחה שלך מתהדר: WELCOME5 (5% הנחה להזמנה). תודה שהצטרפת!') + '">📲 ' + (c.couponSent ? 'שלח שוב' : 'שלח קוד בהודעה') + '</a></div>' : '') +
         '<div class="ccons"><button type="button" class="sw' + (off ? '' : ' on') + '" role="switch" aria-checked="' + (!off) + '" data-moff="' + esc(c.phone) + '" aria-label="דיוור פעיל"' + (off ? ' disabled title="רק הלקוח יכול לאשר שוב"' : '') + '><i></i></button><span>' + (off ? 'דיוור כבוי' : 'דיוור פעיל') + '</span></div></div>';
     }).join('');
   }
@@ -2191,6 +2198,8 @@ section.rcat .rc { text-align: right; }
     box.querySelector('.tabs').addEventListener('click', function (e) { var c = e.target.closest('[data-tab]'); if (!c) return; tab = c.dataset.tab; paint(); try { box.querySelector('.tabs').scrollIntoView({ block: 'start' }); } catch (x) { } });
     $('#ap').addEventListener('click', function (e) {
       if (costsClick(e)) return;
+      var csn = e.target.closest('[data-csend]');
+      if (csn) { var cc2 = CUSTOMERS.filter(function (x) { return x.phone === csn.dataset.csend; })[0]; if (cc2) { cc2.couponSent = true; cc2.couponSentTs = Date.now(); store.saveCustomer({ phone: cc2.phone, couponSent: true, couponSentTs: cc2.couponSentTs }).catch(function () { }); setTimeout(paint, 600); } return; }   // הקישור נפתח באפליקציית ההודעות; הסימון "נשלח" נשמר
       var mo = e.target.closest('[data-moff]');
       if (mo && !mo.disabled) { var mc = CUSTOMERS.filter(function (x) { return x.phone === mo.dataset.moff; })[0]; if (mc && confirm('לכבות דיוור ל' + (mc.name || 'לקוח זה') + '? (הלקוח ביקש להפסיק)')) { mc.mktOff = true; mc.mktOffDate = todayIso(); paint(); store.saveCustomer({ phone: mc.phone, mktOff: true, mktOffDate: mc.mktOffDate }).then(function () { if (store.mode === 'local') loadCustomers(); }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var rt = e.target.closest('[data-rate]');
