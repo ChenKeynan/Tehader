@@ -2140,11 +2140,74 @@ section.rcat .rc { text-align: right; }
     }
     if (ci.complete) fit(); else ci.addEventListener('load', fit);
   }
+  // ---- רשימת בישול: מסכמת הזמנות פתוחות לכמות בישול לכל מנה, מכפילה את הרכב המנות ומציגה יחידות נוחות לטבח ----
+  var cookScope = 'open', cookTxt = '';   // open = חדשות + בהכנה, new = חדשות בלבד
+  function cookNum(x) { return String(x >= 10 ? Math.round(x) : Number(x.toFixed(1))); }
+  function cookFmt(q, liquid) {   // q בגרם / מ"ל
+    if (q >= 1000) return Number((q / 1000).toFixed(2)) + (liquid ? ' ליטר' : ' ק"ג');
+    return cookNum(q) + (liquid ? ' מ"ל' : " גר'");
+  }
+  function cookSpoon(q, liquid) {   // קירוב בכפיות / כפות לכמויות קטנות (כפית = 5, כף = 15 מ"ל נוזל או 10 גר' יבש)
+    if (q < 4 || q > 120) return '';
+    var unitQ, one, many;
+    if (q <= 15) { unitQ = 5; one = 'כפית'; many = 'כפיות'; } else { unitQ = liquid ? 15 : 10; one = 'כף'; many = 'כפות'; }
+    var r = Math.round(q / unitQ * 2) / 2, w = Math.floor(r), half = r % 1 ? '½' : '';
+    var t = r === 0.5 ? 'חצי ' + one : (r === 1 ? one : (w ? w : '') + half + ' ' + many);
+    return ' (≈ ' + t + ')';
+  }
+  function cookCalc(orders) {
+    var open = (orders || []).filter(function (o) { return cookScope === 'new' ? o.status === 'new' : (o.status === 'new' || o.status === 'prep'); });
+    var dishes = {}, miss = {};
+    open.forEach(function (o) {
+      (o.items || []).forEach(function (l) {
+        var it = cFindItem(l.name), q = Number(l.qty) || 0; if (!q) return;
+        var d = it && COSTS.dish[it.id];
+        if (!it || !d || !(d.lines || []).length) { miss[l.name] = 1; return; }
+        var opt = null; (it.opts || []).forEach(function (x) { if (x.n === l.opt) opt = x; });
+        var g = cMode(it) === 'g' ? ((opt && optGrams(opt)) || 250) : 0;   // גרם למנה; 0 = לפי יחידה
+        var D = dishes[it.id] || (dishes[it.id] = { it: it, sizes: {}, boxes: 0, grams: 0, lines: {} });
+        var sk = g || 'u'; D.sizes[sk] = (D.sizes[sk] || 0) + q; D.boxes += q; if (g) D.grams += g * q;
+        (d.lines || []).forEach(function (ln) {
+          var p = cLineProd(ln, g); if (!p) return;
+          var f = cFam(p.unit, p), u = f[ln.u] ? ln.u : Object.keys(f)[0];
+          var base = (Number(ln.q) || 0) * f[u] * (g && !cIsBox(ln, g) ? g / 250 : 1) * q;
+          var R = D.lines[p.id] || (D.lines[p.id] = { p: p, base: 0 }); R.base += base;
+        });
+      });
+    });
+    return { n: open.length, dishes: dishes, miss: miss };
+  }
+  function cookHtml(orders) {
+    var r = cookCalc(orders), ids = Object.keys(r.dishes), h = '', txt = [];
+    h += '<section class="rcat"><div class="shd"><h2>רשימת בישול</h2></div><div class="rc"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">לכלול הזמנות: <select class="cpin" data-cookscope aria-label="אילו הזמנות לכלול" style="width:auto"><option value="open"' + (cookScope === 'open' ? ' selected' : '') + '>חדשות + בהכנה</option><option value="new"' + (cookScope === 'new' ? ' selected' : '') + '>חדשות בלבד</option></select></label>' +
+      '<p class="meta" style="margin:6px 0 0">' + r.n + ' הזמנות נכללות. הכמויות הן סה"כ לקדרה אחת לכל מנה.</p></div>';
+    if (!ids.length) h += '<div class="rc"><p style="margin:0">אין הזמנות פתוחות לבישול.</p></div>';
+    ids.forEach(function (id) {
+      var D = r.dishes[id], it = D.it, sz = Object.keys(D.sizes).sort(function (a, b) { return (Number(a) || 0) - (Number(b) || 0); });
+      var sum = sz.map(function (k) { return D.sizes[k] + ' × ' + (k === 'u' ? 'יחידה' : k + " גר'"); }).join(', ');
+      var tot = D.grams ? 'סה"כ ' + cookFmt(D.grams, false) + ' (' + Number((D.grams / 250).toFixed(1)) + " מנות של 250 גר')" : 'סה"כ ' + D.boxes + ' יחידות';
+      h += '<div class="rc stm"><b>' + esc(it.name) + '</b><p class="meta" style="margin:2px 0 8px">' + esc(sum) + ' · ' + esc(tot) + '</p>';
+      txt.push(it.name + ' — ' + sum + ' · ' + tot);
+      Object.keys(D.lines).forEach(function (k) {
+        var R = D.lines[k], p = R.p, cnt = cIsCnt(p.unit), liquid = /ליטר|מ"ל/.test(p.unit), val;
+        if (cnt) val = Number(R.base.toFixed(1)) + ' ' + (p.unit === 'מארז' ? 'מארזים' : 'יחידות');
+        else val = cookFmt(R.base, liquid) + cookSpoon(R.base, liquid);
+        h += '<div class="stmr"><span>' + esc(p.name) + '</span><b>' + esc(val) + '</b></div>';
+        txt.push('• ' + p.name + ': ' + val);
+      });
+      h += '</div>'; txt.push('');
+    });
+    var ms = Object.keys(r.miss);
+    if (ms.length) h += '<div class="rc"><p class="meta" style="margin:0">⚠️ אין הרכב מנות ל: ' + ms.map(esc).join(', ') + '. הם לא נכללים ברשימה.</p></div>';
+    if (ids.length) h += '<button type="button" class="btn alt" data-cookcopy style="width:100%;margin-top:6px">📋 העתק רשימה</button>';
+    cookTxt = txt.join('\n').trim();
+    return h + '</section>';
+  }
   function adminBody() {
     var box = $('#adb') || $('#adm');
-    var TABS = [['orders', 'הזמנות'], ['customers', 'לקוחות'], ['coupons', 'קופונים'], ['promo', 'הודעות מלאי / מבצע'], ['pantry', 'מזווה'], ['recipes', 'מתכונים'], ['bom', 'BOM'], ['costs', 'עלויות'], ['consent', 'לקוחות שאישרו פרסום ודיוור'], ['tips', 'טיפים למניעת פחת']];
-    var TL = { orders: 'הזמנות', customers: 'לקוחות', coupons: 'קופונים', promo: 'הודעות', consent: 'דיוור', pantry: 'מזווה', recipes: 'מתכונים', bom: 'BOM', costs: 'עלויות', tips: 'טיפים' };
-    var GRPS = [['sales', 'מכירות', '🧾', ['orders', 'customers', 'coupons', 'promo', 'consent']], ['pantry', 'מזווה', '🥫', ['pantry', 'recipes', 'bom']], ['money', 'כספים', '📊', ['costs']], ['more', 'עוד', '⋯', ['tips']]];
+    var TABS = [['orders', 'הזמנות'], ['cook', 'רשימת בישול'], ['customers', 'לקוחות'], ['coupons', 'קופונים'], ['promo', 'הודעות מלאי / מבצע'], ['pantry', 'מזווה'], ['recipes', 'מתכונים'], ['bom', 'BOM'], ['costs', 'עלויות'], ['consent', 'לקוחות שאישרו פרסום ודיוור'], ['tips', 'טיפים למניעת פחת']];
+    var TL = { orders: 'הזמנות', cook: 'בישול', customers: 'לקוחות', coupons: 'קופונים', promo: 'הודעות', consent: 'דיוור', pantry: 'מזווה', recipes: 'מתכונים', bom: 'BOM', costs: 'עלויות', tips: 'טיפים' };
+    var GRPS = [['sales', 'מכירות', '🧾', ['orders', 'cook', 'customers', 'coupons', 'promo', 'consent']], ['pantry', 'מזווה', '🥫', ['pantry', 'recipes', 'bom']], ['money', 'כספים', '📊', ['costs']], ['more', 'עוד', '⋯', ['tips']]];
     var lastTab = {}, shownGrp = '';
     function grpOf(t) { for (var i = 0; i < GRPS.length; i++) if (GRPS[i][3].indexOf(t) >= 0) return GRPS[i]; return GRPS[0]; }
     var FULL = {}; TABS.forEach(function (t) { FULL[t[0]] = t[1]; });
@@ -2183,6 +2246,7 @@ section.rcat .rc { text-align: right; }
         else if (tab === 'recipes') p.innerHTML = recipesHtml();
         else if (tab === 'pantry') p.innerHTML = pantryHtml();
         else if (tab === 'bom') p.innerHTML = bomHtml();
+        else if (tab === 'cook') p.innerHTML = cookHtml(orders);
         else if (tab === 'costs') { p.innerHTML = costsHtml(orders); cMoreAll(p); cfAll(p); }
         else if (tab === 'consent') p.innerHTML = consentHtml();
         else if (tab === 'tips') p.innerHTML = tipsHtml();
@@ -2271,6 +2335,8 @@ section.rcat .rc { text-align: right; }
     box.querySelector('.tabs').addEventListener('click', function (e) { var c = e.target.closest('[data-tab]'); if (!c) return; tab = c.dataset.tab; paint(); try { box.querySelector('.tabs').scrollIntoView({ block: 'start' }); } catch (x) { } });
     $('#ap').addEventListener('click', function (e) {
       if (costsClick(e)) return;
+      var ccb = e.target.closest('[data-cookcopy]');
+      if (ccb) { try { navigator.clipboard.writeText(cookTxt); ccb.textContent = 'הועתק ✓'; setTimeout(function () { ccb.textContent = '📋 העתק רשימה'; }, 1500); } catch (x) { alert('ההעתקה נכשלה'); } return; }
       var mo = e.target.closest('[data-moff]');
       if (mo && !mo.disabled) { var mc = CUSTOMERS.filter(function (x) { return x.phone === mo.dataset.moff; })[0]; if (mc && confirm('לכבות דיוור ל' + (mc.name || 'לקוח זה') + '? (הלקוח ביקש להפסיק)')) { mc.mktOff = true; mc.mktOffDate = todayIso(); paint(); store.saveCustomer({ phone: mc.phone, mktOff: true, mktOffDate: mc.mktOffDate }).then(function () { if (store.mode === 'local') loadCustomers(); }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var rt = e.target.closest('[data-rate]');
@@ -2332,6 +2398,7 @@ section.rcat .rc { text-align: right; }
       store.savePantry(it);
     }
     $('#ap').addEventListener('change', function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute('data-cookscope')) { cookScope = e.target.value; paint(); return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-punit')) { var ur = e.target.closest('.pr'), ui = PANTRY.filter(function (x) { return x.id === ur.dataset.pid; })[0]; if (ui) { ui.unit = e.target.value; store.savePantry(ui); } return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-pstock')) { pnStock(e.target.closest('.pr'), e.target); return; }
       if (e.target.id === 'pnfile') {
@@ -2360,7 +2427,7 @@ section.rcat .rc { text-align: right; }
         syncCustomers(orders, store, function () { if (store.mode === 'local') loadCustomers(); });
       });
     }
-    store.getCosts().then(function (v) { if (v) { COSTS = costsNorm(v); if (tab === 'costs') paint(); } });
+    store.getCosts().then(function (v) { if (v) { COSTS = costsNorm(v); if (tab === 'costs' || tab === 'cook') paint(); } });
     store.getBom().then(function (v) { if (v && Array.isArray(v.items)) { BOM = v.items; if (tab === 'bom') paint(); } });
     loadRecipes(); loadPantry(); loadCustomers();
     if (window._rcSpy) window.removeEventListener('scroll', window._rcSpy);
