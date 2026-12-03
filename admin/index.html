@@ -417,6 +417,7 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .rc > .tiph { display: inline-block; background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; border: 3px solid #4a3519; border-radius: 99px; font-weight: 800; padding: 0 8px; line-height: 1.25; font-size: 1rem; margin-bottom: 4px; }
 .rc .meta .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 #mk input#mkphone:placeholder-shown, #mk input#mkmail:placeholder-shown { direction: rtl; text-align: right; }
+.cdt.cgm th { font-size: .7rem; } .cdt.cgm td.cdv { font-size: .8rem; } .cdt.cgm th[scope=row] { width: 22%; } .cdt .gmno { color: var(--muted); font-size: .75rem; }
 .tip p { margin: 4px 0 8px; line-height: 1.5; }
 .tip .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 .cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; }
@@ -493,12 +494,12 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cpnew .cfb1 .btn.cbs { flex: none; font-size: .9rem; padding: 4px 12px; line-height: 1.4; border-radius: 10px; }
 
 .cdt { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: center; table-layout: fixed; }
-.cdt { --cdo: #ff6a00; }
+.cdt { --cdo: #d94400; }
 .cdt .cdg { border-color: #000; }
-.cdt .cdg-t { border-top: 3px solid var(--cdo); }
-.cdt .cdg-b { border-bottom: 3px solid var(--cdo); }
-.cdt .cdg-r { border-right: 3px solid var(--cdo); }
-.cdt .cdg-l { border-left: 3px solid var(--cdo); }
+.cdt .cdg-t { border-top: 5px solid var(--cdo); }
+.cdt .cdg-b { border-bottom: 5px solid var(--cdo); }
+.cdt .cdg-r { border-right: 5px solid var(--cdo); }
+.cdt .cdg-l { border-left: 5px solid var(--cdo); }
 .cdt.cdt1 { width: 60%; }
 .cdt.cdt1 th[scope=row] { width: 38%; }
 .cdt th, .cdt td { border: 1px solid var(--line); padding: 5px 2px; }
@@ -1831,7 +1832,7 @@ section.rcat .rc { text-align: right; }
       '<span class="cfx cpgrow"><input id="cpname" class="cpin cpname" type="text" maxlength="40" placeholder="שם פרודוקט" aria-label="שם פרודוקט"><i class="cfm" aria-hidden="true">◀</i></span>' +
       '<span class="cfx cpcatw"><select id="cpcat" class="cpin" aria-label="קטגוריה">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span></div>' +
       '<div class="cpf">' + cLbl('כמות', cField('id="cpqty" aria-label="כמות באריזה"', 1, '', '', 62)) + cLbl("יח' מידה", cSel('id="cpunit" aria-label="יחידת מידה"', C_UNITS, 'יחידה')) + cLbl('מחיר', cField('id="cppr" aria-label="מחיר"', '', '', '₪', 82)) + cLbl('פחת (%)', cField('id="cpwaste" aria-label="פחת"', 0, '', '%', 66)) + '</div>' +
-      '<div class="cfb cfb1"><label class="cpfile"><input id="cpfile" type="file" accept="image/*" aria-label="בחירת קובץ תמונה"></label><button type="button" class="btn cbs" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
+      '<div class="cfb cfb1"><button type="button" class="btn cbs" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs" id="cpcancel">ביטול</button><label class="cpfile"><input id="cpfile" type="file" accept="image/*" aria-label="בחירת קובץ תמונה"></label></div><div class="msg err" id="cperr"></div></div>';
     h += '<div class="cfil"><span>סינון קטגוריה</span><select id="ccatsel" class="cpin">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === cCat ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></div>';
     var cats = PN_CATS.filter(function (c) { return cCat === 'all' || cCat === c[0]; }), seen = {};
     h += cats.map(function (c) {
@@ -1899,12 +1900,12 @@ section.rcat .rc { text-align: right; }
     cAllItems().forEach(function (x) {
       var it = x.it, mode = cMode(it), rows = mode === 'g' ? it.opts : [null], out = '';
       rows.forEach(function (o) {
-        var sale = it.price + (o ? o.d || 0 : 0), ing = cIngr(it, o), pk = o ? cPack(o.n) : 0;
-        if (ing === null) { out += '<p class="meta" style="margin:4px 0 0">' + (o ? '<span class="tips">' + esc(o.n) + ':</span> ' : '') + 'אין הרכב מנה</p>'; return; }
-        var cost = ing + pk, pr = sale - cost;
-        out += '<p class="meta" style="margin:4px 0 0">' + (o ? '<span class="tips">' + esc(o.n) + ':</span> ' : '') + 'מחיר ' + sale + ' ₪ · רכיבים ' + money2(ing) + ' · רווח <b class="' + (pr < 0 ? 'neg' : 'pos') + '">' + money2(pr) + ' ₪</b> (' + (sale ? Math.round(pr / sale * 100) : 0) + '%)</p>';
+        var sale = it.price + (o ? o.d || 0 : 0), ing = cIngr(it, o), pk = o ? cPack(o.n) : 0, lbl = o ? esc(o.n) : 'ליחידה';
+        if (ing === null) { out += '<tr><th scope="row">' + lbl + '</th><td colspan="4" class="gmno">אין הרכב מנה</td></tr>'; return; }
+        var cost = ing + pk, pr = sale - cost, pc = sale ? Math.round(pr / sale * 100) : 0, cl = pr < 0 ? 'neg' : 'pos';
+        out += '<tr><th scope="row">' + lbl + '</th><td class="cdv">' + sale + ' ₪</td><td class="cdv">' + money2(cost) + ' ₪</td><td class="cdv ' + cl + '">' + money2(pr) + ' ₪</td><td class="cdv ' + cl + '">' + pc + '%</td></tr>';
       });
-      h += '<div class="rc"><div class="tiph">' + esc(it.name) + '</div>' + out + '</div>';
+      h += '<div class="rc"><div class="tiph">' + esc(it.name) + '</div><table class="cdt cgm"><thead><tr class="cdh"><th scope="row">גודל</th><th scope="col">מחיר מכירה</th><th scope="col">עלות</th><th scope="col">רווח בש"ח</th><th scope="col">רווח ב-%</th></tr></thead><tbody>' + out + '</tbody></table></div>';
     });
     return h + '</section>';
   }
