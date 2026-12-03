@@ -414,6 +414,9 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 
 .tip { margin: 0 0 14px; }
 .tip .tiph { display: inline-block; background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; border: 3px solid #4a3519; border-radius: 99px; font-weight: 800; padding: 0 8px; line-height: 1.25; font-size: 1rem; margin-bottom: 4px; }
+.rc > .tiph { display: inline-block; background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; border: 3px solid #4a3519; border-radius: 99px; font-weight: 800; padding: 0 8px; line-height: 1.25; font-size: 1rem; margin-bottom: 4px; }
+.rc .meta .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
+#mk input#mkphone:placeholder-shown, #mk input#mkmail:placeholder-shown { direction: rtl; text-align: right; }
 .tip p { margin: 4px 0 8px; line-height: 1.5; }
 .tip .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 .cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; }
@@ -466,7 +469,7 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cpnew .cfr { display: flex; gap: 6px; margin: 0 0 6px; }
 .cpnew .cfr > .cpc { flex: 1 1 0; min-width: 0; align-items: stretch; }
 .cpnew .cpc > small { justify-content: flex-start; }
-.cpnew .cpin { height: 1.65em; font-size: .9rem; padding: 0 6px; width: 100%; }
+.cpnew .cpin { height: 32px; font-size: .9rem; padding: 0 8px; width: 100%; }
 .cpnew .cfx { position: relative; display: block; }
 .cpnew .cfx select.cpin { padding-left: 16px; }
 .cpnew .cfm { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; visibility: hidden; pointer-events: none; }
@@ -483,8 +486,21 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cpnew .cpfile input[type=file]::file-selector-button { font: inherit; font-weight: 800; font-size: 1rem; padding: 10px 18px; margin-inline-end: 10px; border-radius: 12px; border: 2px solid #c9a15a; background: var(--card); color: var(--ink); cursor: pointer; }
 .cpnew .cfb { gap: 10px; margin-top: 12px; }
 .cpnew .cbig { flex: 1; font-size: 1.1rem; padding: 12px 10px; line-height: 1.2; border-radius: 14px; }
+.cpnew .cfb1 { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.cpnew .cfb1 .cpfile { flex: 1 1 0; min-width: 0; margin: 0; display: block; }
+.cpnew .cfb1 .cpfile input[type=file] { font-size: .75rem; width: 100%; }
+.cpnew .cfb1 .cpfile input[type=file]::file-selector-button { font: inherit; font-weight: 700; font-size: .85rem; padding: 4px 10px; margin-inline-end: 6px; border-radius: 10px; border: 1.5px solid #c9a15a; background: var(--card); color: var(--ink); }
+.cpnew .cfb1 .btn.cbs { flex: none; font-size: .9rem; padding: 4px 12px; line-height: 1.4; border-radius: 10px; }
 
 .cdt { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: center; table-layout: fixed; }
+.cdt { --cdo: #ff6a00; }
+.cdt .cdg { border-color: #000; }
+.cdt .cdg-t { border-top: 3px solid var(--cdo); }
+.cdt .cdg-b { border-bottom: 3px solid var(--cdo); }
+.cdt .cdg-r { border-right: 3px solid var(--cdo); }
+.cdt .cdg-l { border-left: 3px solid var(--cdo); }
+.cdt.cdt1 { width: 60%; }
+.cdt.cdt1 th[scope=row] { width: 38%; }
 .cdt th, .cdt td { border: 1px solid var(--line); padding: 5px 2px; }
 .cdt tr.cdh th { background: var(--green); color: var(--green-ink); font-weight: 800; font-size: .85rem; }
 .cdt th[scope=row] { background: var(--orange-soft); font-size: .72rem; font-weight: 800; width: 15%; }
@@ -1815,8 +1831,7 @@ section.rcat .rc { text-align: right; }
       '<span class="cfx cpgrow"><input id="cpname" class="cpin cpname" type="text" maxlength="40" placeholder="שם פרודוקט" aria-label="שם פרודוקט"><i class="cfm" aria-hidden="true">◀</i></span>' +
       '<span class="cfx cpcatw"><select id="cpcat" class="cpin" aria-label="קטגוריה">' + PN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span></div>' +
       '<div class="cpf">' + cLbl('כמות', cField('id="cpqty" aria-label="כמות באריזה"', 1, '', '', 62)) + cLbl("יח' מידה", cSel('id="cpunit" aria-label="יחידת מידה"', C_UNITS, 'יחידה')) + cLbl('מחיר', cField('id="cppr" aria-label="מחיר"', '', '', '₪', 82)) + cLbl('פחת (%)', cField('id="cpwaste" aria-label="פחת"', 0, '', '%', 66)) + '</div>' +
-      '<label class="cpfile"><span>תמונה (אופציונלי)</span><input id="cpfile" type="file" accept="image/*"></label>' +
-      '<div class="cfb"><button type="button" class="btn cbs cbig" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs cbig" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
+      '<div class="cfb cfb1"><label class="cpfile"><input id="cpfile" type="file" accept="image/*" aria-label="בחירת קובץ תמונה"></label><button type="button" class="btn cbs" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
     h += '<div class="cfil"><span>סינון קטגוריה</span><select id="ccatsel" class="cpin">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === cCat ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></div>';
     var cats = PN_CATS.filter(function (c) { return cCat === 'all' || cCat === c[0]; }), seen = {};
     h += cats.map(function (c) {
@@ -1855,14 +1870,23 @@ section.rcat .rc { text-align: right; }
         '<span class="cdc">' + money2(cLineCostP(l, size)) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
     }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
     var hasBox = function (size) { return size && (d.lines || []).some(function (l) { return cIsBox(l, size); }); };
+    // סימון בגבול כתום עבה: סלטים 250+500, תוספות 500+1000 (בלי קו ביניהן), עיקריות/חלות העלות הבודדת
+    var cdc = function (cols, marked, lastRow, first) {
+      var idx = cols.map(function (g, i) { return marked.indexOf(g) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; }), lo = idx[0], hi = idx[idx.length - 1];
+      return function (g, i) { if (marked.indexOf(g) < 0) return ''; return ' cdg' + (i === lo ? ' cdg-r' : '') + (i === hi ? ' cdg-l' : '') + (first ? ' cdg-t' : '') + (lastRow ? ' cdg-b' : ''); };
+    };
     if (mode !== 'g') {
-      h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים ליחידה: ' + money2(cDishCostP(cDish, 0)) + ' ₪</b>';
+      var uc = ['u'], um = ['u'];
+      h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים</b><table class="cdt cdt1"><tbody>' +
+        '<tr class="cdh"><th scope="row">גודל</th><th scope="col" class="cdg cdg-r cdg-l cdg-t">ליחידה</th></tr>' +
+        '<tr><th scope="row">עלות</th><td class="cdv cdg cdg-r cdg-l cdg-b">' + money2(cDishCostP(cDish, 0)) + ' ₪</td></tr></tbody></table>';
     } else {
-      var cols = [100].concat(sizes);
+      var cols = [100].concat(sizes), mk = isSide ? [500, 1000] : [250, 500];
+      var c1 = cdc(cols, mk, false, true), c2 = cdc(cols, mk, false, false), c3 = cdc(cols, mk, true, false);
       h += '<div class="rc" style="margin-top:12px"><b>עלות רכיבים</b><table class="cdt"><tbody>' +
-        '<tr class="cdh"><th scope="row">גודל</th>' + cols.map(function (g) { return '<th scope="col">' + g + " גר'" + '</th>'; }).join('') + '</tr>' +
-        '<tr><th scope="row">עלות</th>' + cols.map(function (g) { return '<td class="cdv">' + money2(g === 100 ? cDishCostP(cDish, 250, true) / 250 * 100 : cDishCostP(cDish, g)) + ' ₪</td>'; }).join('') + '</tr>' +
-        '<tr class="cdn"><th scope="row">הערה</th>' + cols.map(function (g) { return '<td>' + (g === 100 ? 'לא כולל הקופסא' : (hasBox(g) ? 'כולל את הקופסא' : 'ללא קופסא')) + '</td>'; }).join('') + '</tr>' +
+        '<tr class="cdh"><th scope="row">גודל</th>' + cols.map(function (g, i) { return '<th scope="col" class="' + c1(g, i).trim() + '">' + g + " גר'" + '</th>'; }).join('') + '</tr>' +
+        '<tr><th scope="row">עלות</th>' + cols.map(function (g, i) { return '<td class="cdv' + c2(g, i) + '">' + money2(g === 100 ? cDishCostP(cDish, 250, true) / 250 * 100 : cDishCostP(cDish, g)) + ' ₪</td>'; }).join('') + '</tr>' +
+        '<tr class="cdn"><th scope="row">הערה</th>' + cols.map(function (g, i) { return '<td class="' + c3(g, i).trim() + '">' + (g === 100 ? 'לא כולל הקופסא' : (hasBox(g) ? 'כולל את הקופסא' : 'ללא קופסא')) + '</td>'; }).join('') + '</tr>' +
         '</tbody></table>';
     }
     return h + '</div></section>';
@@ -1876,11 +1900,11 @@ section.rcat .rc { text-align: right; }
       var it = x.it, mode = cMode(it), rows = mode === 'g' ? it.opts : [null], out = '';
       rows.forEach(function (o) {
         var sale = it.price + (o ? o.d || 0 : 0), ing = cIngr(it, o), pk = o ? cPack(o.n) : 0;
-        if (ing === null) { out += '<p class="meta" style="margin:4px 0 0">' + (o ? esc(o.n) + ': ' : '') + 'אין הרכב מנה</p>'; return; }
+        if (ing === null) { out += '<p class="meta" style="margin:4px 0 0">' + (o ? '<span class="tips">' + esc(o.n) + ':</span> ' : '') + 'אין הרכב מנה</p>'; return; }
         var cost = ing + pk, pr = sale - cost;
-        out += '<p class="meta" style="margin:4px 0 0">' + (o ? esc(o.n) + ': ' : '') + 'מחיר ' + sale + ' ₪ · רכיבים ' + money2(ing) + ' · רווח <b class="' + (pr < 0 ? 'neg' : 'pos') + '">' + money2(pr) + ' ₪</b> (' + (sale ? Math.round(pr / sale * 100) : 0) + '%)</p>';
+        out += '<p class="meta" style="margin:4px 0 0">' + (o ? '<span class="tips">' + esc(o.n) + ':</span> ' : '') + 'מחיר ' + sale + ' ₪ · רכיבים ' + money2(ing) + ' · רווח <b class="' + (pr < 0 ? 'neg' : 'pos') + '">' + money2(pr) + ' ₪</b> (' + (sale ? Math.round(pr / sale * 100) : 0) + '%)</p>';
       });
-      h += '<div class="rc"><b>' + esc(it.name) + '</b>' + out + '</div>';
+      h += '<div class="rc"><div class="tiph">' + esc(it.name) + '</div>' + out + '</div>';
     });
     return h + '</section>';
   }
