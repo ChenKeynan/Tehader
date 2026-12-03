@@ -662,6 +662,13 @@ nav.rcnav .row::-webkit-scrollbar { display: none; }
 nav.rcnav .chip { flex: none; }
 nav.rcnav .chip[aria-current="true"] { font-weight: 800; box-shadow: 0 0 0 2px var(--gold), 0 3px 8px rgba(0,0,0,.28); }
 section.rcat { text-align: center; padding-top: 22px; scroll-margin-top: 64px; }
+/* כותרת פנימית במשיכת מכחול + אייקון i משמאלה */
+section.rcat .shd { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 14px; }
+section.rcat .shd h2 { margin: 0; }
+.shd .winfo { width: 24px; height: 24px; font-size: 1rem; border-width: 2px; }
+.uinfop p { margin: 0 0 8px; }
+.uinfop p:last-child { margin-bottom: 0; }
+.uinfop a { color: inherit; }
 section.rcat h2 { display: table; margin: 0 auto 14px; position: relative; z-index: 2; color: var(--green-ink); font-family: 'Heebo', sans-serif; font-weight: 800; font-size: 1.45rem; padding: 4px 38px; }
 section.rcat h2::before { content: ''; position: absolute; inset: 0; background: var(--green); z-index: -1; filter: url(#rough); border-radius: 8px; }
 section.rcat .rc { text-align: right; }
@@ -1669,6 +1676,13 @@ section.rcat .rc { text-align: right; }
   // ---- עלויות: פרודוקטים, הרכב מנות, רווח גולמי / תפעולי / נקי. משותף לבעלים (settings/costs). ----
   var C_WGT = { 'גרם': 1, 'מ"ל': 1, 'ק"ג': 1000 }, C_CNT = { 'יחידה': 1 };   // מ"ל נחשב כגרם
   var C_UL = { 'גרם': "גר'" };
+  var cSinfo = '';   // כותרת הרווח שבה פתוח מידע (gross / oper / net)
+  var C_SINFO = { gross: "<div class=\"uinfop\" role=\"note\"><p>שיעור רווח גולמי הוא מדד שעוזר להבין עד כמה העסק יעיל מבחינת ייצור והפצת המוצרים. מדד זה עוזר לנו להבין מהן העלויות שלנו ועד כמה הן נוגסות לנו ברווחיות.</p><p>אם מתקבל שיעור רווח גולמי נמוך, יש לבדוק האם הסיבה לכך היא שהעסק לא מוכר מספיק על מנת לכסות את ההוצאות, או האם עלויות ייצור המוצרים שלו גבוהות, וכן לבדוק האם הסיבה לכך היא שהעסק לא מוכר במחירים נכונים על מנת לכסות את ההוצאות הישירות. כיוון שכאן אנו עדיין לא מכניסים למשוואה את ההוצאות הנלוות של העסק – השכירות, המשכורות וכן הלאה.</p><p>את בדיקת שיעור רווח גולמי כדאי לבצע על פני ציר הזמן, כדי לראות האם חלה שחיקה ברווחיות עקב שינויים במחירי הפרודוקטים והאם יש מקום להתייעלות.</p><p><b>כיצד מחשבים שיעור רווח גולמי?<br>שיעור רווח גולמי = (סך מכירות – עלויות המוצרים שנמכרו) / סך מכירות</b></p><p>לדוגמא, אם מכרנו 100 סלטי מטבוחה 250 גר' ב-16 ₪ ליחידה, התשואה שלנו תהיה 1,600 ₪. אם עלות הייצור, הייבוא וההפצה של כל סלט היתה 6 ₪, נציב את הנתונים בנוסחה ונקבל ששיעור הרווח הגולמי שלנו הוא 62.50% לאחר ההוצאות כלומר נשארנו עם כסף ביד.</p></div>",
+    oper: "<div class=\"uinfop\" role=\"note\"><p>שיעור רווח תפעולי הוא מדד המסייע לנו למדוד את <b><u>אסטרטגיית התמחור</u></b> ויעילות התפעול של העסק. במדד זה אנו בודקים כמה תשואה נותרת לאחר שמנוכים עלויות התפעול של העסק, כדוגמת השכר לעובדים, הוצאות השיווק והפרסום, עלויות השכירות, ביטוחים, פחת וכו', כאשר נקודת ההתייחסות שלנו היא הרווח התפעולי – הרווח בניכוי פחת ועלויות ייצור.</p><p>מדד זה מסייע לנו לחזות את יכולת ההתמודדות של חברה במקרה של ירידה במכירות, בהנחה שההוצאות נשארות קבועות. אם שיעור הרווח התפעולי גבוה, החברה תוכל להתמודד עם חודשים חלשים או לקוח גדול שעוזב, אך אם יש לה אחוז שיעור רווח תפעולי נמוך, מאורע מאין זה עלול להוביל אותה לסחרור פיננסי. כמו כן, שיעור רווח תפעולי מסייע לבחון את יעילות החברה ביחס למתחרות בעלות מוצרים בתמחור דומה.</p><p><b>איך מחשבים שיעור רווח תפעולי?<br>שיעור רווח תפעולי = (סך מכירות – הוצאות לפני ניכוי מס) / סך מכירות</b></p><p>חשוב לקחת בחשבון ששיעור רווח תפעולי מושפע מנתונים שחלקם קבועים (שכירות, ריביות וכו'), וחלקם משתנים (עלויות חומרי גלם, שכר), לחלקם יש פחת ולחלקם לא, וכן הלאה.</p></div>",
+    net: "<div class=\"uinfop\" role=\"note\"><p>שיעור רווח נקי הוא מדד המאפשר לנו למדוד האם עסק רווחי גם לאחר שמההכנסות נוכו המיסים. בעצם זהו המדד שמראה כמה כסף נשאר בסופו של דבר מכל מכירה בניכוי כל ההוצאות הנלוות.</p><p>כאשר מתקבל שיעור רווח נקי קטן, המשמעות היא שהעסק נמצא בסיכון מוגבר, משום שכל עלייה בהוצאות יכולה לשנות את הסטטוס שלו מעסק רווחי לעסק הפסדי. אם ברצוננו להמשיך במגמה של צמיחה, עלינו לבחון כיצד להגדיל את שיעור הרווח הנקי ולשמור עליו גבוה לאורך זמן.</p><p>בכל תחום יש שונות במה נחשב שיעור תקין, מומלץ לברר איזה שיעור רווח נקי נחשב למצויין, טוב, בינוני או גרוע בתחום הספציפי בו אנו עוסקים (אוכל מוכן לשבת), על מנת לא לשאוף לבלתי אפשרי מחד ולא להיות שאננים מאידך.</p><p><b>כיצד מחשבים שיעור רווח נקי?<br>שיעור רווח נקי = (סך מכירות – כלל ההוצאות כולל מיסים) / סך מכירות</b></p><p>כאשר מחשבים שיעור רווח נקי, כדאי לנטרל הוצאות חד פעמיות משמעותיות שעלולות לשנות את תמונת המצב, שכן המטרה של דו\"ח זה היא למדוד על פני זמן, והנתונים הללו יכולים להפריע יותר מאשר לסייע. עם זאת, חשוב לעשות זאת בחוכמה ובכנות, כדי לא לייפות את המציאות ולטשטש את המצב האמיתי.</p></div>" };
+  function cSecHead(key, title) {
+    return '<div class="shd"><h2>' + title + '</h2><button type="button" class="winfo" data-sinfo="' + key + '" aria-label="מידע על ' + title + '" aria-expanded="' + (cSinfo === key) + '">i</button></div>' + (cSinfo === key ? C_SINFO[key] : '');
+  }
   var cWinfo = '';   // פרודוקט שבו פתוח מידע על חישוב פחת
   var C_WINFO = "<div class=\"uinfop\" role=\"note\"><b>הדרך המקובלת לחישוב פחת</b><br>• <b><u>בדיקת תפוקה (Yield Test):</u></b> שוקלים מנה גולמית (למשל 5 ק\"ג), מנקים ומעבדים בדיוק כמו בעבודה השוטפת, שוקלים את מה שנשאר, ומחשבים: משקל נקי ÷ משקל גולמי × 100. זה אחוז התפוקה, והפחת הוא ההשלמה ל-100.<br>• <b><u>מדגם מייצג:</u></b> מחשבים על כמות גדולה ולא על ירק בודד, וכוללים ירקות בגדלים שונים מתוך המשלוח.<br>• <b><u>אותה שיטת עבודה:</u></b> הפחת תלוי בצורת הניקוי (קילוף ידני מול מכונה, עובי חיתוך, האם מסירים עלים חיצוניים בכרוב או חסה), ולכן בודקים עם העובד והכלים שעובדים בפועל.<br>• <b><u>עדכון תקופתי:</u></b> כדאי לחזור על הבדיקה בין עונות ובין ספקים, כי הפחת משתנה.<br><br>משתמשים בתוצאה לחישוב עלות מנה:<br>מחיר גולמי ÷ אחוז תפוקה = עלות לק\"ג נקי.<br><br>הפחת מחושב באחוזים, והוא ההשלמה ל-100 של אחוז התפוקה.<br>פחת % = 100 − תפוקה %<br><br>דוגמה: שוקלים 5 ק\"ג בצל גולמי, אחרי ניקוי נשארו 4.4 ק\"ג.<br>• תפוקה = 4.4 ÷ 5 × 100 = 88%<br>• פחת = 100 − 88 = 12%<br><br>ואם צריך את הפחת במשקל: 5 − 4.4 = 0.6 ק\"ג</div>";
   var cUinfo = -1;   // שורת הרכיב שבה פתוח מידע על יחידות המידה
@@ -1895,7 +1909,7 @@ section.rcat .rc { text-align: right; }
   }
   // ----- רווח גולמי -----
   function cGrossHtml() {
-    var h = '<section class="rcat"><h2>רווח גולמי</h2><div class="rc"><b>עלויות ישירות</b><p class="meta" style="margin:4px 0 8px">שקית ומיתוג לכל הזמנה (עלות הקופסאות נספרת כרכיב בהרכב מנות):</p>' +
+    var h = '<section class="rcat">' + cSecHead('gross', 'רווח גולמי') + '<div class="rc"><b>עלויות ישירות</b><p class="meta" style="margin:4px 0 8px">שקית ומיתוג לכל הזמנה (עלות הקופסאות נספרת כרכיב בהרכב מנות):</p>' +
       '<label class="cprow"><span>שקית להזמנה</span>' + cNum('id="cbag"', COSTS.bag || 0, 80) + ' <span>₪</span></label><label class="cprow"><span>מיתוג שקית להזמנה</span>' + cNum('id="cbrand"', COSTS.brand || 0, 80) + ' <span>₪</span></label></div>';
     h += '<p class="meta" style="margin:6px 0 10px">הרווח מחושב לפני שקית ומיתוג (הם להזמנה, לא למנה). הם נכללים בלשוניות התפעולי והנקי.</p>';
     cAllItems().forEach(function (x) {
@@ -1940,7 +1954,7 @@ section.rcat .rc { text-align: right; }
   }
   function cOperHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
-    return '<section class="rcat"><h2>רווח תפעולי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
+    return '<section class="rcat">' + cSecHead('oper', 'רווח תפעולי') + '' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('הכנסות (כולל דמי משלוח)', r.rev) + cRow('עלות רכיבים', -r.ing) + cRow('שקיות ומיתוג', -r.bag) + cRow('רווח גולמי', r.gross, 'tot') + cRow('הוצאות תפעול', -r.opex) + cRow('רווח תפעולי', r.oper, 'tot') + cMissTxt(r) + '</div>' + cRowsEd('opex', 'הוצאות תפעול') + '</section>';
   }
   var C_TH = { food: [33, 40, 'עלות רכיבים % מהמחזור', 1], gross: [60, 50, 'רווח גולמי %', 0], oper: [15, 8, 'רווח תפעולי %', 0], net: [10, 5, 'רווח נקי %', 0] };
@@ -1963,7 +1977,7 @@ section.rcat .rc { text-align: right; }
   }
   function cNetHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
-    return '<section class="rcat"><h2>רווח נקי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
+    return '<section class="rcat">' + cSecHead('net', 'רווח נקי') + '' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot') + cMissTxt(r) + '</div>' + cHealthHtml(r) +
       '<div class="rc"><label class="cprow"><span>עמלות סליקה (% מההכנסות)</span>' + cNum('id="cfee" aria-label="עמלות"', COSTS.feePct || 0, 70) + '</label><label class="cprow"><span>מס (% מהרווח לפני מס)</span>' + cNum('id="ctax" aria-label="מס"', COSTS.taxPct || 0, 70) + '</label></div>' + cRowsEd('below', 'הוצאות נוספות') + '</section>';
   }
@@ -2196,6 +2210,7 @@ section.rcat .rc { text-align: right; }
         if (added) costsSave(); alert(added ? 'יובאו ' + added + ' פרודוקטים מהמזווה. יש להזין להם כמות ומחיר.' : 'אין פרודוקטים חדשים לייבוא.'); paint(); return true;
       }
       if ((x = t.closest('[data-cpdel]'))) { if (!confirm('למחוק את הפרודוקט?')) return true; var did = x.dataset.cpdel; COSTS.prods = COSTS.prods.filter(function (p) { return p.id !== did; }); costsSave(); paint(); return true; }
+      if ((x = t.closest('[data-sinfo]'))) { cSinfo = cSinfo === x.dataset.sinfo ? '' : x.dataset.sinfo; paint(); return true; }
       if ((x = t.closest('[data-winfo]'))) { cWinfo = cWinfo === x.dataset.winfo ? '' : x.dataset.winfo; paint(); return true; }
       if ((x = t.closest('[data-uinfo]'))) { var uix = Number(x.dataset.uinfo); cUinfo = cUinfo === uix ? -1 : uix; paint(); return true; }
       if (t.id === 'dlnew') { cD(cDish).lines.push({ p: '', q: 0, u: 'גרם' }); costsSave(); paint(); return true; }
