@@ -418,6 +418,7 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .rc .meta .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 #mk input#mkphone:placeholder-shown, #mk input#mkmail:placeholder-shown { direction: rtl; text-align: right; }
 .cdt.cgm th { font-size: .7rem; } .cdt.cgm td.cdv { font-size: .8rem; } .cdt.cgm th[scope=row] { width: 22%; } .cdt .gmno { color: var(--muted); font-size: .75rem; }
+.cdt.chl th[scope=row] { width: 30%; } .cdt.chl td, .cdt.chl th { font-size: .8rem; } .rbad { color: #b3261e; font-weight: 800; } .rmid { color: #8a6100; font-weight: 800; } .rgood { color: #1b6b2f; font-weight: 800; } .chadv { text-align: right; margin: 8px 0 0; } .cthd { margin-top: 10px; } .cthd summary { font-weight: 800; cursor: pointer; } .cthd .cprow { flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .tip p { margin: 4px 0 8px; line-height: 1.5; }
 .tip .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 .cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; }
@@ -1942,10 +1943,28 @@ section.rcat .rc { text-align: right; }
     return '<section class="rcat"><h2>רווח תפעולי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('הכנסות (כולל דמי משלוח)', r.rev) + cRow('עלות רכיבים', -r.ing) + cRow('שקיות ומיתוג', -r.bag) + cRow('רווח גולמי', r.gross, 'tot') + cRow('הוצאות תפעול', -r.opex) + cRow('רווח תפעולי', r.oper, 'tot') + cMissTxt(r) + '</div>' + cRowsEd('opex', 'הוצאות תפעול') + '</section>';
   }
+  var C_TH = { food: [33, 40, 'עלות רכיבים % מהמחזור', 1], gross: [60, 50, 'רווח גולמי %', 0], oper: [15, 8, 'רווח תפעולי %', 0], net: [10, 5, 'רווח נקי %', 0] };
+  function cTh(k) { var t = COSTS.th && COSTS.th[k]; return t && t.length === 2 ? t : [C_TH[k][0], C_TH[k][1]]; }
+  function cRate(k, v) { var t = cTh(k), low = C_TH[k][3]; var g = low ? v <= t[0] : v >= t[0], m = low ? v <= t[1] : v >= t[1]; return g ? 2 : m ? 1 : 0; }
+  var C_RL = [['🔴', 'גרוע', 'rbad'], ['🟡', 'בינוני', 'rmid'], ['🟢', 'טוב', 'rgood']];
+  var C_ADV = { food: 'בדוק פחת ומחירי פרודוקטים (ראה טיפים למניעת פחת).', gross: 'המחירים נמוכים ביחס לעלות המנה, או שהעלות גבוהה.', oper: 'הוצאות התפעול גבוהות ביחס למחזור.', net: 'עמלות, מס והוצאות נוספות אוכלים את הרווח.' };
+  function cHealthHtml(r) {
+    var rev = r.rev, ok = r.n >= 5 && rev > 0, pct = function (v) { return rev ? v / rev * 100 : 0; };
+    var rows = [['עלות רכיבים', r.ing + r.pack, 'food'], ['רווח גולמי', r.gross, 'gross'], ['רווח תפעולי', r.oper, 'oper'], ['רווח לפני מס', r.pre, null], ['מס', -r.tax, null], ['רווח נקי', r.net, 'net']], adv = [];
+    var body = rows.map(function (x) {
+      var p = pct(x[1]), rt = '', cls = x[1] < 0 ? ' neg' : '';
+      if (x[2] && ok) { var q = cRate(x[2], p), l = C_RL[q]; rt = '<span class="' + l[2] + '">' + l[0] + ' ' + l[1] + '</span>'; if (q === 0) adv.push('<b>' + x[0] + ':</b> ' + C_ADV[x[2]]); } else if (x[2]) rt = '—';
+      return '<tr><th scope="row">' + x[0] + '</th><td class="cdv' + cls + '" dir="ltr">' + money2(x[1]) + '</td><td class="cdv' + cls + '" dir="ltr">' + (rev ? p.toFixed(1) + '%' : '—') + '</td><td>' + rt + '</td></tr>';
+    }).join('');
+    var th = Object.keys(C_TH).map(function (k) { var t = cTh(k); return '<label class="cprow"><span>' + C_TH[k][2] + '</span><span>' + (C_TH[k][3] ? 'טוב עד' : 'טוב מ-') + '</span>' + cNum('data-th="' + k + '" data-i="0" aria-label="סף טוב"', t[0], 56) + '<span>' + (C_TH[k][3] ? 'גרוע מעל' : 'גרוע מתחת ל-') + '</span>' + cNum('data-th="' + k + '" data-i="1" aria-label="סף גרוע"', t[1], 56) + '</label>'; }).join('');
+    return '<div class="rc"><div class="tiph">בדיקת רווחיות</div>' + (ok ? '' : '<p class="meta">אין מספיק נתונים לדירוג (נדרשות לפחות 5 הזמנות בתקופה).</p>') +
+      '<table class="cdt cgm chl"><thead><tr class="cdh"><th scope="row">מדד</th><th scope="col">סכום</th><th scope="col">% מהמחזור</th><th scope="col">דירוג</th></tr></thead><tbody>' + body + '</tbody></table>' +
+      (adv.length ? '<p class="meta chadv">' + adv.join('<br>') + '</p>' : '') + '<details class="cthd"><summary>שינוי ספי הדירוג</summary>' + th + '</details></div>';
+  }
   function cNetHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
     return '<section class="rcat"><h2>רווח נקי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
-      cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot') + cMissTxt(r) + '</div>' +
+      cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot') + cMissTxt(r) + '</div>' + cHealthHtml(r) +
       '<div class="rc"><label class="cprow"><span>עמלות סליקה (% מההכנסות)</span>' + cNum('id="cfee" aria-label="עמלות"', COSTS.feePct || 0, 70) + '</label><label class="cprow"><span>מס (% מהרווח לפני מס)</span>' + cNum('id="ctax" aria-label="מס"', COSTS.taxPct || 0, 70) + '</label></div>' + cRowsEd('below', 'הוצאות נוספות') + '</section>';
   }
   function costsHtml(orders) {
@@ -2201,6 +2220,7 @@ section.rcat .rc { text-align: right; }
       if (d.pk != null) { COSTS.pk[d.pk] = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
       if (t.id === 'cbag') { COSTS.bag = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
       if (t.id === 'cbrand') { COSTS.brand = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
+      if (t.dataset && t.dataset.th) { var thk = t.dataset.th, cur = cTh(thk).slice(); cur[Number(t.dataset.i)] = Math.min(100, Math.max(0, Number(t.value) || 0)); COSTS.th = COSTS.th || {}; COSTS.th[thk] = cur; costsSave(); paint(); return true; }
       if (t.id === 'cfee') { COSTS.feePct = Math.min(100, Math.max(0, Number(t.value) || 0)); costsSave(); paint(); return true; }
       if (t.id === 'ctax') { COSTS.taxPct = Math.min(100, Math.max(0, Number(t.value) || 0)); costsSave(); paint(); return true; }
       if (d.cx != null) { var row = COSTS[d.cx][Number(d.i)]; if (!row) return true; if (d.f === 'n') row.n = String(t.value).trim().slice(0, 40); else row.v = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
