@@ -417,8 +417,8 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .tip p { margin: 4px 0 8px; line-height: 1.5; }
 .tip .tips { color: #7a4a1e; font-weight: 800; text-decoration: underline; }
 .cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; }
-.cust .ccons input { width: 20px; height: 20px; accent-color: var(--green); }
-.chefh.adm { display: block; position: static; transform: none; margin: -56px auto -6px; width: min(72vw, 252px); aspect-ratio: 345 / 400; object-fit: cover; object-position: 50% 54%; pointer-events: none; }
+.chefw { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); height: calc(var(--lf) * 1.15 - 26px); aspect-ratio: var(--car, .86); overflow: hidden; z-index: 5; pointer-events: none; }
+.chefw img.chefh.adm { position: absolute; display: block; margin: 0; width: 100%; height: 100%; left: 0; top: 0; object-fit: cover; object-position: 50% 54%; transform: none; aspect-ratio: auto; }
 .chefh { display: block; height: auto; margin: 22px auto 0; width: min(34vw, 130px); }
 .custwarn { color: #c0141c; font-weight: 800; margin: 6px 0 8px; }
 #pnwa { background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; border: 3px solid #4a3519; border-radius: 99px; font-weight: 800; box-shadow: none; }
@@ -484,20 +484,20 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cper { display: flex; gap: 6px; }
 .cper .cfx { position: relative; display: block; flex: 1 1 0; min-width: 0; }
 .cper select.cpin { width: 100%; height: 38px; font-weight: 800; font-size: 15px; padding: 0 4px 0 24px; text-overflow: clip; }
-.cper select.cpin:disabled { opacity: .45; background: #e8dcc4; }
+.cper select.cpin.lock { opacity: .45; background: #e8dcc4; }
 .cper .cfm { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; visibility: hidden; pointer-events: none; }
 
 .cbar { display: none !important; }
 .admhd { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
 .admhd h1 { margin: 0; font-size: 1.45rem; line-height: 1.1; }
 .admhd .backarrow { flex: none; }
-.chefh.adm { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); margin: 0; width: 54px; aspect-ratio: 345 / 400; object-fit: cover; object-position: 50% 54%; z-index: 5; pointer-events: none; }
 .wrap.admin { padding-bottom: 96px; }
 .admin .tabs { display: flex; gap: 6px; overflow: visible; margin: 8px 0; }
 .admin .tabs .chip { flex: 1 1 0; min-width: 0; padding: 7px 4px; font-size: .88rem; text-align: center; white-space: nowrap; }
 .admin .tabs.one { display: none; }
-.cstabs .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; overflow: visible; }
-.cstabs .chip { padding: 6px 2px; font-size: .74rem; text-align: center; white-space: normal; line-height: 1.15; min-height: 38px; }
+nav.rcnav.cstabs .row { display: grid; padding: 2px 0 6px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+nav.rcnav.cstabs .chip { grid-column: span 2; padding: 8px 2px; font-size: .85rem; text-align: center; white-space: normal; line-height: 1.15; min-height: 44px; }
+nav.rcnav.cstabs .chip:nth-child(-n+2) { grid-column: span 3; font-size: 1rem; min-height: 52px; }
 .cfil { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; font-weight: 700; font-size: .9rem; }
 .cfil select { flex: 1; height: 36px; font-weight: 800; }
 .gnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 2px solid #c9a15a; box-shadow: 0 -4px 14px rgba(60,40,10,.12); }
@@ -533,6 +533,16 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 #mk #mkok:disabled { opacity: .45; cursor: default; }
 #mk #mkno { background: transparent; border: 2px solid #c9a15a; color: #4a3519; }
 #mk .mkerr { color: #a33; font-size: .8rem; min-height: 1.1em; margin: 4px 0 0; }
+.moffd { margin-inline-start: auto; font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.moffd input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
+button.sw { cursor: pointer; }
+button.sw:disabled { cursor: not-allowed; opacity: .75; }
+#mk .mkgift { background: #fff3c9; border-radius: 12px; padding: 8px 10px; color: #4a3519; font-weight: 700; }
+#mk input[type=text], #mk input[type=tel] { width: 100%; height: 42px; border-radius: 12px; border: 2px solid #c9a15a; background: #fffdf6; padding: 0 12px; font: inherit; margin-bottom: 8px; }
+#mk input[type=text] { direction: rtl; text-align: right; }
+#mk input[type=tel], #mk input[type=email] { direction: ltr; text-align: left; }
+#mk #mkcp { background: transparent; border: 2px solid #c9a15a; color: #4a3519; }
+#mk #mkok2 { background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); border: 3px solid #4a3519; color: #4a3519; }
 .cbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .cpin { font: inherit; font-size: .9rem; height: 32px; box-sizing: border-box; padding: 0 8px; line-height: 1.2; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
 .cpin[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -852,6 +862,7 @@ section.rcat .rc { text-align: right; }
   /* =====================  סל וקופונים  ===================== */
   var cart = {};           // key -> {id, opt, qty}
   var mode = 'pickup';   // pickup | delivery
+  var mktPre = 0;
   var applied = null;      // coupon object
   function findItem(id) { for (var i = 0; i < MENU.length; i++) for (var j = 0; j < MENU[i].items.length; j++) if (MENU[i].items[j].id === id) return MENU[i].items[j]; return null; }
   function linePrice(l) { var it = findItem(l.id), p = it.price; if (l.opt != null && it.opts) { p += it.opts[l.opt].d; } return p; }
@@ -1236,6 +1247,7 @@ section.rcat .rc { text-align: right; }
     if (mode === 'delivery' && zone && subtotal() < zoneMin(zone)) s += '<div class="sum" style="color:#b3261e;font-weight:800"><span>מינימום הזמנה לאזור ' + zone + ': ' + money(zoneMin(zone)) + '</span><span>חסרים ' + money(zoneMin(zone) - subtotal()) + '</span></div>';
     s += '<div class="sum total"><span>סה״כ לתשלום</span><span>' + money(total()) + '</span></div>';
     $('#csum').innerHTML = s;
+    if (!mktPre) { var mci = $('#cin'), mk0 = mktGet(); if (mci) { mktPre = 1; if (mk0.coupon && !mci.value && !applied) mci.value = mk0.coupon; } }
     var rm = $('#crem'); if (rm) rm.onclick = function () { applied = null; $('#cin').value = ''; setMsg('', ''); paintCheckout(); updateBar(); };
   }
   function setMsg(t, cls) { var m = $('#cmsg'); if (m) { m.textContent = t; m.className = 'msg ' + (cls || ''); } }
@@ -1328,17 +1340,28 @@ section.rcat .rc { text-align: right; }
   function mktShow() {
     if (document.getElementById('mk') || location.hash === '#admin') return;
     var d = document.createElement('div'); d.id = 'mk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'אישור קבלת פרסום ודיוור');
-    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p>נשמח לשלוח לכם עדכונים ומבצעים. אפשר להפסיק בכל רגע.</p>' +
-      '<input id="mkmail" type="email" inputmode="email" autocomplete="email" placeholder="כתובת המייל שלך" aria-label="כתובת מייל">' +
-      '<div class="mkr"><span>אני מאשר/ת קבלת פרסום ודיוור</span><button type="button" class="sw" id="mksw" role="switch" aria-checked="false" aria-label="אישור פרסום ודיוור"><i></i></button></div>' +
+    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p class="mkgift">🎁 מצטרפים וזוכים ב-<b>5% הנחה</b> להזמנה (קוד WELCOME5)</p>' +
+      '<input id="mkname" type="text" autocomplete="name" maxlength="40" placeholder="שם מלא" aria-label="שם מלא">' +
+      '<input id="mkphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="טלפון נייד" aria-label="טלפון נייד" dir="ltr">' +
+      '<input id="mkmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="כתובת מייל" aria-label="כתובת מייל" dir="ltr">' +
+      '<div class="mkr"><span>אני מאשר/ת קבלת פרסום ודיוור. אפשר להפסיק בכל רגע.</span><button type="button" class="sw" id="mksw" role="switch" aria-checked="false" aria-label="אישור פרסום ודיוור"><i></i></button></div>' +
       '<div class="mkerr" id="mkerr" aria-live="polite"></div><div class="mkb"><button type="button" id="mkok" disabled>אישור</button><button type="button" id="mkno">לא תודה</button></div></div>';
     document.body.appendChild(d);
-    var sw = d.querySelector('#mksw'), ok = d.querySelector('#mkok'), mail = d.querySelector('#mkmail'), er = d.querySelector('#mkerr');
-    function valid() { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()); }
+    var sw = d.querySelector('#mksw'), ok = d.querySelector('#mkok'), nm = d.querySelector('#mkname'), ph = d.querySelector('#mkphone'), mail = d.querySelector('#mkmail'), er = d.querySelector('#mkerr');
+    function mobile() { var p = validPhone(ph.value.trim()); return p && /^05\d{8}$/.test(p) ? p : null; }
+    function valid() { return nm.value.trim().length >= 2 && mobile() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()); }
     function upd() { ok.disabled = !(sw.classList.contains('on') && valid()); }
     sw.addEventListener('click', function () { var on = !sw.classList.contains('on'); sw.classList.toggle('on', on); sw.setAttribute('aria-checked', String(on)); upd(); });
-    mail.addEventListener('input', function () { er.textContent = ''; upd(); });
-    ok.addEventListener('click', function () { if (ok.disabled) return; mktSet({ asked: 1, consent: true, email: mail.value.trim().slice(0, 80), ts: Date.now() }); d.remove(); });
+    [nm, ph, mail].forEach(function (i) { i.addEventListener('input', function () { er.textContent = ''; upd(); }); });
+    ok.addEventListener('click', function () {
+      if (ok.disabled) return;
+      var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now(), coupon: 'WELCOME5' };
+      mktSet(rec);
+      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
+      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה. הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
+      d.querySelector('#mkok2').addEventListener('click', function () { d.remove(); });
+      d.querySelector('#mkcp').addEventListener('click', function (e) { try { navigator.clipboard.writeText('WELCOME5'); e.target.textContent = 'הועתק ✓'; } catch (x) { } });
+    });
     d.querySelector('#mkno').addEventListener('click', function () { mktSet({ asked: 1, consent: false, ts: Date.now() }); d.remove(); });
   }
   function mktInit() {
@@ -1444,7 +1467,7 @@ section.rcat .rc { text-align: right; }
     var order = { id: id, name: name, phone: phone, pickup: $('#fpick').value, note: $('#fnote').value.trim(), items: lines().map(function (l) { var it = findItem(l.id); return { name: it.name, opt: l.opt != null && it.opts ? it.opts[l.opt].n : '', qty: l.qty, price: linePrice(l) }; }), subtotal: sub, coupon: applied && disc > 0 ? applied.code : '', discount: disc, total: Math.max(0, sub - disc) + (del ? fee() : 0), status: 'new', tsd: Date.now() };
     var city = ($('#fcity').value || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (city) order.city = city;
     if (del) { order.delivery = true; order.address = addr; order.fee = fee(); order.zone = zone; }
-    var mk = mktGet(); if (mk.consent && mk.email) order.mkt = { consent: true, email: mk.email };
+    var mk = mktGet(); if (mk.consent && mk.email) order.mkt = { consent: true, email: mk.email, name: mk.name || '', ts: mk.ts || 0 };
     var b = $('#fsend'); b.disabled = true; b.textContent = 'שולח…';
     // ללא מענה תוך 20 שניות (למשל חיבור חלש) לא משאירים את הלקוח תקוע על "שולח…"
     var guard = new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, 20000); });
@@ -1852,7 +1875,7 @@ section.rcat .rc { text-align: right; }
     var op = function (v, lbl) { return '<option value="' + v + '"' + (v === cMonth ? ' selected' : '') + '>' + lbl + '</option>'; };
     var sel = function (id, t, ph, opts) {
       var on = type === t;
-      return '<span class="cfx"><select id="' + id + '" class="cpin cper-s' + (on ? ' on' : '') + '" data-per="' + t + '" aria-label="' + ph + '"' + (cPerLock && !on ? ' disabled' : '') + '>' +
+      return '<span class="cfx"><select id="' + id + '" class="cpin cper-s' + (on ? ' on' : '') + (cPerLock && !on ? ' lock' : '') + '" data-per="' + t + '" aria-label="' + ph + '">' +
         '<option value="" disabled hidden' + (on ? '' : ' selected') + '>' + ph + '</option>' + opts.map(function (o) { return op(o[0], o[1]); }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span>';
     };
     return '<div class="field" style="text-align:right"><span>תקופה</span><div class="cper">' +
@@ -1940,7 +1963,7 @@ section.rcat .rc { text-align: right; }
       var u = upd[k], c = u || base[k];
       if (c && (c.orders || []).some(function (x) { return x.id === o.id; })) return;
       if (!u) { u = upd[k] = { phone: k, name: (c && c.name) || o.name, address: (c && c.address) || '', orders: ((c && c.orders) || []).slice(), last: (c && c.last) || 0 }; if (!c) u.rating = 0; }
-      if (o.mkt && o.mkt.consent) { u.consent = true; u.consentTs = o.tsd || 0; if (o.mkt.email) u.email = String(o.mkt.email).slice(0, 80); }
+      if (o.mkt && o.mkt.consent && !(c && c.mktOff)) { u.consent = true; u.consentTs = o.mkt.ts || o.tsd || 0; if (o.mkt.email) u.email = String(o.mkt.email).slice(0, 80); }
       u.orders.push({ id: o.id, d: o.tsd || 0, items: custItems(o), total: o.total || 0 });
       u.name = o.name; if (o.delivery && o.address) u.address = custAddr(o);
       u.last = Math.max(u.last || 0, o.tsd || 0);
@@ -1956,13 +1979,19 @@ section.rcat .rc { text-align: right; }
   function cnoteAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('[data-cnote]'), cnoteArrow); }
   window.addEventListener('resize', function () { cnoteAll(); });
 
-  function consentBox(c) { return '<div class="ccons"><span class="sw sm' + (c.consent ? ' on' : '') + '" role="img" aria-label="' + (c.consent ? 'אישר פרסום ודיוור' : 'לא אישר פרסום ודיוור') + '"><i></i></span><span>אישר פרסום ודיוור</span></div>'; }
+  function consentBox(c) { return '<div class="ccons"><span class="sw sm' + (c.consent && !c.mktOff ? ' on' : '') + '" role="img" aria-label="' + (c.consent && !c.mktOff ? 'אישר פרסום ודיוור' : 'לא מקבל פרסום ודיוור') + '"><i></i></span><span>אישר פרסום ודיוור</span></div>'; }
+  function todayIso() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function consentHtml() {
     if (custErr) return '<p>אין הרשאה לקרוא או לשמור לקוחות.</p>';
-    var list = CUSTOMERS.filter(function (c) { return c.consent; });
-    if (!list.length) return '<p>אין עדיין לקוחות שאישרו פרסום ודיוור. האישור ניתן רק על ידי הלקוח, בחלון שנפתח בכניסה לאתר, ונרשם עם ההזמנה הראשונה שלו.</p>';
-    return '<p class="custn">' + list.length + ' לקוחות שאישרו פרסום ודיוור</p>' + list.map(function (c) {
-      return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' + (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') + '</div>';
+    var list = CUSTOMERS.filter(function (c) { return c.consent || c.mktOff; });
+    if (!list.length) return '<p>אין עדיין לקוחות שאישרו פרסום ודיוור. האישור ניתן רק על ידי הלקוח, בחלון שנפתח בכניסה לאתר.</p>';
+    var on = list.filter(function (c) { return !c.mktOff; }).length;
+    return '<p class="custn">' + on + ' לקוחות מקבלים דיוור' + (list.length - on ? ' · ' + (list.length - on) + ' ביקשו להפסיק' : '') + '</p>' + list.map(function (c) {
+      var off = !!c.mktOff;
+      return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
+        (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') +
+        '<div class="ccons"><button type="button" class="sw' + (off ? '' : ' on') + '" role="switch" aria-checked="' + (!off) + '" data-moff="' + esc(c.phone) + '" aria-label="דיוור פעיל"' + (off ? ' disabled title="רק הלקוח יכול לאשר שוב"' : '') + '><i></i></button><span>' + (off ? 'דיוור כבוי' : 'דיוור פעיל') + '</span>' +
+        (off ? '<label class="moffd">מתאריך <input type="date" data-moffd="' + esc(c.phone) + '" value="' + esc(c.mktOffDate || '') + '"></label>' : '') + '</div></div>';
     }).join('');
   }
   function tipsHtml() { return '<div class="tip"><div class="tiph">בשר טחון</div><p><span class="tips">צמצום פחת באפייה:</span> הפשרה איטית במקרר: להוציא את הנוזלים המיותרים כבר בשלב ההפשרה (למשל על רשת/מסננת מעל קערה) ולא בתוך המאפה עצמו.</p><p><span class="tips">סינון או ניצול הנוזלים:</span> אם מדובר במילוי לבצק/מאפה – כדאי לסנן היטב את הבשר המבושל/מאודה לפני המילוי כדי שהבצק לא יירטב ויתפרק. אם מדובר בתבנית קציצות או מאפה ביתי – הנוזלים והשומן שבתבנית הם לעיתים קרובות חלק מהטעם, ואפשר להשתמש בהם לרוטב או להשאיר אותם בתבנית אם זה מתאים למנה.</p><p><span class="tips">תכנון כמויות מראש:</span> אם את/ה צריך/ה 500 גרם בשר נטו למנה אחרי הפשרה ואפייה, כדאי לקחת בחשבון לפחות 700–800 גרם מהחבילה הקפואה כדי לא להיתקע עם כמות חסרה.</p></div><div class="tip"><div class="tiph">סוכר</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות ונמלים.</p></div><div class="tip"><div class="tiph">מלח</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות</p></div><div class="tip"><div class="tiph">תבלינים במשקל</div><p>שמור את התבלינים בקופסאות אטומות במקום קריר וחשוך (לא מעל הכיריים/תנור), והוצא לקו העבודה רק צנצנות קטנות לשימוש יומיומי.</p></div>'; }
@@ -1983,7 +2012,8 @@ section.rcat .rc { text-align: right; }
   function renderAdmin() {
     $('#cartbar').hidden = true; closeModal();
     var root = $('#app');
-    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><img class="chefh adm" src="images/chef.png" alt=""><div class="admhd"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>Dashboard ניהול</h1></div><div id="adm"></div></div>';
+    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><span class="chefw"><img class="chefh adm" src="images/chef.png" alt=""></span><div class="admhd"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>Dashboard ניהול</h1></div><div id="adm"></div></div>';
+    chefFit(root.querySelector('.chefh.adm'));
     if (store.mode === 'firebase') {
       fb.auth.onAuthStateChanged(function (u) {
         var box = $('#adm'); if (!box) return;
@@ -2011,6 +2041,24 @@ section.rcat .rc { text-align: right; }
     return base + 'קיבלנו את ההזמנה שלך (#' + o.id + ') ב' + CONFIG.name + '. תודה שבחרת בנו!';
   }
   var TRASH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5h6M4 7h16"/><path d="M6.2 7l.9 12a2 2 0 0 0 2 1.8h5.8a2 2 0 0 0 2-1.8l.9-12" fill="currentColor" fill-opacity=".18"/><path d="M10 11v6M14 11v6"/></svg>';
+  // מגדיל את הדמות עד גבולות הדמות עצמה: חותך את השוליים השקופים של התמונה (אם הקריאה נכשלת נשאר חיתוך ברירת מחדל)
+  function chefFit(ci) {
+    if (!ci) return;
+    function fit() {
+      try {
+        var W = ci.naturalWidth, H = ci.naturalHeight; if (!W || !H) return;
+        var sc = Math.min(1, 180 / W), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(W * sc)); cv.height = Math.max(1, Math.round(H * sc));
+        var cx = cv.getContext('2d'); cx.drawImage(ci, 0, 0, cv.width, cv.height);
+        var d = cx.getImageData(0, 0, cv.width, cv.height).data, x0 = cv.width, x1 = -1, y0 = cv.height, y1 = -1, x, y;
+        for (y = 0; y < cv.height; y++) for (x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 < 0) return;
+        var bw = (x1 - x0 + 1) / cv.width, bh = (y1 - y0 + 1) / cv.height, bx = x0 / cv.width, by = y0 / cv.height;
+        ci.parentNode.style.setProperty('--car', String((bw * W) / (bh * H)));
+        ci.style.cssText = 'width:' + (100 / bw) + '%;height:' + (100 / bh) + '%;left:' + (-bx / bw * 100) + '%;top:' + (-by / bh * 100) + '%;object-fit:fill';
+      } catch (e) { }
+    }
+    if (ci.complete) fit(); else ci.addEventListener('load', fit);
+  }
   function adminBody() {
     var box = $('#adb') || $('#adm');
     var TABS = [['orders', 'הזמנות'], ['customers', 'לקוחות'], ['coupons', 'קופונים'], ['promo', 'הודעות מלאי / מבצע'], ['pantry', 'מזווה'], ['recipes', 'מתכונים'], ['bom', 'BOM'], ['costs', 'עלויות'], ['consent', 'לקוחות שאישרו פרסום ודיוור'], ['tips', 'טיפים למניעת פחת']];
@@ -2113,13 +2161,14 @@ section.rcat .rc { text-align: right; }
     box.addEventListener('input', function (e) { var cx = e.target && e.target.closest && e.target.closest('.cfx'); if (cx) cfMark(cx); });
     box.addEventListener('input', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); });
     box.addEventListener('pointerdown', function (e) {   // לחיצה על התיבה הפעילה פותחת את שתי האחרות לבחירה
-      var t = e.target; if (!t || !t.classList || !t.classList.contains('cper-s') || !t.classList.contains('on') || !cPerLock) return;
-      cPerLock = false; Array.prototype.forEach.call(box.querySelectorAll('.cper-s'), function (x) { x.disabled = false; });
+      var t = e.target; if (!t || !t.classList || !t.classList.contains('cper-s') || !cPerLock) return;
+      cPerLock = false; Array.prototype.forEach.call(box.querySelectorAll('.cper-s'), function (x) { x.classList.remove('lock'); });
     });
     box.addEventListener('scroll', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); }, true);
     box.addEventListener('change', function (e) {
       var t = e.target; if (!t) return;
       if (costsChange(t)) return;
+      if (t.dataset && t.dataset.moffd != null) { var md = CUSTOMERS.filter(function (x) { return x.phone === t.dataset.moffd; })[0]; if (md) { md.mktOffDate = t.value; store.saveCustomer({ phone: md.phone, mktOffDate: md.mktOffDate }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       if (t.dataset && t.dataset.cnote != null) { var cn = CUSTOMERS.filter(function (x) { return x.phone === t.dataset.cnote; })[0]; if (cn) { cn.note = t.value.trim().slice(0, 300); store.saveCustomer({ phone: cn.phone, note: cn.note }).catch(function () { alert('שמירת ההערה נכשלה'); }); } return; }
       if (e.target && e.target.id === 'pnthr') { PN_THR = Number(e.target.value); store.savePnSet({ thr: PN_THR }); paint(); } });
     box.querySelector('#gnav').addEventListener('click', function (e) {
@@ -2138,6 +2187,8 @@ section.rcat .rc { text-align: right; }
     box.querySelector('.tabs').addEventListener('click', function (e) { var c = e.target.closest('[data-tab]'); if (!c) return; tab = c.dataset.tab; paint(); try { box.querySelector('.tabs').scrollIntoView({ block: 'start' }); } catch (x) { } });
     $('#ap').addEventListener('click', function (e) {
       if (costsClick(e)) return;
+      var mo = e.target.closest('[data-moff]');
+      if (mo && !mo.disabled) { var mc = CUSTOMERS.filter(function (x) { return x.phone === mo.dataset.moff; })[0]; if (mc && confirm('לכבות דיוור ל' + (mc.name || 'לקוח זה') + '? (הלקוח ביקש להפסיק)')) { mc.mktOff = true; mc.mktOffDate = todayIso(); paint(); store.saveCustomer({ phone: mc.phone, mktOff: true, mktOffDate: mc.mktOffDate }).then(function () { if (store.mode === 'local') loadCustomers(); }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var rt = e.target.closest('[data-rate]');
       if (rt) {
         var cc = CUSTOMERS.filter(function (x) { return x.phone === rt.dataset.ck; })[0], nn = Number(rt.dataset.rate);
