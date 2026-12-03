@@ -481,6 +481,58 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cdt tr.cdn td { font-size: .68rem; line-height: 1.25; color: var(--muted); }
 .cpg { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .8rem; }
 .cpg .cpw { flex: none; }
+.cper { display: flex; gap: 6px; }
+.cper .cfx { position: relative; display: block; flex: 1 1 0; min-width: 0; }
+.cper select.cpin { width: 100%; height: 38px; font-weight: 800; font-size: 15px; padding: 0 4px 0 24px; text-overflow: clip; }
+.cper select.cpin:disabled { opacity: .45; background: #e8dcc4; }
+.cper .cfm { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; visibility: hidden; pointer-events: none; }
+
+.cbar { display: none !important; }
+.admhd { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
+.admhd h1 { margin: 0; font-size: 1.45rem; line-height: 1.1; }
+.admhd .backarrow { flex: none; }
+.chefh.adm { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); margin: 0; width: 54px; aspect-ratio: 345 / 400; object-fit: cover; object-position: 50% 54%; z-index: 5; pointer-events: none; }
+.wrap.admin { padding-bottom: 96px; }
+.admin .tabs { display: flex; gap: 6px; overflow: visible; margin: 8px 0; }
+.admin .tabs .chip { flex: 1 1 0; min-width: 0; padding: 7px 4px; font-size: .88rem; text-align: center; white-space: nowrap; }
+.admin .tabs.one { display: none; }
+.cstabs .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; overflow: visible; }
+.cstabs .chip { padding: 6px 2px; font-size: .74rem; text-align: center; white-space: normal; line-height: 1.15; min-height: 38px; }
+.cfil { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; font-weight: 700; font-size: .9rem; }
+.cfil select { flex: 1; height: 36px; font-weight: 800; }
+.gnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 2px solid #c9a15a; box-shadow: 0 -4px 14px rgba(60,40,10,.12); }
+.gnav button { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-size: .74rem; font-weight: 800; padding: 4px 2px; cursor: pointer; }
+.gnav button .ic { font-size: 1.3rem; line-height: 1.2; }
+.gnav button[aria-current="true"] { background: var(--green); color: var(--green-ink); }
+.fabw { position: fixed; left: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fabrow { display: flex; gap: 8px; align-items: center; }
+.fab { border: 3px solid #4a3519; background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); color: #4a3519; font: inherit; font-weight: 800; border-radius: 99px; padding: 8px 16px; box-shadow: 0 4px 12px rgba(0,0,0,.28); cursor: pointer; }
+.fab.more { width: 46px; padding: 8px 0; font-size: 1.2rem; line-height: 1; }
+.fab:active { transform: scale(.96); }
+.fabm { background: var(--card); border: 2px solid #c9a15a; border-radius: 14px; padding: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.fabm button { display: block; width: 100%; text-align: right; border: 0; background: transparent; font: inherit; font-weight: 700; padding: 10px 14px; border-radius: 10px; color: var(--ink); cursor: pointer; }
+.fabm button:active { background: var(--orange-soft); }
+#adm.kb ~ .gnav, .kb .gnav, .kb .fabw { display: none; }
+.sw { display: inline-block; flex: none; width: 36px; height: 20px; border-radius: 99px; background: #b9b2a3; position: relative; border: 0; padding: 0; vertical-align: middle; transition: background .15s; }
+.sw i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: left .15s, right .15s; }
+.sw.on { background: var(--green); }
+.sw.on i { left: auto; right: 2px; }
+.sw.sm { width: 30px; height: 17px; }
+.sw.sm i { width: 13px; height: 13px; }
+.cust .ccons { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; font-size: .88rem; }
+.cmail { margin: 2px 0 0; font-size: .88rem; }
+#mk { position: fixed; inset: 0; z-index: 9000; background: rgba(30,20,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#mk .hkc { max-width: 340px; padding: 20px 18px 16px; }
+#mk h2 { margin: 0 0 6px; font-size: 1.25rem; color: #2a211c; }
+#mk p { margin: 0 0 10px; color: #6b5a47; font-size: .92rem; }
+#mk input[type=email] { width: 100%; height: 42px; border-radius: 12px; border: 2px solid #c9a15a; background: #fffdf6; padding: 0 12px; font: inherit; direction: ltr; text-align: left; }
+#mk .mkr { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; text-align: right; font-weight: 700; font-size: .92rem; color: #2a211c; }
+#mk .mkb { display: flex; gap: 8px; }
+#mk .mkb button { flex: 1; height: 40px; border-radius: 99px; font: inherit; font-weight: 800; cursor: pointer; }
+#mk #mkok { background: linear-gradient(180deg, #ffc93c 0%, #f59a1b 100%); border: 3px solid #4a3519; color: #4a3519; }
+#mk #mkok:disabled { opacity: .45; cursor: default; }
+#mk #mkno { background: transparent; border: 2px solid #c9a15a; color: #4a3519; }
+#mk .mkerr { color: #a33; font-size: .8rem; min-height: 1.1em; margin: 4px 0 0; }
 .cbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .cpin { font: inherit; font-size: .9rem; height: 32px; box-sizing: border-box; padding: 0 8px; line-height: 1.2; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
 .cpin[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -1270,6 +1322,29 @@ section.rcat .rc { text-align: right; }
   document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('#fpick'); if (p) { e.preventDefault(); p.blur(); openPicker(p); } });
 
   /* =====================  פופאפ חנוכה  ===================== */
+  // חלון הסכמה לפרסום ודיוור: ההסכמה ניתנת רק על ידי הלקוח כאן, ונרשמת עם ההזמנה שלו
+  function mktGet() { try { return JSON.parse(localStorage.getItem('salads.mkt') || '{}') || {}; } catch (e) { return {}; } }
+  function mktSet(o) { try { localStorage.setItem('salads.mkt', JSON.stringify(o)); } catch (e) { } }
+  function mktShow() {
+    if (document.getElementById('mk') || location.hash === '#admin') return;
+    var d = document.createElement('div'); d.id = 'mk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'אישור קבלת פרסום ודיוור');
+    d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p>נשמח לשלוח לכם עדכונים ומבצעים. אפשר להפסיק בכל רגע.</p>' +
+      '<input id="mkmail" type="email" inputmode="email" autocomplete="email" placeholder="כתובת המייל שלך" aria-label="כתובת מייל">' +
+      '<div class="mkr"><span>אני מאשר/ת קבלת פרסום ודיוור</span><button type="button" class="sw" id="mksw" role="switch" aria-checked="false" aria-label="אישור פרסום ודיוור"><i></i></button></div>' +
+      '<div class="mkerr" id="mkerr" aria-live="polite"></div><div class="mkb"><button type="button" id="mkok" disabled>אישור</button><button type="button" id="mkno">לא תודה</button></div></div>';
+    document.body.appendChild(d);
+    var sw = d.querySelector('#mksw'), ok = d.querySelector('#mkok'), mail = d.querySelector('#mkmail'), er = d.querySelector('#mkerr');
+    function valid() { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()); }
+    function upd() { ok.disabled = !(sw.classList.contains('on') && valid()); }
+    sw.addEventListener('click', function () { var on = !sw.classList.contains('on'); sw.classList.toggle('on', on); sw.setAttribute('aria-checked', String(on)); upd(); });
+    mail.addEventListener('input', function () { er.textContent = ''; upd(); });
+    ok.addEventListener('click', function () { if (ok.disabled) return; mktSet({ asked: 1, consent: true, email: mail.value.trim().slice(0, 80), ts: Date.now() }); d.remove(); });
+    d.querySelector('#mkno').addEventListener('click', function () { mktSet({ asked: 1, consent: false, ts: Date.now() }); d.remove(); });
+  }
+  function mktInit() {
+    if (location.hash === '#admin' || mktGet().asked) return;
+    var n = 0, iv = setInterval(function () { if (++n > 90) { clearInterval(iv); return; } if (document.getElementById('splash') || document.getElementById('hk') || document.getElementById('pkov')) return; clearInterval(iv); mktShow(); }, 1000);
+  }
   function hanukahPopup() {
     if (new Date() >= new Date(2026, 11, 13)) return;
     if (location.hash === '#admin') return;
@@ -1369,10 +1444,14 @@ section.rcat .rc { text-align: right; }
     var order = { id: id, name: name, phone: phone, pickup: $('#fpick').value, note: $('#fnote').value.trim(), items: lines().map(function (l) { var it = findItem(l.id); return { name: it.name, opt: l.opt != null && it.opts ? it.opts[l.opt].n : '', qty: l.qty, price: linePrice(l) }; }), subtotal: sub, coupon: applied && disc > 0 ? applied.code : '', discount: disc, total: Math.max(0, sub - disc) + (del ? fee() : 0), status: 'new', tsd: Date.now() };
     var city = ($('#fcity').value || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (city) order.city = city;
     if (del) { order.delivery = true; order.address = addr; order.fee = fee(); order.zone = zone; }
+    var mk = mktGet(); if (mk.consent && mk.email) order.mkt = { consent: true, email: mk.email };
     var b = $('#fsend'); b.disabled = true; b.textContent = 'שולח…';
     // ללא מענה תוך 20 שניות (למשל חיבור חלש) לא משאירים את הלקוח תקוע על "שולח…"
     var guard = new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, 20000); });
-    Promise.race([store.saveOrder(order), guard]).then(function () { done(order); }).catch(function (e) { sendFailed(order, e, b, err); });
+    var saveIt = store.saveOrder(order).catch(function (e) {   // אם השרת דוחה את שדה ההסכמה, שומרים את ההזמנה בלעדיו
+      if (!order.mkt) throw e; var o2 = Object.assign({}, order); delete o2.mkt; return store.saveOrder(o2).then(function () { delete order.mkt; });
+    });
+    Promise.race([saveIt, guard]).then(function () { done(order); }).catch(function (e) { sendFailed(order, e, b, err); });
   }
   // כשהשליחה נכשלת הלקוח לא נשאר חסר אונים: ההזמנה נשמרת בעגלה, אפשר לנסות שוב, לשלוח אותה בוואטסאפ בלחיצה אחת או להתקשר
   function sendFailed(order, e, b, err) {
@@ -1564,7 +1643,7 @@ section.rcat .rc { text-align: right; }
     return c;
   }
   var COSTS = costsNorm({});
-  var cTab = 'prods', cCat = 'all', cDish = '', cMonth = '', cpImg = '', cpForm = false;
+  var cTab = 'prods', cCat = 'all', cDish = '', cMonth = '', cPerLock = true, cpImg = '', cpForm = false;
   function costsSave() { return store.saveCosts(COSTS); }
   function money2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
   function optGrams(o) { return /ליטר/.test(o.n) ? 1000 : (/250/.test(o.n) ? 250 : (/500/.test(o.n) ? 500 : 0)); }
@@ -1663,8 +1742,12 @@ section.rcat .rc { text-align: right; }
     var more;
     if (el.tagName === 'SELECT') {
       var ctx = cMoreAll.cx || (cMoreAll.cx = document.createElement('canvas').getContext('2d')), cs = getComputedStyle(el), o = el.options[el.selectedIndex];
-      ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      more = !!o && ctx.measureText(o.textContent).width > el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 14;
+      var per = el.classList.contains('cper-s'), avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (per ? 8 : 14);
+      if (per) {   // מקטינים את הגופן המודגש עד שמתאים, ורק אם עדיין לא מספיק מציגים ◀
+        var fs = 15; el.style.fontSize = fs + 'px'; ctx.font = '800 ' + fs + 'px ' + cs.fontFamily;
+        while (o && fs > 10 && ctx.measureText(o.textContent).width * 1.15 > avail) { fs -= 0.5; ctx.font = '800 ' + fs + 'px ' + cs.fontFamily; el.style.fontSize = fs + 'px'; }
+      } else ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      more = !!o && ctx.measureText(o.textContent).width * (per ? 1.15 : 1) > avail;
     } else more = el.scrollWidth > el.clientWidth + 1 && Math.abs(el.scrollLeft) + el.clientWidth < el.scrollWidth - 2;
     m.style.visibility = more ? 'visible' : 'hidden';
   }
@@ -1689,7 +1772,7 @@ section.rcat .rc { text-align: right; }
       '<div class="cfr">' + cLbl('כמות', '<input id="cpqty" class="cpin" type="number" min="0" step="any" inputmode="decimal" value="1">') + cLbl("יח' מידה", cSel('id="cpunit"', C_UNITS, 'יחידה')) + cLbl('מחיר (₪)', '<input id="cppr" class="cpin" type="number" min="0" step="any" inputmode="decimal">') + '</div>' +
       '<div class="cfr"><div class="cpc cfw"><small>תמונה (אופציונלי)</small><input id="cpfile" type="file" accept="image/*"></div></div>' +
       '<div class="cfb"><button type="button" class="btn cbs" id="cpsave">הוסף</button><button type="button" class="btn ghost cbs" id="cpcancel">ביטול</button></div><div class="msg err" id="cperr"></div></div>';
-    h += '<nav class="rcnav cpchips"><div class="row">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<button type="button" class="chip" data-ccat="' + c[0] + '"' + (c[0] === cCat ? ' aria-current="true"' : '') + '>' + c[1] + '</button>'; }).join('') + '</div></nav>';
+    h += '<div class="cfil"><span>סינון קטגוריה</span><select id="ccatsel" class="cpin">' + [['all', 'הכל']].concat(PN_CATS).map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === cCat ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></div>';
     var cats = PN_CATS.filter(function (c) { return cCat === 'all' || cCat === c[0]; }), seen = {};
     h += cats.map(function (c) {
       var a = COSTS.prods.filter(function (p) { return p.cat === c[0]; }); a.forEach(function (p) { seen[p.id] = 1; });
@@ -1765,10 +1848,17 @@ section.rcat .rc { text-align: right; }
     known.forEach(function (k) { var p = k.split('-'); years[p[0]] = 1; var q = p[0] + '-' + Math.ceil(Number(p[1]) / 3); if (qs.indexOf(q) < 0) qs.push(q); });
     qs.reverse(); var ys = Object.keys(years).sort().reverse();
     var op = function (v, lbl) { return '<option value="' + v + '"' + (v === cMonth ? ' selected' : '') + '>' + lbl + '</option>'; };
-    return '<label class="field" style="text-align:right"><span>תקופה</span><select id="cmon" class="cpin cdname">' +
-      '<optgroup label="חודשים">' + rev.map(function (k) { return op(k, cMonthLbl(k)); }).join('') + '</optgroup>' +
-      '<optgroup label="רבעונים">' + qs.map(function (q) { return op('Q:' + q, cPeriodLbl('Q:' + q)); }).join('') + '</optgroup>' +
-      '<optgroup label="שנה כוללת">' + ys.map(function (y) { return op('Y:' + y, cPeriodLbl('Y:' + y)); }).join('') + '</optgroup></select></label>';
+    var type = /^Q:/.test(cMonth) ? 'q' : /^Y:/.test(cMonth) ? 'y' : 'm';
+    var op = function (v, lbl) { return '<option value="' + v + '"' + (v === cMonth ? ' selected' : '') + '>' + lbl + '</option>'; };
+    var sel = function (id, t, ph, opts) {
+      var on = type === t;
+      return '<span class="cfx"><select id="' + id + '" class="cpin cper-s' + (on ? ' on' : '') + '" data-per="' + t + '" aria-label="' + ph + '"' + (cPerLock && !on ? ' disabled' : '') + '>' +
+        '<option value="" disabled hidden' + (on ? '' : ' selected') + '>' + ph + '</option>' + opts.map(function (o) { return op(o[0], o[1]); }).join('') + '</select><i class="cfm" aria-hidden="true">◀</i></span>';
+    };
+    return '<div class="field" style="text-align:right"><span>תקופה</span><div class="cper">' +
+      sel('cmon', 'm', 'חודש', rev.map(function (k) { return [k, cMonthLbl(k)]; })) +
+      sel('cqtr', 'q', 'רבעון', qs.map(function (q) { var p = q.split('-'); return ['Q:' + q, 'רבעון ' + p[1] + '/' + p[0].slice(2)]; })) +
+      sel('cyr', 'y', 'שנה', ys.map(function (y) { return ['Y:' + y, cPeriodLbl('Y:' + y)]; })) + '</div></div>';
   }
   function cRow(lbl, v, cls) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span><b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
   function cMissTxt(r) { var k = Object.keys(r.miss); return k.length ? '<p class="meta" style="color:#a33">עלות הרכיבים לא כוללת מנות ללא הרכב: ' + k.map(esc).join(', ') + '</p>' : ''; }
@@ -1850,6 +1940,7 @@ section.rcat .rc { text-align: right; }
       var u = upd[k], c = u || base[k];
       if (c && (c.orders || []).some(function (x) { return x.id === o.id; })) return;
       if (!u) { u = upd[k] = { phone: k, name: (c && c.name) || o.name, address: (c && c.address) || '', orders: ((c && c.orders) || []).slice(), last: (c && c.last) || 0 }; if (!c) u.rating = 0; }
+      if (o.mkt && o.mkt.consent) { u.consent = true; u.consentTs = o.tsd || 0; if (o.mkt.email) u.email = String(o.mkt.email).slice(0, 80); }
       u.orders.push({ id: o.id, d: o.tsd || 0, items: custItems(o), total: o.total || 0 });
       u.name = o.name; if (o.delivery && o.address) u.address = custAddr(o);
       u.last = Math.max(u.last || 0, o.tsd || 0);
@@ -1865,13 +1956,13 @@ section.rcat .rc { text-align: right; }
   function cnoteAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('[data-cnote]'), cnoteArrow); }
   window.addEventListener('resize', function () { cnoteAll(); });
 
-  function consentBox(c) { return '<label class="ccons"><input type="checkbox" data-ccons="' + esc(c.phone) + '"' + (c.consent ? ' checked' : '') + '> אישר פרסום ודיוור</label>'; }
+  function consentBox(c) { return '<div class="ccons"><span class="sw sm' + (c.consent ? ' on' : '') + '" role="img" aria-label="' + (c.consent ? 'אישר פרסום ודיוור' : 'לא אישר פרסום ודיוור') + '"><i></i></span><span>אישר פרסום ודיוור</span></div>'; }
   function consentHtml() {
     if (custErr) return '<p>אין הרשאה לקרוא או לשמור לקוחות.</p>';
     var list = CUSTOMERS.filter(function (c) { return c.consent; });
-    if (!list.length) return '<p>אין עדיין לקוחות שאישרו פרסום ודיוור. אפשר לסמן לקוח בלשונית "לקוחות" (תיבת הסימון "אישר פרסום ודיוור").</p>';
+    if (!list.length) return '<p>אין עדיין לקוחות שאישרו פרסום ודיוור. האישור ניתן רק על ידי הלקוח, בחלון שנפתח בכניסה לאתר, ונרשם עם ההזמנה הראשונה שלו.</p>';
     return '<p class="custn">' + list.length + ' לקוחות שאישרו פרסום ודיוור</p>' + list.map(function (c) {
-      return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' + consentBox(c) + '</div>';
+      return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' + (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') + '</div>';
     }).join('');
   }
   function tipsHtml() { return '<div class="tip"><div class="tiph">בשר טחון</div><p><span class="tips">צמצום פחת באפייה:</span> הפשרה איטית במקרר: להוציא את הנוזלים המיותרים כבר בשלב ההפשרה (למשל על רשת/מסננת מעל קערה) ולא בתוך המאפה עצמו.</p><p><span class="tips">סינון או ניצול הנוזלים:</span> אם מדובר במילוי לבצק/מאפה – כדאי לסנן היטב את הבשר המבושל/מאודה לפני המילוי כדי שהבצק לא יירטב ויתפרק. אם מדובר בתבנית קציצות או מאפה ביתי – הנוזלים והשומן שבתבנית הם לעיתים קרובות חלק מהטעם, ואפשר להשתמש בהם לרוטב או להשאיר אותם בתבנית אם זה מתאים למנה.</p><p><span class="tips">תכנון כמויות מראש:</span> אם את/ה צריך/ה 500 גרם בשר נטו למנה אחרי הפשרה ואפייה, כדאי לקחת בחשבון לפחות 700–800 גרם מהחבילה הקפואה כדי לא להיתקע עם כמות חסרה.</p></div><div class="tip"><div class="tiph">סוכר</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות ונמלים.</p></div><div class="tip"><div class="tiph">מלח</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות</p></div><div class="tip"><div class="tiph">תבלינים במשקל</div><p>שמור את התבלינים בקופסאות אטומות במקום קריר וחשוך (לא מעל הכיריים/תנור), והוצא לקו העבודה רק צנצנות קטנות לשימוש יומיומי.</p></div>'; }
@@ -1892,7 +1983,7 @@ section.rcat .rc { text-align: right; }
   function renderAdmin() {
     $('#cartbar').hidden = true; closeModal();
     var root = $('#app');
-    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><img class="chefh adm" src="../images/chef.png" alt=""><p class="backrow"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>(חזרה לאפליקציה)</small></p><h1>Dashboard ניהול</h1><div id="adm"></div></div>';
+    root.innerHTML = '<div class="wrap admin"><span class="bsd abs">בס"ד</span><img class="chefh adm" src="../images/chef.png" alt=""><div class="admhd"><a href="#" class="backarrow" aria-label="חזרה לאפליקציה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#4a3519" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>Dashboard ניהול</h1></div><div id="adm"></div></div>';
     if (store.mode === 'firebase') {
       fb.auth.onAuthStateChanged(function (u) {
         var box = $('#adm'); if (!box) return;
@@ -1923,11 +2014,30 @@ section.rcat .rc { text-align: right; }
   function adminBody() {
     var box = $('#adb') || $('#adm');
     var TABS = [['orders', 'הזמנות'], ['customers', 'לקוחות'], ['coupons', 'קופונים'], ['promo', 'הודעות מלאי / מבצע'], ['pantry', 'מזווה'], ['recipes', 'מתכונים'], ['bom', 'BOM'], ['costs', 'עלויות'], ['consent', 'לקוחות שאישרו פרסום ודיוור'], ['tips', 'טיפים למניעת פחת']];
-    box.innerHTML = '<div class="tabs" role="tablist">' + TABS.map(function (t) { return '<button class="chip" role="tab" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><div id="ap"></div>';
+    var TL = { orders: 'הזמנות', customers: 'לקוחות', coupons: 'קופונים', promo: 'הודעות', consent: 'דיוור', pantry: 'מזווה', recipes: 'מתכונים', bom: 'BOM', costs: 'עלויות', tips: 'טיפים' };
+    var GRPS = [['sales', 'מכירות', '🧾', ['orders', 'customers', 'coupons', 'promo', 'consent']], ['pantry', 'מזווה', '🥫', ['pantry', 'recipes', 'bom']], ['money', 'כספים', '📊', ['costs']], ['more', 'עוד', '⋯', ['tips']]];
+    var lastTab = {}, shownGrp = '';
+    function grpOf(t) { for (var i = 0; i < GRPS.length; i++) if (GRPS[i][3].indexOf(t) >= 0) return GRPS[i]; return GRPS[0]; }
+    var FULL = {}; TABS.forEach(function (t) { FULL[t[0]] = t[1]; });
+    box.innerHTML = '<div class="tabs" role="tablist"></div><div id="ap"></div>' +
+      '<div class="fabw" id="fabw" hidden><div class="fabm" id="fabm" hidden></div><div class="fabrow"><button type="button" class="fab" id="fabadd"></button><button type="button" class="fab more" id="fabmore" aria-label="עוד פעולות">⋯</button></div></div>' +
+      '<nav class="gnav" id="gnav" aria-label="ניווט ראשי">' + GRPS.map(function (g) { return '<button type="button" data-grp="' + g[0] + '"><span class="ic" aria-hidden="true">' + g[2] + '</span><span>' + g[1] + '</span></button>'; }).join('') + '</nav>';
     var tab = 'orders', orders = [], coupons = [], promo = {};
-    function paint() {
+    function chrome() {
+      var g = grpOf(tab), tb = box.querySelector('.tabs');
+      lastTab[g[0]] = tab;
+      if (shownGrp !== g[0]) { shownGrp = g[0]; tb.innerHTML = g[3].map(function (k) { return '<button class="chip" role="tab" data-tab="' + k + '" title="' + esc(FULL[k]) + '">' + TL[k] + '</button>'; }).join(''); }
+      tb.classList.toggle('one', g[3].length < 2);
+      Array.prototype.forEach.call(tb.querySelectorAll('.chip'), function (c) { var on = c.dataset.tab === tab; if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); c.setAttribute('aria-selected', String(on)); });
+      Array.prototype.forEach.call(box.querySelectorAll('#gnav button'), function (b) { if (b.dataset.grp === g[0]) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      // כפתור צף ופעולות משניות (הכפתורים המקוריים נשארים בדף, מוסתרים, והצף מפעיל אותם)
+      var cfg = tab === 'costs' && cTab === 'prods' ? { add: 'cpadd', label: '➕ פרודוקט חדש', more: [['⬇️ ייבוא מהמזווה', 'cpimp']] } : tab === 'recipes' ? { add: 'rcnew', label: '➕ מתכון חדש', more: [['📥 ייבוא מקובץ', 'rcfile']] } : null;
+      var fw = $('#fabw'); if (!fw) return; fw.hidden = !cfg; $('#fabm').hidden = true;
+      if (cfg) { fw.dataset.add = cfg.add; $('#fabadd').textContent = cfg.label; $('#fabm').innerHTML = cfg.more.map(function (m) { return '<button type="button" data-fabid="' + m[1] + '">' + m[0] + '</button>'; }).join(''); }
+    }
+    function paint() { paintCore(); chrome(); }
+    function paintCore() {
       var p = $('#ap'); if (!p) return;
-      Array.prototype.forEach.call(box.querySelectorAll('.tabs .chip'), function (c) { var on = c.dataset.tab === tab; if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); c.setAttribute('aria-selected', String(on)); });
       if (tab === 'orders') {
         if (!orders.length) { p.innerHTML = '<p>אין הזמנות עדיין.</p>'; return; }
         p.innerHTML = orders.map(function (o) {
@@ -1984,7 +2094,8 @@ section.rcat .rc { text-align: right; }
       if (d.cpimg != null) { var fl = t.files && t.files[0]; p = cProd(d.cpimg); if (fl && p) cImgRead(fl, function (u) { if (u) { p.img = u; costsSave(); paint(); } }); return true; }
       if (t.id === 'cpfile') { cpImg = ''; if (t.files && t.files[0]) cImgRead(t.files[0], function (u) { cpImg = u; }); return true; }
       if (d.cp != null) { p = cProd(d.cp); if (!p) return true; f = d.f; p[f] = f === 'name' ? String(t.value).trim().slice(0, 40) : (f === 'unit' ? t.value : Math.max(0, Number(t.value) || 0)); if (f === 'waste') p.waste = Math.min(95, p.waste); costsSave(); paint(); return true; }
-      if (t.id === 'cmon') { cMonth = t.value; paint(); return true; }
+      if (t.id === 'ccatsel') { cCat = t.value; paint(); return true; }
+      if (t.id === 'cmon' || t.id === 'cqtr' || t.id === 'cyr') { if (!t.value) return true; cMonth = t.value; cPerLock = true; paint(); return true; }
       if (t.id === 'cdsel') { cDish = t.value; paint(); return true; }
       if (d.dl != null) {
         l = cD(cDish).lines[Number(d.dl)]; if (!l) return true; f = d.f;
@@ -2001,17 +2112,32 @@ section.rcat .rc { text-align: right; }
     }
     box.addEventListener('input', function (e) { var cx = e.target && e.target.closest && e.target.closest('.cfx'); if (cx) cfMark(cx); });
     box.addEventListener('input', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); });
+    box.addEventListener('pointerdown', function (e) {   // לחיצה על התיבה הפעילה פותחת את שתי האחרות לבחירה
+      var t = e.target; if (!t || !t.classList || !t.classList.contains('cper-s') || !t.classList.contains('on') || !cPerLock) return;
+      cPerLock = false; Array.prototype.forEach.call(box.querySelectorAll('.cper-s'), function (x) { x.disabled = false; });
+    });
     box.addEventListener('scroll', function (e) { if (e.target && e.target.dataset && e.target.dataset.cnote != null) cnoteArrow(e.target); }, true);
     box.addEventListener('change', function (e) {
       var t = e.target; if (!t) return;
       if (costsChange(t)) return;
       if (t.dataset && t.dataset.cnote != null) { var cn = CUSTOMERS.filter(function (x) { return x.phone === t.dataset.cnote; })[0]; if (cn) { cn.note = t.value.trim().slice(0, 300); store.saveCustomer({ phone: cn.phone, note: cn.note }).catch(function () { alert('שמירת ההערה נכשלה'); }); } return; }
       if (e.target && e.target.id === 'pnthr') { PN_THR = Number(e.target.value); store.savePnSet({ thr: PN_THR }); paint(); } });
+    box.querySelector('#gnav').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-grp]'); if (!b) return;
+      var g = GRPS.filter(function (x) { return x[0] === b.dataset.grp; })[0]; tab = lastTab[g[0]] || g[3][0]; paint(); try { window.scrollTo({ top: 0 }); } catch (x) {}
+    });
+    box.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest('#fabadd')) { var b1 = $('#' + $('#fabw').dataset.add); if (b1) b1.click(); $('#fabm').hidden = true; return; }
+      if (t.closest('#fabmore')) { var m = $('#fabm'); m.hidden = !m.hidden; return; }
+      var fi = t.closest('[data-fabid]'); if (fi) { var tg = $('#' + fi.dataset.fabid); if (tg) tg.click(); $('#fabm').hidden = true; return; }
+      if (!t.closest('#fabw')) { var m2 = $('#fabm'); if (m2) m2.hidden = true; }
+    });
+    box.addEventListener('focusin', function (e) { var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !(t.closest && t.closest('#gnav'))) box.classList.add('kb'); });
+    box.addEventListener('focusout', function () { setTimeout(function () { var a = document.activeElement; if (!a || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) box.classList.remove('kb'); }, 120); });
     box.querySelector('.tabs').addEventListener('click', function (e) { var c = e.target.closest('[data-tab]'); if (!c) return; tab = c.dataset.tab; paint(); try { box.querySelector('.tabs').scrollIntoView({ block: 'start' }); } catch (x) { } });
     $('#ap').addEventListener('click', function (e) {
       if (costsClick(e)) return;
-      var cs = e.target.closest('[data-ccons]');
-      if (cs) { var cu = CUSTOMERS.filter(function (x) { return x.phone === cs.dataset.ccons; })[0]; if (cu) { cu.consent = !!cs.checked; if (tab === 'consent') paint(); store.saveCustomer({ phone: cu.phone, consent: cu.consent }).then(function () { if (store.mode === 'local') loadCustomers(); }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var rt = e.target.closest('[data-rate]');
       if (rt) {
         var cc = CUSTOMERS.filter(function (x) { return x.phone === rt.dataset.ck; })[0], nn = Number(rt.dataset.rate);
@@ -2149,7 +2275,7 @@ section.rcat .rc { text-align: right; }
   mountSideTab();
   mountA11y();
   init.then(function (s) {
-    store = s; route(); setTimeout(hanukahPopup, 3000); startPromo();
+    store = s; route(); setTimeout(hanukahPopup, 3000); startPromo(); mktInit();
     if (s.mode === 'firebase' && fb && fb.auth) {
       var unsub = null;
       fb.auth.onAuthStateChanged(function (u) {
