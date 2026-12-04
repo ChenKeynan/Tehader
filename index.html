@@ -1231,7 +1231,7 @@ section.rcat .rc { text-align: right; }
       var a = e.target.closest('a[data-zlink]'); if (a) { e.preventDefault(); goZone(a.dataset.zlink); return; }
       var b = e.target.closest('button[data-zone]'); if (!b) return; zone = Number(b.dataset.zone); paintZones(); paintCheckout(); updateBar();
     });
-    var fc = $('#fcity'); if (fc) fc.addEventListener('input', function () { var z = townZone(fc.value); if (z && z !== zone && mode === 'delivery') { zone = z; paintZones(); paintCheckout(); updateBar(); } });
+    var fc = $('#fcity'); if (fc) fc.addEventListener('change', function () { var v = (fc.value || '').trim(), er = $('#ferr'); if (er && mode === 'delivery' && v && !townZone(v)) er.textContent = 'בשלב זה אנחנו לא מגיעים ל' + v + '.'; else if (er && /לא מגיעים/.test(er.textContent)) er.textContent = ''; }); if (fc) fc.addEventListener('input', function () { var z = townZone(fc.value); if (z && z !== zone && mode === 'delivery') { zone = z; paintZones(); paintCheckout(); updateBar(); } });
     $('#clines').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var row = b.closest('[data-k]'); if (!row) return; var l = cart[row.dataset.k]; if (!l) return;
       change(l.id, l.opt, b.hasAttribute('data-plus') ? 1 : -1); paintCheckout(); updateBar(); renderMenuKeep(); if (!count()) emptyCart();
@@ -1511,6 +1511,7 @@ section.rcat .rc { text-align: right; }
     if (!phone) { err.textContent = 'נא למלא מספר טלפון תקין'; $('#fphone').focus(); return; }
     var del = mode === 'delivery' && CONFIG.delivery && CONFIG.delivery.enabled, addr = del ? $('#faddr').value.trim() : '';
     if (del && addr.length < 5) { err.textContent = 'נא למלא כתובת למשלוח'; $('#faddr').focus(); return; }
+    if (del) { var ct0 = ($('#fcity').value || '').trim(); if (ct0 && !townZone(ct0)) { err.textContent = 'בשלב זה אנחנו לא מגיעים ל' + ct0 + '. אפשר לבחור איסוף עצמי או יישוב מרשימת אזורי המשלוח.'; $('#fcity').focus(); return; } }
     if (del) { var cz = townZone($('#fcity').value); if (cz && cz !== zone) { zone = cz; paintZones(); paintCheckout(); updateBar(); err.textContent = 'היישוב שבחרתם שייך לאזור ' + cz + ' – המחיר עודכן (' + money(zoneFee(cz)) + '). נא ללחוץ שוב על שליחה.'; return; } }
     if (del && !zone) { err.textContent = 'נא לבחור אזור משלוח (אזור 1 או אזור 2)'; var zb = document.querySelector('#zsel button'); if (zb) zb.focus(); return; }
     if (del && subtotal() < zoneMin(zone)) { err.textContent = 'מינימום הזמנה למשלוח לאזור ' + zone + ' הוא ' + money(zoneMin(zone)) + ' (חסרים ' + money(zoneMin(zone) - subtotal()) + '). אפשר להוסיף מוצרים או לבחור איסוף עצמי.'; return; }
