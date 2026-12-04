@@ -1244,7 +1244,14 @@ section.rcat .rc { text-align: right; }
       return '<div class="zopt"><span>משלוח ל<a href="#zone' + z + '" data-zlink="' + z + '">אזור ' + z + '</a></span><small>מינימום הזמנה ' + money(zoneMin(z)) + '</small><button type="button" role="radio" data-zone="' + z + '" aria-checked="' + (zone === z) + '">' + (zone === z ? '✓ נבחר · ' : 'בחירה · ') + money(zoneFee(z)) + '</button></div>';
     }).join('') + '<div class="zhint">לא בטוחים לאיזה אזור היישוב שלכם שייך? לחצו על "אזור 1" או "אזור 2".</div></div>';
   }
+  // רשימת היישובים בשדה העיר מציגה רק את יישובי האזור שנבחר (אם לא נבחר אזור - כולם)
+  function fillTowns() {
+    var dl = $('#fcities'); if (!dl || !(CONFIG.delivery && CONFIG.delivery.zones)) return;
+    var ts = zone === 1 || zone === 2 ? sortedTowns(zone) : sortedTowns(1).concat(sortedTowns(2));
+    dl.innerHTML = ts.map(function (t) { return '<option value="' + esc(t) + '">'; }).join('');
+  }
   function paintZones() {
+    fillTowns();
     var zs = $('#zsel'); if (!zs) return;
     zs.hidden = !(mode === 'delivery');
     Array.prototype.forEach.call(zs.querySelectorAll('button[data-zone]'), function (b) { var z = Number(b.dataset.zone); b.setAttribute('aria-checked', String(zone === z)); b.textContent = (zone === z ? '✓ נבחר · ' : 'בחירה · ') + money(zoneFee(z)); });
@@ -1263,7 +1270,7 @@ section.rcat .rc { text-align: right; }
     Array.prototype.forEach.call(document.querySelectorAll('#dsel button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
     var w = $('#faddrw'); if (w) w.style.display = del ? '' : 'none';
     paintZones();
-    var dl = $('#fcities'); if (dl && !dl.firstChild && CONFIG.delivery && CONFIG.delivery.zones) dl.innerHTML = sortedTowns(1).concat(sortedTowns(2)).map(function (t) { return '<option value="' + esc(t) + '">'; }).join('');
+    fillTowns();
     var cl = $('#fcityl'); if (cl) cl.textContent = del ? 'עיר / מושב / קיבוץ (חובה)' : 'עיר (אופציונלי – תוצג בלשונית באתר, בלי שם)';
     var ci = $('#fcity'); if (ci) { if (del) ci.setAttribute('aria-required', 'true'); else ci.removeAttribute('aria-required'); }
     var l = $('#fpicklbl'); if (l) l.textContent = del ? 'שעת משלוח רצויה' : 'מתי לאסוף?';
