@@ -720,6 +720,8 @@ section.rcat .rc { text-align: right; }
 .rnote { margin-top: 10px; padding-inline-start: 0; font-style: italic; opacity: .85; }
 .rs { list-style: none; margin: 10px 0 2px; margin-inline-start: -20px; font-weight: 700; }
 .rt { font-size: .9rem; line-height: 1.65; margin: 0; padding-inline-start: 20px; padding-inline-end: 0; color: var(--ink); }
+.field { position: relative; } .sug { position: absolute; inset-inline: 0; top: 100%; z-index: 60; max-height: 220px; overflow-y: auto; background: var(--card); border: 1.5px solid var(--gold); border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); margin-top: 2px; } .sug[hidden] { display: none; } .sug button { display: block; width: 100%; text-align: right; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-weight: 700; color: var(--ink); } .sug button:last-child { border-bottom: 0; } .sug button:active { background: var(--orange-soft); }
+
 </style>
 </head>
 <body>
@@ -1216,7 +1218,7 @@ section.rcat .rc { text-align: right; }
     var h = '<div class="overlay" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="קופה"><button class="close" id="xclose" aria-label="סגור">✕</button><h2>הקופה</h2><div id="clines"></div><div class="coupon"><label for="cin">יש לך קוד קופון?</label><div class="row"><input id="cin" type="text" autocomplete="off" autocapitalize="characters" placeholder="הכנס קוד קופון"><button class="btn alt" id="capply" type="button">החל</button></div><div class="msg" id="cmsg" role="status"></div></div><div id="csum"></div>' +
       deliveryHtml() + '<label class="field"><span>שם מלא</span><input id="fname" type="text" autocomplete="name" maxlength="60"></label>' +
       '<label class="field"><span>טלפון</span><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="050-0000000"></label>' +
-      '<label class="field"><span id="fcityl">עיר (אופציונלי – תוצג בלשונית באתר, בלי שם)</span><input id="fcity" type="text" list="fcities" maxlength="20" autocomplete="address-level2" placeholder="למשל: אשדוד"><datalist id="fcities"></datalist></label>' +
+      '<label class="field"><span id="fcityl">עיר (אופציונלי – תוצג בלשונית באתר, בלי שם)</span><input id="fcity" type="text" maxlength="20" autocomplete="off" placeholder="למשל: אשדוד" role="combobox" aria-autocomplete="list" aria-controls="fcsug" aria-expanded="false"><div id="fcsug" class="sug" role="listbox" hidden></div></label>' +
       '<label class="field"><span id="fpicklbl">מתי לאסוף?</span><input id="fpick" class="pickbtn" type="text" readonly placeholder="📅 בחרו תאריך ושעה"></label>' +
       '<label class="field"><span>הערות להזמנה (אופציונלי)</span><textarea id="fnote" rows="2" maxlength="200"></textarea></label>' +
       '<div class="note" id="fnotebox">' + esc(CONFIG.pickupNote) + '</div><div class="msg err" id="ferr" role="alert"></div><button class="btn big" id="fsend" type="button">שלח הזמנה</button></div></div>';
@@ -1232,6 +1234,12 @@ section.rcat .rc { text-align: right; }
       var a = e.target.closest('a[data-zlink]'); if (a) { e.preventDefault(); goZone(a.dataset.zlink); return; }
       var b = e.target.closest('button[data-zone]'); if (!b) return; zone = Number(b.dataset.zone); paintZones(); paintCheckout(); updateBar();
     });
+    var fcs = $('#fcity'), fcb = $('#fcsug');
+    if (fcs && fcb) {
+      ['focus', 'input', 'click'].forEach(function (ev) { fcs.addEventListener(ev, showSug); });
+      fcs.addEventListener('blur', function () { setTimeout(function () { fcb.hidden = true; fcs.setAttribute('aria-expanded', 'false'); }, 150); });
+      fcb.addEventListener('pointerdown', function (e) { var b = e.target.closest('[data-town]'); if (!b) return; e.preventDefault(); fcs.value = b.dataset.town; fcs.dispatchEvent(new Event('input', { bubbles: true })); fcs.dispatchEvent(new Event('change', { bubbles: true })); fcb.hidden = true; fcs.setAttribute('aria-expanded', 'false'); });
+    }
     var fc = $('#fcity'); if (fc) fc.addEventListener('change', function () { var v = (fc.value || '').trim(), er = $('#ferr'); if (er && mode === 'delivery' && v && !townZone(v)) er.textContent = 'בשלב זה אנחנו לא מגיעים ל' + v + '.'; else if (er && /לא מגיעים/.test(er.textContent)) er.textContent = ''; }); if (fc) fc.addEventListener('input', function () { var z = townZone(fc.value); if (z && z !== zone && mode === 'delivery') { zone = z; paintZones(); paintCheckout(); updateBar(); } });
     $('#clines').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var row = b.closest('[data-k]'); if (!row) return; var l = cart[row.dataset.k]; if (!l) return;
@@ -1245,10 +1253,16 @@ section.rcat .rc { text-align: right; }
     }).join('') + '<div class="zhint">לא בטוחים לאיזה אזור היישוב שלכם שייך? לחצו על "אזור 1" או "אזור 2".</div></div>';
   }
   // רשימת היישובים בשדה העיר מציגה רק את יישובי האזור שנבחר (אם לא נבחר אזור - כולם)
-  function fillTowns() {
-    var dl = $('#fcities'); if (!dl || !(CONFIG.delivery && CONFIG.delivery.zones)) return;
-    var ts = zone === 1 || zone === 2 ? sortedTowns(zone) : sortedTowns(1).concat(sortedTowns(2));
-    dl.innerHTML = ts.map(function (t) { return '<option value="' + esc(t) + '">'; }).join('');
+  function fillTowns() { if (typeof showSug === 'function') showSug(); }
+  function showSug() {
+    var fc = $('#fcity'), box = $('#fcsug'); if (!fc || !box) return;
+    var open = false;
+    if (mode === 'delivery' && CONFIG.delivery && CONFIG.delivery.zones && document.activeElement === fc) {
+      var all = zone === 1 || zone === 2 ? sortedTowns(zone) : sortedTowns(1).concat(sortedTowns(2)), q = normTown(fc.value);
+      var ts = all.filter(function (x) { return !q || normTown(x).indexOf(q) >= 0; });
+      if (ts.length && !(ts.length === 1 && normTown(ts[0]) === q)) { box.innerHTML = ts.map(function (x) { return '<button type="button" role="option" data-town="' + esc(x) + '">' + esc(x) + '</button>'; }).join(''); open = true; }
+    }
+    box.hidden = !open; fc.setAttribute('aria-expanded', String(open));
   }
   function paintZones() {
     fillTowns();
