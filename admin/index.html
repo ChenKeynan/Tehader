@@ -1237,9 +1237,11 @@ section.rcat .rc { text-align: right; }
     });
     var fcs = $('#fcity'), fcb = $('#fcsug');
     if (fcs && fcb) {
+      var hideSug = function () { fcb.hidden = true; fcs.setAttribute('aria-expanded', 'false'); };
       ['focus', 'input', 'click'].forEach(function (ev) { fcs.addEventListener(ev, showSug); });
-      fcs.addEventListener('blur', function () { setTimeout(function () { fcb.hidden = true; fcs.setAttribute('aria-expanded', 'false'); }, 150); });
-      fcb.addEventListener('pointerdown', function (e) { var b = e.target.closest('[data-town]'); if (!b) return; e.preventDefault(); fcs.value = b.dataset.town; fcs.dispatchEvent(new Event('input', { bubbles: true })); fcs.dispatchEvent(new Event('change', { bubbles: true })); fcb.hidden = true; fcs.setAttribute('aria-expanded', 'false'); });
+      // הרשימה נסגרת רק בלחיצה מחוץ לשדה ולרשימה (לא ב-blur), כדי שאפשר יהיה לגלול בה בנגיעה
+      document.addEventListener('pointerdown', function (e) { if (!fcb.hidden && e.target !== fcs && !fcb.contains(e.target)) hideSug(); });
+      fcb.addEventListener('click', function (e) { var b = e.target.closest('[data-town]'); if (!b) return; fcs.value = b.dataset.town; fcs.dispatchEvent(new Event('input', { bubbles: true })); fcs.dispatchEvent(new Event('change', { bubbles: true })); hideSug(); });
     }
     var fc = $('#fcity'); if (fc) fc.addEventListener('change', function () { var v = (fc.value || '').trim(), er = $('#ferr'); if (er && mode === 'delivery' && v && !townZone(v)) er.textContent = 'בשלב זה אנחנו לא מגיעים ל' + v + '.'; else if (er && /לא מגיעים/.test(er.textContent)) er.textContent = ''; }); if (fc) fc.addEventListener('input', function () { var z = townZone(fc.value); if (z && z !== zone && mode === 'delivery') { zone = z; paintZones(); paintCheckout(); updateBar(); } });
     $('#clines').addEventListener('click', function (e) {
