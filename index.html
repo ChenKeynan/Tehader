@@ -315,6 +315,8 @@ body { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 /* הגדלת תמונת מוצר בלחיצה */
 .item .pic img { cursor: zoom-in; }
+.item .pic.phpic { background: #f1f2e2; }
+.item .pic img.ph { object-fit: contain; cursor: default; }   /* תמונה זמנית "תמונה תתווסף בקרוב" למנה בלי תמונה */
 #lb { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; cursor: zoom-out; }
 #lb img { width: min(92vw, 336px); max-height: 78vh; height: auto; object-fit: contain; border-radius: 18px; background: var(--card); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
 #lb .cap { color: #fff; font-weight: 800; font-size: 1.1rem; text-align: center; }
@@ -532,7 +534,10 @@ nav.rcnav.cstabs .chip:nth-child(-n+2) { grid-column: span 3; font-size: 1rem; m
 .cfil select { flex: 1; height: 36px; font-weight: 800; }
 .gnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 2px solid #c9a15a; box-shadow: 0 -4px 14px rgba(60,40,10,.12); }
 .gnav button { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-size: .74rem; font-weight: 800; padding: 4px 2px; cursor: pointer; }
-.gnav button .ic { font-size: 1.3rem; line-height: 1.2; }
+.gnav button .ic { font-size: 1.3rem; line-height: 1; height: 32px; display: flex; align-items: center; justify-content: center; }
+.gnav button > span:last-child { line-height: 1.1; text-align: center; }
+.gnav button .ic svg, .gnav button .ic img { width: 32px; height: 32px; object-fit: contain; display: block; }
+.gnav button[aria-current="true"] .ic svg, .gnav button[aria-current="true"] .ic img { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }   /* המסגרת הכהה של האייקון קריאה גם על הרקע הירוק */
 .gnav button[aria-current="true"] { background: var(--green); color: var(--green-ink); }
 .fabw { position: fixed; left: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .fabrow { display: flex; gap: 8px; align-items: center; }
@@ -662,6 +667,13 @@ nav.rcnav .row::-webkit-scrollbar { display: none; }
 nav.rcnav .chip { flex: none; }
 nav.rcnav .chip[aria-current="true"] { font-weight: 800; box-shadow: 0 0 0 2px var(--gold), 0 3px 8px rgba(0,0,0,.28); }
 section.rcat { text-align: center; padding-top: 22px; scroll-margin-top: 64px; }
+/* כותרת פנימית במשיכת מכחול + אייקון i משמאלה */
+section.rcat .shd { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 14px; }
+section.rcat .shd h2 { margin: 0; }
+.shd .winfo { width: 24px; height: 24px; font-size: 1rem; border-width: 2px; }
+.uinfop p { margin: 0 0 8px; }
+.uinfop p:last-child { margin-bottom: 0; }
+.uinfop a { color: inherit; }
 section.rcat h2 { display: table; margin: 0 auto 14px; position: relative; z-index: 2; color: var(--green-ink); font-family: 'Heebo', sans-serif; font-weight: 800; font-size: 1.45rem; padding: 4px 38px; }
 section.rcat h2::before { content: ''; position: absolute; inset: 0; background: var(--green); z-index: -1; filter: url(#rough); border-radius: 8px; }
 section.rcat .rc { text-align: right; }
@@ -745,6 +757,8 @@ section.rcat .rc { text-align: right; }
     ownerEmails: ['chenkeynan@gmail.com', 'edenkeynan@gmail.com', 'yaakov414@gmail.com'],   // מי מורשה למסך הניהול (גם בכללי Firebase!)
     firebase: { apiKey: 'AIzaSyAhWX7jdMHYMHAyIab0_j18dJ6i7CJNuZs', authDomain: 'tidhar-dfc18.firebaseapp.com', projectId: 'tidhar-dfc18', storageBucket: 'tidhar-dfc18.firebasestorage.app', messagingSenderId: '1002257905072', appId: '1:1002257905072:web:a43f0010fbb8b67d461275' }, // הגדרות Firebase של הפרויקט Tidhar
   };
+  // תמונה זמנית למנות שעדיין אין להן תמונה
+  var PH_IMG = 'data:image/webp;base64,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';
   function sal(id, name, desc, p250, p500, img) { return { id: id, name: name, desc: desc, price: p250, img: img || '', opts: [{ n: 'קופסת 250', d: 0, g: 250 }, { n: 'קופסת 500', d: p500 - p250, g: 500 }] }; }
   function sid(id, name, desc, p500, pL, img) { return { id: id, name: name, desc: desc, price: p500, img: img || '', opts: [{ n: 'קופסת 500', d: 0 }, { n: 'קופסת ליטר', d: pL - p500 }] }; }
   var MENU = [
@@ -979,7 +993,7 @@ section.rcat .rc { text-align: right; }
         var hasOpts = !!it.opts, o = selOpt[it.id] == null ? 0 : selOpt[it.id], open = hasOpts && (openOpt[it.id] || selOpt[it.id] != null);
         var key = cKey(it.id, hasOpts ? o : null), q = cart[key] ? cart[key].qty : 0;
         var price = it.price + (hasOpts ? it.opts[o].d : 0), grams = hasOpts ? it.opts[o].g : it.g;
-        h += '<div class="item' + (open ? ' open' : '') + '" data-item="' + it.id + '"><div class="pic">' + (it.img ? '<img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy">' : '<span aria-hidden="true">' + (c.emoji || '🍽️') + '</span>') + '</div><div class="info"><h3>' + esc(it.name) + '</h3>' + (it.desc ? '<div class="desc">' + esc(it.desc) + '</div>' : '');
+        h += '<div class="item' + (open ? ' open' : '') + '" data-item="' + it.id + '"><div class="pic' + (it.img ? '' : ' phpic') + '">' + (it.img ? '<img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy">' : '<img class="ph" src="' + PH_IMG + '" alt="" loading="lazy">') + '</div><div class="info"><h3>' + esc(it.name) + '</h3>' + (it.desc ? '<div class="desc">' + esc(it.desc) + '</div>' : '');
         var sizeTxt = hasOpts ? it.opts.map(function (op) { return op.g; }).filter(Boolean).join(' / ') : (it.g || '');
         if (sizeTxt) h += '<div class="per">' + sizeTxt + ' גרם</div>';
         if (open) h += '<div class="opts" role="group" aria-label="אפשרויות">' + it.opts.map(function (op, i) { var oi = optPic(it, op); if (oi) { var op100 = ((it.price + op.d) / oi.g * 100).toFixed(1); var oq = cart[cKey(it.id, i)] ? cart[cKey(it.id, i)].qty : 0, octl = '<div class="stepper mini"><button data-minus data-o="' + i + '" aria-label="הפחת">−</button><span>' + oq + '</span><button data-plus data-o="' + i + '" aria-label="הוסף">+</button></div>'; return '<div class="optcell"><div class="opt optpic' + (zoomOpt[it.id] === i ? ' zoomed' : '') + '" role="button" tabindex="0" data-opt="' + i + '" aria-pressed="' + (i === o) + '" aria-label="' + esc(op.n) + '"><img src="' + oi.src + '" alt=""><small>כ-' + oi.g + ' גר\'</small><small class="optprice">' + money(it.price + op.d) + '</small><small class="p100">(' + op100 + ' ש"ח ל-100 גר\')</small></div><div class="ocart">' + octl + '</div></div>'; } return '<button class="opt" data-opt="' + i + '" aria-pressed="' + (i === o) + '">' + esc(op.n) + (op.d ? ' (+₪' + op.d + ')' : '') + '</button>'; }).join('') + '</div>';
@@ -1669,6 +1683,13 @@ section.rcat .rc { text-align: right; }
   // ---- עלויות: פרודוקטים, הרכב מנות, רווח גולמי / תפעולי / נקי. משותף לבעלים (settings/costs). ----
   var C_WGT = { 'גרם': 1, 'מ"ל': 1, 'ק"ג': 1000 }, C_CNT = { 'יחידה': 1 };   // מ"ל נחשב כגרם
   var C_UL = { 'גרם': "גר'" };
+  var cSinfo = '';   // כותרת הרווח שבה פתוח מידע (gross / oper / net)
+  var C_SINFO = { gross: "<div class=\"uinfop\" role=\"note\"><p>שיעור רווח גולמי הוא מדד שעוזר להבין עד כמה העסק יעיל מבחינת ייצור והפצת המוצרים. מדד זה עוזר לנו להבין מהן העלויות שלנו ועד כמה הן נוגסות לנו ברווחיות.</p><p>אם מתקבל שיעור רווח גולמי נמוך, יש לבדוק האם הסיבה לכך היא שהעסק לא מוכר מספיק על מנת לכסות את ההוצאות, או האם עלויות ייצור המוצרים שלו גבוהות, וכן לבדוק האם הסיבה לכך היא שהעסק לא מוכר במחירים נכונים על מנת לכסות את ההוצאות הישירות. כיוון שכאן אנו עדיין לא מכניסים למשוואה את ההוצאות הנלוות של העסק – השכירות, המשכורות וכן הלאה.</p><p>את בדיקת שיעור רווח גולמי כדאי לבצע על פני ציר הזמן, כדי לראות האם חלה שחיקה ברווחיות עקב שינויים במחירי הפרודוקטים והאם יש מקום להתייעלות.</p><p><b>כיצד מחשבים שיעור רווח גולמי?<br>שיעור רווח גולמי = (סך מכירות – עלויות המוצרים שנמכרו) / סך מכירות</b></p><p>לדוגמא, אם מכרנו 100 סלטי מטבוחה 250 גר' ב-16 ₪ ליחידה, התשואה שלנו תהיה 1,600 ₪. אם עלות הייצור, הייבוא וההפצה של כל סלט היתה 6 ₪, נציב את הנתונים בנוסחה ונקבל ששיעור הרווח הגולמי שלנו הוא 62.50% לאחר ההוצאות כלומר נשארנו עם כסף ביד.</p></div>",
+    oper: "<div class=\"uinfop\" role=\"note\"><p>שיעור רווח תפעולי הוא מדד המסייע לנו למדוד את <b><u>אסטרטגיית התמחור</u></b> ויעילות התפעול של העסק. במדד זה אנו בודקים כמה תשואה נותרת לאחר שמנוכים עלויות התפעול של העסק, כדוגמת השכר לעובדים, הוצאות השיווק והפרסום, עלויות השכירות, ביטוחים, פחת וכו', כאשר נקודת ההתייחסות שלנו היא הרווח התפעולי – הרווח בניכוי פחת ועלויות ייצור.</p><p>מדד זה מסייע לנו לחזות את יכולת ההתמודדות של חברה במקרה של ירידה במכירות, בהנחה שההוצאות נשארות קבועות. אם שיעור הרווח התפעולי גבוה, החברה תוכל להתמודד עם חודשים חלשים או לקוח גדול שעוזב, אך אם יש לה אחוז שיעור רווח תפעולי נמוך, מאורע מאין זה עלול להוביל אותה לסחרור פיננסי. כמו כן, שיעור רווח תפעולי מסייע לבחון את יעילות החברה ביחס למתחרות בעלות מוצרים בתמחור דומה.</p><p><b>איך מחשבים שיעור רווח תפעולי?<br>שיעור רווח תפעולי = (סך מכירות – הוצאות לפני ניכוי מס) / סך מכירות</b></p><p>חשוב לקחת בחשבון ששיעור רווח תפעולי מושפע מנתונים שחלקם קבועים (שכירות, ריביות וכו'), וחלקם משתנים (עלויות חומרי גלם, שכר), לחלקם יש פחת ולחלקם לא, וכן הלאה.</p></div>",
+    net: "<div class=\"uinfop\" role=\"note\"><p>שיעור רווח נקי הוא מדד המאפשר לנו למדוד האם עסק רווחי גם לאחר שמההכנסות נוכו המיסים. בעצם זהו המדד שמראה כמה כסף נשאר בסופו של דבר מכל מכירה בניכוי כל ההוצאות הנלוות.</p><p>כאשר מתקבל שיעור רווח נקי קטן, המשמעות היא שהעסק נמצא בסיכון מוגבר, משום שכל עלייה בהוצאות יכולה לשנות את הסטטוס שלו מעסק רווחי לעסק הפסדי. אם ברצוננו להמשיך במגמה של צמיחה, עלינו לבחון כיצד להגדיל את שיעור הרווח הנקי ולשמור עליו גבוה לאורך זמן.</p><p>בכל תחום יש שונות במה נחשב שיעור תקין, מומלץ לברר איזה שיעור רווח נקי נחשב למצויין, טוב, בינוני או גרוע בתחום הספציפי בו אנו עוסקים (אוכל מוכן לשבת), על מנת לא לשאוף לבלתי אפשרי מחד ולא להיות שאננים מאידך.</p><p><b>כיצד מחשבים שיעור רווח נקי?<br>שיעור רווח נקי = (סך מכירות – כלל ההוצאות כולל מיסים) / סך מכירות</b></p><p>כאשר מחשבים שיעור רווח נקי, כדאי לנטרל הוצאות חד פעמיות משמעותיות שעלולות לשנות את תמונת המצב, שכן המטרה של דו\"ח זה היא למדוד על פני זמן, והנתונים הללו יכולים להפריע יותר מאשר לסייע. עם זאת, חשוב לעשות זאת בחוכמה ובכנות, כדי לא לייפות את המציאות ולטשטש את המצב האמיתי.</p></div>" };
+  function cSecHead(key, title) {
+    return '<div class="shd"><h2>' + title + '</h2><button type="button" class="winfo" data-sinfo="' + key + '" aria-label="מידע על ' + title + '" aria-expanded="' + (cSinfo === key) + '">i</button></div>' + (cSinfo === key ? C_SINFO[key] : '');
+  }
   var cWinfo = '';   // פרודוקט שבו פתוח מידע על חישוב פחת
   var C_WINFO = "<div class=\"uinfop\" role=\"note\"><b>הדרך המקובלת לחישוב פחת</b><br>• <b><u>בדיקת תפוקה (Yield Test):</u></b> שוקלים מנה גולמית (למשל 5 ק\"ג), מנקים ומעבדים בדיוק כמו בעבודה השוטפת, שוקלים את מה שנשאר, ומחשבים: משקל נקי ÷ משקל גולמי × 100. זה אחוז התפוקה, והפחת הוא ההשלמה ל-100.<br>• <b><u>מדגם מייצג:</u></b> מחשבים על כמות גדולה ולא על ירק בודד, וכוללים ירקות בגדלים שונים מתוך המשלוח.<br>• <b><u>אותה שיטת עבודה:</u></b> הפחת תלוי בצורת הניקוי (קילוף ידני מול מכונה, עובי חיתוך, האם מסירים עלים חיצוניים בכרוב או חסה), ולכן בודקים עם העובד והכלים שעובדים בפועל.<br>• <b><u>עדכון תקופתי:</u></b> כדאי לחזור על הבדיקה בין עונות ובין ספקים, כי הפחת משתנה.<br><br>משתמשים בתוצאה לחישוב עלות מנה:<br>מחיר גולמי ÷ אחוז תפוקה = עלות לק\"ג נקי.<br><br>הפחת מחושב באחוזים, והוא ההשלמה ל-100 של אחוז התפוקה.<br>פחת % = 100 − תפוקה %<br><br>דוגמה: שוקלים 5 ק\"ג בצל גולמי, אחרי ניקוי נשארו 4.4 ק\"ג.<br>• תפוקה = 4.4 ÷ 5 × 100 = 88%<br>• פחת = 100 − 88 = 12%<br><br>ואם צריך את הפחת במשקל: 5 − 4.4 = 0.6 ק\"ג</div>";
   var cUinfo = -1;   // שורת הרכיב שבה פתוח מידע על יחידות המידה
@@ -1895,7 +1916,7 @@ section.rcat .rc { text-align: right; }
   }
   // ----- רווח גולמי -----
   function cGrossHtml() {
-    var h = '<section class="rcat"><h2>רווח גולמי</h2><div class="rc"><b>עלויות ישירות</b><p class="meta" style="margin:4px 0 8px">שקית ומיתוג לכל הזמנה (עלות הקופסאות נספרת כרכיב בהרכב מנות):</p>' +
+    var h = '<section class="rcat">' + cSecHead('gross', 'רווח גולמי') + '<div class="rc"><b>עלויות ישירות</b><p class="meta" style="margin:4px 0 8px">שקית ומיתוג לכל הזמנה (עלות הקופסאות נספרת כרכיב בהרכב מנות):</p>' +
       '<label class="cprow"><span>שקית להזמנה</span>' + cNum('id="cbag"', COSTS.bag || 0, 80) + ' <span>₪</span></label><label class="cprow"><span>מיתוג שקית להזמנה</span>' + cNum('id="cbrand"', COSTS.brand || 0, 80) + ' <span>₪</span></label></div>';
     h += '<p class="meta" style="margin:6px 0 10px">הרווח מחושב לפני שקית ומיתוג (הם להזמנה, לא למנה). הם נכללים בלשוניות התפעולי והנקי.</p>';
     cAllItems().forEach(function (x) {
@@ -1940,7 +1961,7 @@ section.rcat .rc { text-align: right; }
   }
   function cOperHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
-    return '<section class="rcat"><h2>רווח תפעולי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
+    return '<section class="rcat">' + cSecHead('oper', 'רווח תפעולי') + '' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('הכנסות (כולל דמי משלוח)', r.rev) + cRow('עלות רכיבים', -r.ing) + cRow('שקיות ומיתוג', -r.bag) + cRow('רווח גולמי', r.gross, 'tot') + cRow('הוצאות תפעול', -r.opex) + cRow('רווח תפעולי', r.oper, 'tot') + cMissTxt(r) + '</div>' + cRowsEd('opex', 'הוצאות תפעול') + '</section>';
   }
   var C_TH = { food: [33, 40, 'עלות רכיבים % מהמחזור', 1], gross: [60, 50, 'רווח גולמי %', 0], oper: [15, 8, 'רווח תפעולי %', 0], net: [10, 5, 'רווח נקי %', 0] };
@@ -1963,7 +1984,7 @@ section.rcat .rc { text-align: right; }
   }
   function cNetHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
-    return '<section class="rcat"><h2>רווח נקי</h2>' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
+    return '<section class="rcat">' + cSecHead('net', 'רווח נקי') + '' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · ההוצאות החודשיות מוכפלות ב-' + r.mn + ' חודשים' : '') + '</p>' +
       cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot') + cMissTxt(r) + '</div>' + cHealthHtml(r) +
       '<div class="rc"><label class="cprow"><span>עמלות סליקה (% מההכנסות)</span>' + cNum('id="cfee" aria-label="עמלות"', COSTS.feePct || 0, 70) + '</label><label class="cprow"><span>מס (% מהרווח לפני מס)</span>' + cNum('id="ctax" aria-label="מס"', COSTS.taxPct || 0, 70) + '</label></div>' + cRowsEd('below', 'הוצאות נוספות') + '</section>';
   }
@@ -2126,11 +2147,78 @@ section.rcat .rc { text-align: right; }
     }
     if (ci.complete) fit(); else ci.addEventListener('load', fit);
   }
+  // ---- רשימת בישול: מסכמת הזמנות פתוחות לכמות בישול לכל מנה, מכפילה את הרכב המנות ומציגה יחידות נוחות לטבח ----
+  var cookScope = 'open', cookTxt = '';   // open = חדשות + בהכנה, new = חדשות בלבד
+  function cookNum(x) { return String(x >= 10 ? Math.round(x) : Number(x.toFixed(1))); }
+  function cookFmt(q, liquid) {   // q בגרם / מ"ל
+    if (q >= 1000) return Number((q / 1000).toFixed(2)) + (liquid ? ' ליטר' : ' ק"ג');
+    return cookNum(q) + (liquid ? ' מ"ל' : " גר'");
+  }
+  function cookSpoon(q, liquid) {   // קירוב בכפיות / כפות לכמויות קטנות (כפית = 5, כף = 15 מ"ל נוזל או 10 גר' יבש)
+    if (q < 4 || q > 120) return '';
+    var unitQ, one, many;
+    if (q <= 15) { unitQ = 5; one = 'כפית'; many = 'כפיות'; } else { unitQ = liquid ? 15 : 10; one = 'כף'; many = 'כפות'; }
+    var r = Math.round(q / unitQ * 2) / 2, w = Math.floor(r), half = r % 1 ? '½' : '';
+    var t = r === 0.5 ? 'חצי ' + one : (r === 1 ? one : (w ? w : '') + half + ' ' + many);
+    return ' (≈ ' + t + ')';
+  }
+  function cookCalc(orders) {
+    var open = (orders || []).filter(function (o) { return cookScope === 'new' ? o.status === 'new' : (o.status === 'new' || o.status === 'prep'); });
+    var dishes = {}, miss = {};
+    open.forEach(function (o) {
+      (o.items || []).forEach(function (l) {
+        var it = cFindItem(l.name), q = Number(l.qty) || 0; if (!q) return;
+        var d = it && COSTS.dish[it.id];
+        if (!it || !d || !(d.lines || []).length) { miss[l.name] = 1; return; }
+        var opt = null; (it.opts || []).forEach(function (x) { if (x.n === l.opt) opt = x; });
+        var g = cMode(it) === 'g' ? ((opt && optGrams(opt)) || 250) : 0;   // גרם למנה; 0 = לפי יחידה
+        var D = dishes[it.id] || (dishes[it.id] = { it: it, sizes: {}, boxes: 0, grams: 0, lines: {} });
+        var sk = g || 'u'; D.sizes[sk] = (D.sizes[sk] || 0) + q; D.boxes += q; if (g) D.grams += g * q;
+        (d.lines || []).forEach(function (ln) {
+          var p = cLineProd(ln, g); if (!p) return;
+          var f = cFam(p.unit, p), u = f[ln.u] ? ln.u : Object.keys(f)[0];
+          var base = (Number(ln.q) || 0) * f[u] * (g && !cIsBox(ln, g) ? g / 250 : 1) * q;
+          var R = D.lines[p.id] || (D.lines[p.id] = { p: p, base: 0 }); R.base += base;
+        });
+      });
+    });
+    return { n: open.length, dishes: dishes, miss: miss };
+  }
+  function cookHtml(orders) {
+    var r = cookCalc(orders), ids = Object.keys(r.dishes), h = '', txt = [];
+    h += '<section class="rcat"><div class="shd"><h2>רשימת בישול</h2></div><div class="rc"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">לכלול הזמנות: <select class="cpin" data-cookscope aria-label="אילו הזמנות לכלול" style="width:auto"><option value="open"' + (cookScope === 'open' ? ' selected' : '') + '>חדשות + בהכנה</option><option value="new"' + (cookScope === 'new' ? ' selected' : '') + '>חדשות בלבד</option></select></label>' +
+      '<p class="meta" style="margin:6px 0 0">' + r.n + ' הזמנות נכללות. הכמויות הן סה"כ לקדרה אחת לכל מנה. <b style="color:#d32f2f">הכמויות הן לפי ההרכב כפי שהוא מוגדר בכספים ← הרכב מנות, כלומר לפני בישול. למשל, אם עגבניות מאבדות מים בבישול, התפוקה בפועל נמוכה מהרשימה. בדיקת תפוקה אחת של אצווה ובחינה של המתכון תתקן את זה.</b></p></div>';
+    if (!ids.length) h += '<div class="rc"><p style="margin:0">אין הזמנות פתוחות לבישול.</p></div>';
+    ids.forEach(function (id) {
+      var D = r.dishes[id], it = D.it, sz = Object.keys(D.sizes).sort(function (a, b) { return (Number(a) || 0) - (Number(b) || 0); });
+      var sum = sz.map(function (k) { return D.sizes[k] + ' × ' + (k === 'u' ? 'יחידה' : k + " גר'"); }).join(', ');
+      var tot = D.grams ? 'סה"כ ' + cookFmt(D.grams, false) + ' (' + Number((D.grams / 250).toFixed(1)) + " מנות של 250 גר')" : 'סה"כ ' + D.boxes + ' יחידות';
+      h += '<div class="rc stm"><b>' + esc(it.name) + '</b><p class="meta" style="margin:2px 0 8px">' + esc(sum) + ' · ' + esc(tot) + '</p>';
+      txt.push(it.name + ' — ' + sum + ' · ' + tot);
+      Object.keys(D.lines).forEach(function (k) {
+        var R = D.lines[k], p = R.p, cnt = cIsCnt(p.unit), liquid = /ליטר|מ"ל/.test(p.unit), val;
+        if (cnt) val = Number(R.base.toFixed(1)) + ' ' + (p.unit === 'מארז' ? 'מארזים' : 'יחידות');
+        else val = cookFmt(R.base, liquid) + cookSpoon(R.base, liquid);
+        h += '<div class="stmr"><span>' + esc(p.name) + '</span><b>' + esc(val) + '</b></div>';
+        txt.push('• ' + p.name + ': ' + val);
+      });
+      h += '</div>'; txt.push('');
+    });
+    var ms = Object.keys(r.miss);
+    if (ms.length) h += '<div class="rc"><p class="meta" style="margin:0">⚠️ אין הרכב מנות ל: ' + ms.map(esc).join(', ') + '. הם לא נכללים ברשימה.</p></div>';
+    if (ids.length) h += '<button type="button" class="btn alt" data-cookcopy style="width:100%;margin-top:6px">📋 העתק רשימה</button>';
+    cookTxt = txt.join('\n').trim();
+    return h + '</section>';
+  }
   function adminBody() {
     var box = $('#adb') || $('#adm');
-    var TABS = [['orders', 'הזמנות'], ['customers', 'לקוחות'], ['coupons', 'קופונים'], ['promo', 'הודעות מלאי / מבצע'], ['pantry', 'מזווה'], ['recipes', 'מתכונים'], ['bom', 'BOM'], ['costs', 'עלויות'], ['consent', 'לקוחות שאישרו פרסום ודיוור'], ['tips', 'טיפים למניעת פחת']];
-    var TL = { orders: 'הזמנות', customers: 'לקוחות', coupons: 'קופונים', promo: 'הודעות', consent: 'דיוור', pantry: 'מזווה', recipes: 'מתכונים', bom: 'BOM', costs: 'עלויות', tips: 'טיפים' };
-    var GRPS = [['sales', 'מכירות', '🧾', ['orders', 'customers', 'coupons', 'promo', 'consent']], ['pantry', 'מזווה', '🥫', ['pantry', 'recipes', 'bom']], ['money', 'כספים', '📊', ['costs']], ['more', 'עוד', '⋯', ['tips']]];
+    var TABS = [['orders', 'הזמנות'], ['cook', 'רשימת בישול'], ['customers', 'לקוחות'], ['coupons', 'קופונים'], ['promo', 'הודעות מלאי / מבצע'], ['pantry', 'מזווה'], ['recipes', 'מתכונים'], ['bom', 'BOM'], ['costs', 'עלויות'], ['consent', 'לקוחות שאישרו פרסום ודיוור'], ['tips', 'טיפים למניעת פחת']];
+    var TL = { orders: 'הזמנות', cook: 'בישול', customers: 'לקוחות', coupons: 'קופונים', promo: 'הודעות', consent: 'דיוור', pantry: 'מזווה', recipes: 'מתכונים', bom: 'BOM', costs: 'עלויות', tips: 'טיפים' };
+    var ICO_SALES = '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#14213d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 34 L34 8 H57 V31 L31 57 Z" fill="#ffcf33"/><circle cx="46" cy="19" r="4.5" fill="#fff"/></g><text x="30" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#e53935" transform="rotate(-45 30 36)">₪</text></svg>';
+    var ICO_CART = '<img src="data:image/webp;base64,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" alt="">';
+    var ICO_MONEY = '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#14213d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="38" width="12" height="18" fill="#29b6f6"/><rect x="25" y="27" width="12" height="29" fill="#66bb6a"/><rect x="42" y="15" width="12" height="41" fill="#ff9800"/><path d="M4 58 H60" fill="none"/><circle cx="16" cy="16" r="10" fill="#ffd23f"/></g><text x="16" y="21.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#14213d">₪</text></svg>';
+    var ICO_TIPS = '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#14213d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 5 C18 5 10 14 10 24 C10 31 14 35 17 39 C19 42 20 44 20 47 H40 C40 44 41 42 43 39 C46 35 50 31 50 24 C50 14 42 5 30 5 Z" fill="#ffd23f"/><rect x="21" y="49" width="18" height="7" rx="3.5" fill="#b0bec5"/><path d="M24 26 Q30 34 36 26" fill="none"/><circle cx="48" cy="46" r="12" fill="#43a047"/></g><path d="M48 39.5 V52 M42.5 47 L48 52.5 L53.5 47" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var GRPS = [['sales', 'מכירות', ICO_SALES, ['orders', 'cook', 'customers', 'coupons', 'promo', 'consent']], ['pantry', 'מזווה', ICO_CART, ['pantry', 'recipes', 'bom']], ['money', 'כספים', ICO_MONEY, ['costs']], ['more', 'טיפים<br>להורדת פחת', ICO_TIPS, ['tips']]];
     var lastTab = {}, shownGrp = '';
     function grpOf(t) { for (var i = 0; i < GRPS.length; i++) if (GRPS[i][3].indexOf(t) >= 0) return GRPS[i]; return GRPS[0]; }
     var FULL = {}; TABS.forEach(function (t) { FULL[t[0]] = t[1]; });
@@ -2169,6 +2257,7 @@ section.rcat .rc { text-align: right; }
         else if (tab === 'recipes') p.innerHTML = recipesHtml();
         else if (tab === 'pantry') p.innerHTML = pantryHtml();
         else if (tab === 'bom') p.innerHTML = bomHtml();
+        else if (tab === 'cook') p.innerHTML = cookHtml(orders);
         else if (tab === 'costs') { p.innerHTML = costsHtml(orders); cMoreAll(p); cfAll(p); }
         else if (tab === 'consent') p.innerHTML = consentHtml();
         else if (tab === 'tips') p.innerHTML = tipsHtml();
@@ -2196,6 +2285,7 @@ section.rcat .rc { text-align: right; }
         if (added) costsSave(); alert(added ? 'יובאו ' + added + ' פרודוקטים מהמזווה. יש להזין להם כמות ומחיר.' : 'אין פרודוקטים חדשים לייבוא.'); paint(); return true;
       }
       if ((x = t.closest('[data-cpdel]'))) { if (!confirm('למחוק את הפרודוקט?')) return true; var did = x.dataset.cpdel; COSTS.prods = COSTS.prods.filter(function (p) { return p.id !== did; }); costsSave(); paint(); return true; }
+      if ((x = t.closest('[data-sinfo]'))) { cSinfo = cSinfo === x.dataset.sinfo ? '' : x.dataset.sinfo; paint(); return true; }
       if ((x = t.closest('[data-winfo]'))) { cWinfo = cWinfo === x.dataset.winfo ? '' : x.dataset.winfo; paint(); return true; }
       if ((x = t.closest('[data-uinfo]'))) { var uix = Number(x.dataset.uinfo); cUinfo = cUinfo === uix ? -1 : uix; paint(); return true; }
       if (t.id === 'dlnew') { cD(cDish).lines.push({ p: '', q: 0, u: 'גרם' }); costsSave(); paint(); return true; }
@@ -2256,6 +2346,8 @@ section.rcat .rc { text-align: right; }
     box.querySelector('.tabs').addEventListener('click', function (e) { var c = e.target.closest('[data-tab]'); if (!c) return; tab = c.dataset.tab; paint(); try { box.querySelector('.tabs').scrollIntoView({ block: 'start' }); } catch (x) { } });
     $('#ap').addEventListener('click', function (e) {
       if (costsClick(e)) return;
+      var ccb = e.target.closest('[data-cookcopy]');
+      if (ccb) { try { navigator.clipboard.writeText(cookTxt); ccb.textContent = 'הועתק ✓'; setTimeout(function () { ccb.textContent = '📋 העתק רשימה'; }, 1500); } catch (x) { alert('ההעתקה נכשלה'); } return; }
       var mo = e.target.closest('[data-moff]');
       if (mo && !mo.disabled) { var mc = CUSTOMERS.filter(function (x) { return x.phone === mo.dataset.moff; })[0]; if (mc && confirm('לכבות דיוור ל' + (mc.name || 'לקוח זה') + '? (הלקוח ביקש להפסיק)')) { mc.mktOff = true; mc.mktOffDate = todayIso(); paint(); store.saveCustomer({ phone: mc.phone, mktOff: true, mktOffDate: mc.mktOffDate }).then(function () { if (store.mode === 'local') loadCustomers(); }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var rt = e.target.closest('[data-rate]');
@@ -2317,6 +2409,7 @@ section.rcat .rc { text-align: right; }
       store.savePantry(it);
     }
     $('#ap').addEventListener('change', function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute('data-cookscope')) { cookScope = e.target.value; paint(); return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-punit')) { var ur = e.target.closest('.pr'), ui = PANTRY.filter(function (x) { return x.id === ur.dataset.pid; })[0]; if (ui) { ui.unit = e.target.value; store.savePantry(ui); } return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-pstock')) { pnStock(e.target.closest('.pr'), e.target); return; }
       if (e.target.id === 'pnfile') {
@@ -2345,7 +2438,7 @@ section.rcat .rc { text-align: right; }
         syncCustomers(orders, store, function () { if (store.mode === 'local') loadCustomers(); });
       });
     }
-    store.getCosts().then(function (v) { if (v) { COSTS = costsNorm(v); if (tab === 'costs') paint(); } });
+    store.getCosts().then(function (v) { if (v) { COSTS = costsNorm(v); if (tab === 'costs' || tab === 'cook') paint(); } });
     store.getBom().then(function (v) { if (v && Array.isArray(v.items)) { BOM = v.items; if (tab === 'bom') paint(); } });
     loadRecipes(); loadPantry(); loadCustomers();
     if (window._rcSpy) window.removeEventListener('scroll', window._rcSpy);
@@ -2370,7 +2463,7 @@ section.rcat .rc { text-align: right; }
   document.addEventListener('click', function (e) {
     var chip = e.target.closest('.chip[data-cat]'); if (chip) { var s = $('#cat-' + chip.dataset.cat); setActive(chip.dataset.cat); spyLock = Date.now() + 1000; if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var item = e.target.closest('.item'); if (!item) return;
-    var pimg = e.target.closest('.pic img'); if (pimg) { openLb(pimg); return; }
+    var pimg = e.target.closest('.pic img:not(.ph)'); if (pimg) { openLb(pimg); return; }
     var id = item.dataset.item, it = findItem(id), o = selOpt[id] == null ? 0 : selOpt[id];
     if (e.target.closest('[data-showopts]')) { openOpt[id] = true; renderMenuKeep(); return; }
     var cb = e.target.closest('[data-o]');
