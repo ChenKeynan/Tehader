@@ -936,6 +936,7 @@ section.rcat .rc { text-align: right; }
   function zoneFee(z) { var Z = CONFIG.delivery && CONFIG.delivery.zones && CONFIG.delivery.zones[z]; return Z ? Z.fee : 0; }
   function zoneMin(z) { var Z = CONFIG.delivery && CONFIG.delivery.zones && CONFIG.delivery.zones[z]; return Z ? Z.min || 0 : 0; }
   function normTown(t) { return String(t || '').replace(/[\s'"`׳״’‘”“\-–]/g, ''); }
+  function townCanon(name) { var n = normTown(name); if (!n) return ''; var Zs = CONFIG.delivery && CONFIG.delivery.zones || {}; for (var z in Zs) for (var i = 0; i < Zs[z].towns.length; i++) if (normTown(Zs[z].towns[i]) === n) return Zs[z].towns[i]; return ''; }
   function townZone(name) { var n = normTown(name); if (!n) return 0; var Zs = CONFIG.delivery && CONFIG.delivery.zones || {}; for (var z in Zs) if (Zs[z].towns.some(function (t) { return normTown(t) === n; })) return Number(z); return 0; }
   function sortedTowns(z) { return CONFIG.delivery.zones[z].towns.slice().sort(function (a, b) { return a.localeCompare(b, 'he'); }); }
   function fee() { return mode === 'delivery' && CONFIG.delivery && CONFIG.delivery.enabled ? zoneFee(zone) : 0; }
@@ -1520,7 +1521,7 @@ section.rcat .rc { text-align: right; }
     err.textContent = '';
     var sub = subtotal(), disc = discount(), id = rid();
     var order = { id: id, name: name, phone: phone, pickup: $('#fpick').value, note: $('#fnote').value.trim(), items: lines().map(function (l) { var it = findItem(l.id); return { name: it.name, opt: l.opt != null && it.opts ? it.opts[l.opt].n : '', qty: l.qty, price: linePrice(l) }; }), subtotal: sub, coupon: applied && disc > 0 ? applied.code : '', discount: disc, total: Math.max(0, sub - disc) + (del ? fee() : 0), status: 'new', tsd: Date.now() };
-    var city = ($('#fcity').value || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (city) order.city = city;
+    var city = ($('#fcity').value || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (city) order.city = city; if (del) { var cc = townCanon(city); if (cc) order.city = cc; }
     if (del) { order.delivery = true; order.address = addr; order.fee = fee(); order.zone = zone; }
     var mk = mktGet(); if (mk.consent && mk.email) order.mkt = { consent: true, email: mk.email, name: mk.name || '', ts: mk.ts || 0 };
     var b = $('#fsend'); b.disabled = true; b.textContent = 'שולח…';
