@@ -857,6 +857,8 @@ section.rcat .rc { text-align: right; }
       getPromo: function () { return Promise.resolve(lsGet('salads.promo', null)); },
       getPnSet: function () { return Promise.resolve(lsGet('salads.pnset', null)); },
       getCosts: function () { return Promise.resolve(lsGet('salads.costs', null)); },
+      getCostsBak: function () { return Promise.resolve(lsGet('salads.costsBak', null)); },
+      saveCostsBak: function (v) { lsSet('salads.costsBak', v); return Promise.resolve(); },
       saveCosts: function (v) { lsSet('salads.costs', v); return Promise.resolve(); },
       getMenu: function () { return Promise.resolve(lsGet('salads.menu', null)); },
       saveMenu: function (v) { lsSet('salads.menu', v); return Promise.resolve(); },
@@ -900,7 +902,9 @@ section.rcat .rc { text-align: right; }
         deleteRecipe: function (id) { return RC.doc(id).delete(); },
         getPromo: function () { return ST.doc('promo').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
         savePromo: function (p) { return ST.doc('promo').set(p); },
-        getCosts: function () { return ST.doc('costs').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
+        getCosts: function () { return ST.doc('costs').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return { __err: 1 }; }); },
+        getCostsBak: function () { return ST.doc('costsBak').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
+        saveCostsBak: function (v) { return ST.doc('costsBak').set(JSON.parse(JSON.stringify(v))); },
         saveCosts: function (v) { return ST.doc('costs').set(JSON.parse(JSON.stringify(v))); },
         getMenu: function () { return ST.doc('menu').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
         saveMenu: function (v) { return ST.doc('menu').set(JSON.parse(JSON.stringify(v))); },
@@ -1812,7 +1816,23 @@ section.rcat .rc { text-align: right; }
   }
   var COSTS = costsNorm({});
   var cTab = 'prods', cCat = 'all', cDish = '', cMonth = '', cPerLock = true, cpImg = '', cpForm = false;
-  function costsSave() { return store.saveCosts(COSTS); }
+  var costsReady = false, costsBakData = null, costsErr = false;
+  // לא שומרים לפני שהנתונים נטענו מהשרת, כדי שמסך ריק לא ידרוס את הפרודוקטים וההרכבים
+  function costsSave() {
+    if (!costsReady) { alert('הנתונים עדיין לא נטענו מהשרת, לכן השמירה נעצרה כדי לא למחוק את מה שהזנת. רענן את העמוד ונסה שוב.'); var pr = Promise.reject({ code: 'not-loaded' }); pr.catch(function () { }); return pr; }
+    return store.saveCosts(COSTS);
+  }
+  function costsHasData(v) { return !!(v && ((v.prods && v.prods.length) || (v.dish && Object.keys(v.dish).length))); }
+  function costsBackup(v) {   // גיבוי אחרון של נתונים תקינים: במכשיר ובשרת (settings/costsBak)
+    try {
+      var s = JSON.stringify(v), old = localStorage.getItem('salads.costs.bak');
+      if (s !== old) { localStorage.setItem('salads.costs.bak', s); store.saveCostsBak(v).catch(function () { }); }
+    } catch (e) { }
+  }
+  function costsBakBanner() {
+    if (costsHasData(COSTS) || !costsBakData) return '';
+    return '<div class="rc" style="border:2px solid #b3261e"><p style="margin:0 0 8px;font-weight:800">⚠️ לא נמצאו פרודוקטים והרכבי מנות. נמצא גיבוי שמור.</p><button type="button" class="btn big" id="cbakrestore">שחזר מהגיבוי</button></div>';
+  }
   function money2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
   function optGrams(o) { return /ליטר/.test(o.n) ? 1000 : (/250/.test(o.n) ? 250 : (/500/.test(o.n) ? 500 : 0)); }
   function cIsCnt(u) { return u === 'יחידה' || u === 'מארז'; }
@@ -2027,7 +2047,7 @@ section.rcat .rc { text-align: right; }
   function cMonthSel(orders) {
     if (!cMonth) cMonth = cMonthKey(Date.now());
     var known = cKnownMonths(orders), saved = COSTS.months || [], fresh = known.filter(function (k) { return saved.indexOf(k) < 0; });
-    if (fresh.length) { COSTS.months = known; costsSave(); }   // כל החודשים נשמרים
+    if (fresh.length) { COSTS.months = known; if (costsReady) costsSave(); }   // כל החודשים נשמרים
     var rev = known.slice().reverse(), years = {}, qs = [];
     known.forEach(function (k) { var p = k.split('-'); years[p[0]] = 1; var q = p[0] + '-' + Math.ceil(Number(p[1]) / 3); if (qs.indexOf(q) < 0) qs.push(q); });
     qs.reverse(); var ys = Object.keys(years).sort().reverse();
@@ -2085,7 +2105,7 @@ section.rcat .rc { text-align: right; }
   function costsHtml(orders) {
     var TB = [['prods', 'פרודוקטים'], ['dish', 'הרכב מנות'], ['gross', 'רווח גולמי'], ['oper', 'רווח תפעולי'], ['net', 'רווח נקי']];
     var nav = '<nav class="rcnav cstabs"><div class="row">' + TB.map(function (t) { return '<button type="button" class="chip" data-ctab="' + t[0] + '"' + (t[0] === cTab ? ' aria-current="true"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div></nav>';
-    return nav + (cTab === 'prods' ? cProdsHtml() : cTab === 'dish' ? cDishHtml() : cTab === 'gross' ? cGrossHtml() : cTab === 'oper' ? cOperHtml(orders) : cNetHtml(orders));
+    return costsBakBanner() + '<div class="rc" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn ghost" id="cdl">⬇ הורד גיבוי נתוני כספים</button><label class="btn ghost" style="cursor:pointer">⬆ טען מקובץ גיבוי<input type="file" id="cup" accept="application/json,.json" hidden></label></div>' + (costsErr ? '<div class="rc" style="border:2px solid #b3261e"><p style="margin:0;font-weight:800">⚠️ לא ניתן היה לטעון את נתוני הכספים מהשרת. אין לערוך עד לרענון, כדי לא לדרוס נתונים.</p></div>' : '') + nav + (cTab === 'prods' ? cProdsHtml() : cTab === 'dish' ? cDishHtml() : cTab === 'gross' ? cGrossHtml() : cTab === 'oper' ? cOperHtml(orders) : cNetHtml(orders));
   }
   function pantryHtml() {
     var nav = '<nav class="rcnav" id="pnnav"><div class="row">' + PN_CATS.map(function (c) { return '<button type="button" class="chip" data-pcat="' + c[0] + '"' + (c[0] === pnActive ? ' aria-current="true"' : '') + '>' + c[1] + '</button>'; }).join('') + '</div></nav>';
@@ -2172,7 +2192,7 @@ section.rcat .rc { text-align: right; }
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-22:15 · thumbs11</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-23:50 · thumbs13</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2432,6 +2452,11 @@ section.rcat .rc { text-align: right; }
       if ((x = t.closest('[data-sinfo]'))) { cSinfo = cSinfo === x.dataset.sinfo ? '' : x.dataset.sinfo; paint(); return true; }
       if ((x = t.closest('[data-winfo]'))) { cWinfo = cWinfo === x.dataset.winfo ? '' : x.dataset.winfo; paint(); return true; }
       if ((x = t.closest('[data-uinfo]'))) { var uix = Number(x.dataset.uinfo); cUinfo = cUinfo === uix ? -1 : uix; paint(); return true; }
+      if (t.id === 'cdl') {
+        try { var bl = new Blob([JSON.stringify(COSTS)], { type: 'application/json' }), a = document.createElement('a'), dn = new Date(); a.href = URL.createObjectURL(bl); a.download = 'costs-backup-' + dn.getFullYear() + '-' + (dn.getMonth() + 1) + '-' + dn.getDate() + '.json'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 500); } catch (e) { alert('ההורדה נכשלה'); }
+        return true;
+      }
+      if (t.id === 'cbakrestore') { if (costsBakData && confirm('לשחזר את הפרודוקטים וההרכבים מהגיבוי האחרון?')) { COSTS = costsNorm(costsBakData); costsSave().then(function () { costsBakData = null; paint(); }).catch(function () { alert('השחזור נכשל'); }); } return true; }
       if (t.id === 'dlnew') { cD(cDish).lines.push({ p: '', q: 0, u: 'גרם' }); costsSave(); paint(); return true; }
       if ((x = t.closest('[data-dldel]'))) { cD(cDish).lines.splice(Number(x.dataset.dldel), 1); costsSave(); paint(); return true; }
       if ((x = t.closest('[data-cxcopy]'))) { var cm0 = x.dataset.cxcopy; if (confirm('להעתיק את ההוצאות של ' + cMonthLbl(cPrevMonth(cm0)) + ' ל' + cMonthLbl(cm0) + '? (ההוצאות הנוכחיות של החודש יוחלפו)')) { COSTS.opexM[cm0] = JSON.parse(JSON.stringify(cOpexView(cPrevMonth(cm0)))); costsSave(); paint(); } return true; }
@@ -2441,6 +2466,16 @@ section.rcat .rc { text-align: right; }
     }
     function costsChange(t) {
       var d = t.dataset || {}, p, f, l;
+      if (t.id === 'cup') {
+        var uf = t.files && t.files[0]; if (!uf) return true;
+        var rd = new FileReader(); rd.onload = function () {
+          var nv; try { nv = JSON.parse(String(rd.result)); } catch (e) { alert('הקובץ אינו קובץ גיבוי תקין'); return; }
+          if (!nv || typeof nv !== 'object' || !Array.isArray(nv.prods)) { alert('הקובץ אינו קובץ גיבוי של נתוני כספים'); return; }
+          if (!confirm('לטעון את הגיבוי? הנתונים הנוכחיים בכספים יוחלפו.')) return;
+          costsBackup(COSTS); COSTS = costsNorm(nv); costsSave().then(function () { paint(); }).catch(function () { alert('השמירה נכשלה'); });
+        };
+        rd.readAsText(uf); t.value = ''; return true;
+      }
       if (d.cpimg != null) { var fl = t.files && t.files[0]; p = cProd(d.cpimg); if (fl && p) cImgRead(fl, function (u) { if (u) { p.img = u; costsSave(); paint(); } }); return true; }
       if (t.id === 'cpfile') { cpImg = ''; if (t.files && t.files[0]) cImgRead(t.files[0], function (u) { cpImg = u; }); return true; }
       if (d.cp != null) { p = cProd(d.cp); if (!p) return true; f = d.f; p[f] = f === 'name' ? String(t.value).trim().slice(0, 40) : (f === 'unit' ? t.value : Math.max(0, Number(t.value) || 0)); if (f === 'waste') p.waste = Math.min(95, p.waste); costsSave(); paint(); return true; }
@@ -2586,7 +2621,14 @@ section.rcat .rc { text-align: right; }
       });
     }
     store.getMenu().then(function (v) { if (v) { applyMenuX(v); if (tab === 'menu' || tab === 'costs' || tab === 'cook') paint(); } });
-    store.getCosts().then(function (v) { if (v) { COSTS = costsNorm(v); if (tab === 'costs' || tab === 'cook') paint(); } });
+    store.getCosts().then(function (v) {
+      if (v && v.__err) { costsErr = true; if (tab === 'costs' || tab === 'cook') paint(); return; }
+      costsReady = true; costsErr = false;
+      if (v) { COSTS = costsNorm(v); }
+      if (costsHasData(v)) costsBackup(v);
+      else store.getCostsBak().then(function (b) { if (costsHasData(b)) { costsBakData = b; if (tab === 'costs') paint(); } else { try { var l = JSON.parse(localStorage.getItem('salads.costs.bak') || 'null'); if (costsHasData(l)) { costsBakData = l; if (tab === 'costs') paint(); } } catch (e) { } } });
+      if (tab === 'costs' || tab === 'cook') paint();
+    });
     store.getBom().then(function (v) { if (v && Array.isArray(v.items)) { BOM = v.items; if (tab === 'bom') paint(); } });
     loadRecipes(); loadPantry(); loadCustomers();
     if (window._rcSpy) window.removeEventListener('scroll', window._rcSpy);
