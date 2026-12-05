@@ -781,18 +781,18 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       sal('s9', 'זעלוק', 'חציל קלוי פלפל אדום עגבנייה פלפל חריף וכוסברה', 16, 30, '../images/eggplant.jpg'),
       sal('s10', 'סלק', 'קוביות סלק רכות עם עשבי תיבול', 16, 30, '../images/beets.jpg'),
       sal('s11', 'גזר מרוקאי', 'גזר מבושל בתיבול שום וכוסברה טריה', 16, 30, '../images/carrots.jpg'),
-      sal('s12', 'גזר חי', 'גזר מגורר טרי ומתובל', 16, 30, ''),
+      sal('s12', 'גזר חי', 'גזר מגורר טרי ומתובל', 16, 30, '../images/gezer-hai.jpg'),
       sal('s13', 'פלפל חריף', 'פלפלים ירוקים ואדומים חריפים קלויים בשמן זית', 18, 34, '../images/hot-peppers.jpg'),
       sal('s14', 'פלפלים קלויים', 'פלפלים צהובים אדומים וירוקים קלויים מתובלים', 18, 34, '../images/roasted-peppers.jpg'),
       sal('s15', 'חציל בטחינה', 'חציל קלוי בטחינה', 16, 30, ''),
       sal('s16', 'חציל במיונז', 'חציל קלוי במיונז', 16, 30, ''),
-      sal('s17', 'טחינה', 'טחינה ביתית', 16, 30, '')
+      sal('s17', 'טחינה', 'טחינה ביתית', 16, 30, '../images/thina.jpg')
     ] },
     { id: 'sides', name: 'תוספות', emoji: '🍚', note: 'תוספות בקופסת 500 או בקופסת ליטר', items: [
       sid('d1', 'אורז לבן', 'אורז לבן', 16, 32, '../images/rice.jpg'),
       sid('d2', 'אורז צהוב', 'אורז מתובל בכורכום', 16, 32, ''),
       sid('d3', 'קוסקוס עבודת יד', 'קוסקוס מפורר ביד, רך ומאודה', 20, 40, ''),
-      sid('d4', 'תפודים', 'תפוחי אדמה מוזהבים', 20, 40, ''),
+      sid('d4', 'תפודים', 'תפוחי אדמה מוזהבים', 20, 40, '../images/tapudim.jpg'),
       sid('d5', 'פירה', 'פירה תפוחי אדמה חלק וקרמי', 25, 50, '../images/pire.jpg'),
       sid('d6', 'אנטיפסטי', 'ירקות קלויים בשמן זית ועשבי תיבול', 25, 50, ''),
       sid('d7', 'אפונה', 'אפונה מבושלת בתיבול ביתי', 16, 32, ''),
@@ -803,10 +803,10 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       sid('d12', 'פסטה', 'פסטה ברוטב עגבניות', 18, 35, '')
     ] },
     { id: 'mains', name: 'עיקריות', emoji: '🍗', note: 'העיקריות נמכרות לפי יחידה אחת', items: [
-      { id: 'm1', name: 'שניצל', desc: 'שניצל פריך וזהוב', price: 16, img: '' },
+      { id: 'm1', name: 'שניצל', desc: 'שניצל פריך וזהוב', price: 16, img: '../images/shnitzel.jpg' },
       { id: 'm2', name: 'צלי כתף', desc: 'צלי כתף רך ברוטב', price: 30, img: '' },
       { id: 'm3', name: 'עוף בתנור', desc: 'עוף אפוי בתנור בתיבול ביתי', price: 25, img: '' },
-      { id: 'm4', name: 'דג מושט', desc: 'דג מושט ברוטב מרוקאי', price: 20, img: '' },
+      { id: 'm4', name: 'דג מושט', desc: 'דג מושט ברוטב מרוקאי', price: 20, img: '../images/dag-musht.jpg' },
       { id: 'm5', name: 'דג סלומון', desc: 'פילה סלומון בתיבול עדין', price: 30, img: '' },
       { id: 'm6', name: 'קציצות בשר', desc: 'קציצות בשר ברוטב עגבניות ופלפלים', price: 9, img: '../images/meatballs.jpg' },
       { id: 'm7', name: 'סטייק פרגית', desc: 'סטייק פרגית עסיסי', price: 18, img: '' }
@@ -2195,7 +2195,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-23:59 · thumbs14</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-00:20 · thumbs15</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2209,7 +2209,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       h += '<div class="rc"><div class="tiph">' + esc(c.name) + '</div>' + c.items.map(function (it) {
         var x = MENUX.items.filter(function (k) { return k.id === it.id; })[0], p2 = it.opts && it.opts[1] ? it.price + it.opts[1].d : null;
         var pr = '<span class="meta">' + it.price + (p2 != null ? ' / ' + p2 : '') + ' ₪</span>';
-        return '<div class="cprow" style="min-height:44px;margin:0"><span style="flex:1;display:flex;align-items:center;gap:8px;min-width:0"><span style="width:36px;height:36px;flex:none">' + (it.img ? '<img src="' + (/^(https?:|data:)/.test(it.img) ? '' : '../') + esc(it.img) + '"' + (it.alt ? ' data-alt="' + '../' + esc(it.alt) + '"' : '') + ' alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;display:block" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.removeAttribute(\'data-alt\');this.src=a}else{this.style.display=\'none\';this.nextSibling.hidden=false}">' : '') + '<small class="noimg" style="display:flex;align-items:center;justify-content:center;text-align:center;width:36px;height:36px;box-sizing:border-box;border:1.5px solid #b08a4a;border-radius:8px;font-size:.45rem;line-height:1.1;font-weight:700;color:#7a5a24;padding:1px"' + (it.img ? ' hidden' : '') + '>אין תמונה באתר</small></span><span><b>' + esc(it.name) + '</b>' + '</span></span>' + pr +
+        return '<div class="cprow" style="min-height:44px;margin:0"><span style="flex:1;display:flex;align-items:center;gap:8px;min-width:0"><span style="width:36px;height:36px;flex:none">' + (it.img ? '<img src="' + (/^(https?:|data:|\.\.\/)/.test(it.img) ? '' : '../') + esc(it.img) + '"' + (it.alt ? ' data-alt="' + (/^(https?:|data:|\.\.\/)/.test(it.alt) ? '' : '../') + esc(it.alt) + '"' : '') + ' alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;display:block" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.removeAttribute(\'data-alt\');this.src=a}else{this.style.display=\'none\';this.nextSibling.hidden=false}">' : '') + '<small class="noimg" style="display:flex;align-items:center;justify-content:center;text-align:center;width:36px;height:36px;box-sizing:border-box;border:1.5px solid #b08a4a;border-radius:8px;font-size:.45rem;line-height:1.1;font-weight:700;color:#7a5a24;padding:1px"' + (it.img ? ' hidden' : '') + '>אין תמונה באתר</small></span><span><b>' + esc(it.name) + '</b>' + '</span></span>' + pr +
           '<label class="meta mnsl"><input type="checkbox" class="mnsw" data-mnvis="' + esc(it.id) + '"' + (it.hidden ? '' : ' checked') + '> <span>מוצג</span></label>' + (x ? '<button type="button" data-mndel="' + esc(it.id) + '" aria-label="מחק מנה" title="מחק מנה לצמיתות" style="border:0;background:none;box-shadow:none;padding:0;width:28px;min-width:0;height:28px;font-size:1.1rem;cursor:pointer;flex:none">🗑</button>' : '<span style="width:28px;flex:none"></span>') + '</div>';
       }).join('') + '</div>';
     });
