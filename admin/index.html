@@ -1148,8 +1148,23 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       blk(IC('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'), 'כתובתנו', P(F.address)) +
       blk(IC('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2"/>'), 'שעות פעילות', (F.hours || []).map(function (t) { return '<p>' + esc(t) + '</p>' + (F.ordersNote && /^ו'/.test(t) ? '<p class="sfsmall">' + esc(F.ordersNote) + '</p>' : ''); }).join(''), 'hours') +
       blk(IC('<circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h6l2-9.5"/><path d="M14 5.5h3.2L19 14.5"/><path d="M4 12h5l1 3.5"/>'), 'אזורי חלוקה', [1, 2].map(function (z) { return '<h3 class="sfz" id="zone' + z + '">אזור ' + z + ' · משלוח ' + money(zoneFee(z)) + '</h3><p class="sfsmall" style="margin:-4px 0 10px">מינימום הזמנה ' + money(zoneMin(z)) + '</p><p class="sftowns">' + sortedTowns(z).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>'; }).join(''), 'zones') +
-      '<div class="sfrule"></div><div class="sfcopy">' + esc(F.copy || '') + '</div></div>';
+      '<div class="sfrule"></div><div class="sfcopy">' + esc(F.copy || '') + '</div><div class="sfcopy" style="margin-top:6px"><a href="#" data-legal style="color:inherit;text-decoration:underline">תנאי שימוש, פרטיות וזכויות יוצרים</a></div></div>';
   }
+
+  /* =====================  נוסח משפטי  ===================== */
+  function legalOpen() {
+    var P = function (t) { return '<p style="margin:0 0 8px;line-height:1.6">' + t + '</p>'; }, H = function (t) { return '<h3 style="margin:14px 0 4px;font-size:1rem">' + t + '</h3>'; };
+    var body = H('זכויות יוצרים') + P('© 2026 תהדר, בבעלות עדן ויעקב רייוני. כל הזכויות שמורות.') +
+      P('התכנים באתר, ובהם הטקסטים, התמונות, הלוגו, העיצוב, שמות המנות והתיאורים, שייכים לתהדר או משמשים אותה ברישיון. אין להעתיק, לשכפל, להפיץ, לפרסם או לעשות שימוש מסחרי בכל חלק מהאתר או בקוד שלו, כולו או חלקו, ללא אישור מראש ובכתב. אין לבצע באתר העתקה אוטומטית של תכנים או נתונים.') +
+      H('תנאי שימוש') + P('האתר מיועד להזמנת מנות ממטבח תהדר. המחירים, הזמינות וזמני האספקה כפופים לשינויים. ההזמנה מחייבת רק לאחר אישור של תהדר. ניתן לבטל הזמנה עד 24 שעות לפני מועד האיסוף או המשלוח, בפנייה לעסק בטלפון או בוואטסאפ. ביטול בטווח קצר יותר, או אחרי תחילת ההכנה, עלול לחייב בתשלום. לשינוי הזמנה יש לפנות לעסק ישירות. קופונים ומבצעים אינם ניתנים להמרה בכסף ואינם ניתנים לצירוף זה לזה, אלא אם נאמר אחרת. קוד הצטרפות הוא לשימוש חד פעמי לכל מספר טלפון. תהדר רשאית לשנות את האתר, התפריט והתנאים בכל עת.') +
+      H('מדיניות פרטיות') + P('לצורך קבלת הזמנה אנחנו שומרים את השם, מספר הטלפון והכתובת. מי שנרשם לדיוור נשמרת גם כתובת המייל שלו. אנחנו משתמשים במידע רק לטיפול בהזמנה וליצירת קשר, ולמי שאישר, גם לשליחת מבצעים. אנחנו לא מוכרים מידע לצד שלישי. אפשר בכל עת לבקש להפסיק לקבל דיוור, לראות את המידע השמור עליכם או למחוק אותו, בפנייה אלינו.') +
+      H('מידע על המנות') + P('תמונות המנות להמחשה בלבד. אם יש לכם אלרגיה, יש לברר מראש את רכיבי המנה מול העסק.') +
+      H('יצירת קשר') + P('תהדר · עדן ויעקב רייוני<br><a dir="ltr" href="tel:0544905565">054-4905565</a><br><a dir="ltr" href="mailto:edenkeynan@gmail.com">edenkeynan@gmail.com</a>');
+    $('#modal').innerHTML = '<div class="overlay" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="תנאי שימוש ופרטיות" style="max-height:85vh;overflow:auto;text-align:right"><button class="close" id="xclose" aria-label="סגור">✕</button><h2 style="margin-top:0">תנאי שימוש, פרטיות וזכויות יוצרים</h2>' + body + '</div></div>';
+    $('#ov').addEventListener('click', function (e) { if (e.target.id === 'ov') closeModal(); });
+    $('#xclose').onclick = closeModal;
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-legal]')) { e.preventDefault(); legalOpen(); } });
 
   var newCount = 0;
   function newBarHtml() { return newCount > 0 ? '<div class="newbar" id="newbar">🔔 יש לך ' + (newCount === 1 ? 'הזמנה חדשה אחת' : newCount + ' הזמנות חדשות') + ' <a href="#admin">(צפה)</a></div>' : ''; }
@@ -2160,7 +2175,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-21:30 · thumbs9</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-22:15 · thumbs11</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
