@@ -933,7 +933,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var MENUX = { items: [], hide: [] };
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
-    var M = { s1: 'hummus', s2: 'matbuha', s3: 'thina-yeruka', s4: 'kruv-lavan', s5: 'kruv-sagol', s7: 'shumar', s8: 'batata', s9: 'zaaluk', s10: 'selek', s11: 'gezer', s13: 'pilpel-harif', s14: 'pilpelim-kluim', d1: 'orez', d5: 'pire', d10: 'marak-kuskus', d11: 'ptitim', m6: 'kzizot-bakar', c1: 'chalot' };
+    var M = { s6: 'kruv-lavan-mayonez', s1: 'hummus', s2: 'matbuha', s3: 'thina-yeruka', s4: 'kruv-lavan', s5: 'kruv-sagol', s7: 'shumar', s8: 'batata', s9: 'zaaluk', s10: 'selek', s11: 'gezer', s13: 'pilpel-harif', s14: 'pilpelim-kluim', d1: 'orez', d5: 'pire', d10: 'marak-kuskus', d11: 'ptitim', m6: 'kzizot-bakar', c1: 'chalot' };
     MENU.forEach(function (c) { c.items.forEach(function (it) { if (M[it.id] && it.img) { it.alt = it.img; it.img = 'images/' + M[it.id] + '.jpg'; } }); });
   })();
   function menuBuild(x) {
@@ -2144,7 +2144,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-20:00 · thumbs5</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-20:20 · thumbs6</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2158,7 +2158,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       h += '<div class="rc"><div class="tiph">' + esc(c.name) + '</div>' + c.items.map(function (it) {
         var x = MENUX.items.filter(function (k) { return k.id === it.id; })[0], p2 = it.opts && it.opts[1] ? it.price + it.opts[1].d : null;
         var pr = '<span class="meta">' + it.price + (p2 != null ? ' / ' + p2 : '') + ' ₪</span>';
-        return '<div class="cprow" style="min-height:40px;margin:0"><span style="flex:1;display:flex;align-items:center;gap:8px;min-width:0">' + (it.img ? '<img src="' + (/^(https?:|data:)/.test(it.img) ? '' : '../') + esc(it.img) + '"' + (it.alt ? ' data-alt="' + '../' + esc(it.alt) + '"' : '') + ' alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.removeAttribute(\'data-alt\');this.src=a}else{this.removeAttribute(\'src\');this.style.background=\'#e3dccb\'}">' : '<span style="width:30px;flex:none"></span>') + '<span><b>' + esc(it.name) + '</b>' + '</span></span>' + pr +
+        return '<div class="cprow" style="min-height:40px;margin:0"><span style="flex:1;display:flex;align-items:center;gap:8px;min-width:0">' + (it.img ? '<img src="' + (/^(https?:|data:)/.test(it.img) ? '' : '../') + esc(it.img) + '"' + (it.alt ? ' data-alt="' + '../' + esc(it.alt) + '"' : '') + ' alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.removeAttribute(\'data-alt\');this.src=a}else{this.style.visibility=\'hidden\';var l=this.parentNode.querySelector(\'.noimg\');if(l)l.hidden=false}">' : '<span style="width:30px;flex:none"></span>') + '<span><b>' + esc(it.name) + '</b> <small class="noimg" style="border:1.5px solid #b08a4a;border-radius:10px;padding:2px 8px;font-size:.72rem;font-weight:700;color:#7a5a24;white-space:nowrap" ' + (it.img ? 'hidden' : '') + '>אין תמונה באתר</small>' + '</span></span>' + pr +
           '<label class="meta mnsl"><input type="checkbox" class="mnsw" data-mnvis="' + esc(it.id) + '"' + (it.hidden ? '' : ' checked') + '> <span>מוצג</span></label>' + (x ? '<button type="button" data-mndel="' + esc(it.id) + '" aria-label="מחק מנה" title="מחק מנה לצמיתות" style="border:0;background:none;box-shadow:none;padding:0;width:28px;min-width:0;height:28px;font-size:1.1rem;cursor:pointer;flex:none">🗑</button>' : '<span style="width:28px;flex:none"></span>') + '</div>';
       }).join('') + '</div>';
     });
