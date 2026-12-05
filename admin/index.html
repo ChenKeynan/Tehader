@@ -932,6 +932,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
   function menuBuild(x) {
+    var xi = String(x.img || '').replace(/\s*\.\s*(jpe?g|png|webp|gif|avif)\s*$/i, '.$1').trim(); x = { id: x.id, cat: x.cat, name: x.name, desc: x.desc, p1: x.p1, p2: x.p2, img: xi };
     var img = x.img ? (/^(images\/|https?:|data:)/.test(x.img) ? x.img : 'images/' + x.img) : '';
     if (x.cat === 'salads') return sal(x.id, x.name, x.desc, x.p1, x.p2 || x.p1, img);
     if (x.cat === 'sides') return sid(x.id, x.name, x.desc, x.p1, x.p2 || x.p1, img);
@@ -2137,7 +2138,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-18:50 · thumbs</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-19:20 · thumbs3</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2150,8 +2151,8 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     MENU.forEach(function (c) {
       h += '<div class="rc"><div class="tiph">' + esc(c.name) + '</div>' + c.items.map(function (it) {
         var x = MENUX.items.filter(function (k) { return k.id === it.id; })[0], p2 = it.opts && it.opts[1] ? it.price + it.opts[1].d : null;
-        var pr = x ? '<span class="cpw"><input type="number" class="cpin" min="0" step="any" inputmode="decimal" data-mnp="' + esc(it.id) + '" data-mf="p1" value="' + esc(it.price) + '" style="width:58px"></span>' + (p2 != null ? '<span class="cpw"><input type="number" class="cpin" min="0" step="any" inputmode="decimal" data-mnp="' + esc(it.id) + '" data-mf="p2" value="' + esc(p2) + '" style="width:58px"></span>' : '') : '<span class="meta">' + it.price + (p2 != null ? ' / ' + p2 : '') + ' ₪</span>';
-        return '<div class="cprow"><span style="flex:1;display:flex;align-items:center;gap:8px;min-width:0">' + (it.img ? '<img src="' + (/^(https?:|data:)/.test(it.img) ? '' : '../') + esc(it.img) + '" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none" onerror="this.style.visibility=\'hidden\'">' : '<span style="width:30px;flex:none"></span>') + '<span><b>' + esc(it.name) + '</b>' + (x ? ' <small>(נוספה)</small>' : '') + (x ? '<br><small dir="ltr" style="display:inline-block;color:#555">' + (it.img ? esc(it.img) : 'ללא תמונה') + '</small>' : '') + '</span></span>' + pr +
+        var pr = '<span class="meta">' + it.price + (p2 != null ? ' / ' + p2 : '') + ' ₪</span>';
+        return '<div class="cprow"><span style="flex:1;display:flex;align-items:center;gap:8px;min-width:0">' + (it.img ? '<img src="' + (/^(https?:|data:)/.test(it.img) ? '' : '../') + esc(it.img) + '" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none" onerror="this.removeAttribute(\'src\');this.style.background=\'#e3dccb\'">' : '<span style="width:30px;flex:none"></span>') + '<span><b>' + esc(it.name) + '</b>' + (x ? ' <small>(נוספה)</small>' : '') + (x ? '<br><small dir="ltr" style="display:inline-block;color:#555;overflow-wrap:anywhere;max-width:100%">' + (it.img ? esc(it.img) : 'ללא תמונה') + '</small>' : '') + '</span></span>' + pr +
           '<label class="meta mnsl"><input type="checkbox" class="mnsw" data-mnvis="' + esc(it.id) + '"' + (it.hidden ? '' : ' checked') + '> <span>מוצג</span></label>' + (x ? '<button type="button" class="btn ghost" data-mndel="' + esc(it.id) + '" aria-label="מחק מנה">🗑</button>' : '') + '</div>';
       }).join('') + '</div>';
     });
@@ -2360,7 +2361,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         var cat = $('#mncat').value, name = ($('#mnname').value || '').trim(), p1 = Number($('#mnp1').value) || 0, p2 = Number($('#mnp2').value) || 0, er = $('#mnerr'), two = cat === 'salads' || cat === 'sides';
         mnMsg = ''; if (!name) { er.textContent = 'נא למלא שם מנה'; return true; }
         if (p1 <= 0 || (two && p2 <= 0)) { er.textContent = two ? 'נא למלא את שני המחירים' : 'נא למלא מחיר'; return true; }
-        MENUX.items.push({ id: 'x' + Date.now().toString(36), cat: cat, name: name.slice(0, 40), desc: ($('#mndesc').value || '').trim().slice(0, 120), p1: p1, p2: two ? p2 : 0, img: ($('#mnimg').value || '').trim().slice(0, 60) });
+        MENUX.items.push({ id: 'x' + Date.now().toString(36), cat: cat, name: name.slice(0, 40), desc: ($('#mndesc').value || '').trim().slice(0, 120), p1: p1, p2: two ? p2 : 0, img: ($('#mnimg').value || '').replace(/\s*\.\s*(jpe?g|png|webp|gif|avif)\s*$/i, '.$1').trim().slice(0, 60) });
         menuSave().then(function () { applyMenuX(); mnMsg = 'המנה "' + name + '" התווספה לתפריט ✓ (מופיעה כעת אצל הלקוחות)'; paint(); window.scrollTo(0, 0); }).catch(function () { mnMsg = ''; alert('השמירה נכשלה (בדוק הרשאות Firebase)'); });
         return true;
       }
