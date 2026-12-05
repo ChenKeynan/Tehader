@@ -819,6 +819,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var DEMO_COUPONS = [
     { code: 'HANUKAH', type: 'percent', value: 8, min: 150, expires: '2026-12-12', active: true },
     { code: 'WELCOME10', type: 'percent', value: 10, min: 0, expires: '', active: true },
+    { code: 'WELCOME5', type: 'percent', value: 5, min: 0, expires: '', active: true },
     { code: 'SCHNITZEL15', type: 'fixed', value: 15, min: 80, expires: '', active: true }
   ];
 
@@ -854,7 +855,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function localStore() {
     return {
       mode: 'local',
-      saveOrder: function (o) { var a = lsGet('salads.orders', []); a.unshift(o); lsSet('salads.orders', a); var p = lsGet('salads.pulse', []); p.unshift({ t: Date.now(), city: o.city || '' }); lsSet('salads.pulse', p.slice(0, 20)); return Promise.resolve(); },
+      saveOrder: function (o) { if (o.coupon === 'WELCOME5') { var wu = lsGet('salads.wu', []); if (wu.indexOf(o.phone) >= 0) return Promise.reject({ code: 'permission-denied' }); wu.push(o.phone); lsSet('salads.wu', wu); } var a = lsGet('salads.orders', []); a.unshift(o); lsSet('salads.orders', a); var p = lsGet('salads.pulse', []); p.unshift({ t: Date.now(), city: o.city || '' }); lsSet('salads.pulse', p.slice(0, 20)); return Promise.resolve(); },
       getPulse: function () { return Promise.resolve(lsGet('salads.pulse', [])); },
       getPromo: function () { return Promise.resolve(lsGet('salads.promo', null)); },
       getPnSet: function () { return Promise.resolve(lsGet('salads.pnset', null)); },
@@ -892,7 +893,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var O = db.collection('orders'), C = db.collection('coupons'), P = db.collection('pulse'), ST = db.collection('settings'), RC = db.collection('recipes'), PN = db.collection('pantry'), CU = db.collection('customers');
       return {
         mode: 'firebase',
-        saveOrder: function (o) { var d = Object.assign({}, o); d.ts = firebase.firestore.FieldValue.serverTimestamp(); return O.doc(o.id).set(d).then(function () { try { var pd = { ts: firebase.firestore.FieldValue.serverTimestamp() }; if (o.city) pd.city = o.city; P.doc(o.id).set(pd).catch(function () { }); } catch (e) { } }); },
+        saveOrder: function (o) { var d = Object.assign({}, o); d.ts = firebase.firestore.FieldValue.serverTimestamp(); var wr; if (o.coupon === 'WELCOME5') { var bt = db.batch(); bt.set(O.doc(o.id), d); bt.set(db.collection('welcomeUsed').doc(o.phone), { ts: firebase.firestore.FieldValue.serverTimestamp() }); wr = bt.commit(); } else wr = O.doc(o.id).set(d); return wr.then(function () { try { var pd = { ts: firebase.firestore.FieldValue.serverTimestamp() }; if (o.city) pd.city = o.city; P.doc(o.id).set(pd).catch(function () { }); } catch (e) { } }); },
         getPulse: function () { return P.orderBy('ts', 'desc').limit(20).get().then(function (s) { return s.docs.map(function (d) { var x = d.data(), t = x.ts; return { t: t && t.toMillis ? t.toMillis() : 0, city: typeof x.city === 'string' ? x.city.slice(0, 20) : '' }; }).filter(function (x) { return x.t; }); }).catch(function () { return []; }); },
         watchPantry: function (cb) { PN.onSnapshot(function (s) { cb(s.docs.map(function (d) { return d.data(); }).sort(function (a, b) { return (a.ord || 0) - (b.ord || 0); })); }, function () { cb(null); }); },
         savePantry: function (r) { return PN.doc(r.id).set(JSON.parse(JSON.stringify(r))); },
@@ -1360,9 +1361,14 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     var rm = $('#crem'); if (rm) rm.onclick = function () { applied = null; $('#cin').value = ''; setMsg('', ''); paintCheckout(); updateBar(); };
   }
   function setMsg(t, cls) { var m = $('#cmsg'); if (m) { m.textContent = t; m.className = 'msg ' + (cls || ''); } }
+  function wuLocal(ph) { try { var a = JSON.parse(localStorage.getItem('salads.wu') || '[]'); return ph ? a.indexOf(ph) >= 0 : false; } catch (e) { return false; } }
   function applyCode() {
     var code = ($('#cin').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     if (!code) { setMsg('הכנס קוד קופון', 'err'); return; }
+    if (code === 'WELCOME5') {
+      if (!mktGet().consent) { applied = null; setMsg('קוד ההצטרפות זמין רק למי שנרשם לדיוור', 'err'); paintCheckout(); updateBar(); return; }
+      if (mktGet().used || wuLocal()) { applied = null; setMsg('קוד ההצטרפות כבר נוצל. הוא תקף לשימוש חד פעמי', 'err'); paintCheckout(); updateBar(); return; }
+    }
     setMsg('בודק…', '');
     store.getCoupon(code).then(function (c) {
       var r = c ? evalCoupon(c, subtotal()) : { ok: false, msg: 'קוד קופון לא קיים' };
@@ -1467,14 +1473,22 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now(), coupon: 'WELCOME5' };
       mktSet(rec);
       try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
-      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה. הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
+      d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה אחת (שימוש חד פעמי). הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
       d.querySelector('#mkok2').addEventListener('click', function () { d.remove(); });
       d.querySelector('#mkcp').addEventListener('click', function (e) { try { navigator.clipboard.writeText('WELCOME5'); e.target.textContent = 'הועתק ✓'; } catch (x) { } });
     });
     d.querySelector('#mkno').addEventListener('click', function () { mktSet({ asked: 1, consent: false, ts: Date.now() }); d.remove(); });
   }
   function mktInit() {
-    if (location.hash === '#admin' || mktGet().asked) return;
+    if (location.hash === '#admin') return;
+    var m = mktGet(); if (m.consent) return;   // רשום לדיוור: לא מציגים שוב
+    try {
+      if (sessionStorage.getItem('mkv')) return;   // כניסה נספרת פעם אחת בכל ביקור
+      sessionStorage.setItem('mkv', '1');
+      var raw = localStorage.getItem('salads.mkv'), v = raw == null ? (m.asked ? 1 : 0) : Number(raw) || 0;
+      v += 1; localStorage.setItem('salads.mkv', String(v));
+      if ((v - 1) % 4 !== 0) return;   // מציגים בכניסה 1, 5, 9 ...
+    } catch (e) { }
     var n = 0, iv = setInterval(function () { if (++n > 90) { clearInterval(iv); return; } if (document.getElementById('splash') || document.getElementById('hk') || document.getElementById('pkov')) return; clearInterval(iv); mktShow(); }, 1000);
   }
   function hanukahPopup() {
@@ -1577,6 +1591,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     var order = { id: id, name: name, phone: phone, pickup: $('#fpick').value, note: $('#fnote').value.trim(), items: lines().map(function (l) { var it = findItem(l.id); return { name: it.name, opt: l.opt != null && it.opts ? it.opts[l.opt].n : '', qty: l.qty, price: linePrice(l) }; }), subtotal: sub, coupon: applied && disc > 0 ? applied.code : '', discount: disc, total: Math.max(0, sub - disc) + (del ? fee() : 0), status: 'new', tsd: Date.now() };
     var city = ($('#fcity').value || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (city) order.city = city; if (del) { var cc = townCanon(city); if (cc) order.city = cc; }
     if (del) { order.delivery = true; order.address = addr; order.fee = fee(); order.zone = zone; }
+    if (order.coupon === 'WELCOME5' && (mktGet().used || wuLocal(order.phone))) { err.textContent = 'קוד ההצטרפות כבר נוצל. הוא תקף לשימוש חד פעמי. אפשר להסיר אותו ולשלוח את ההזמנה.'; return; }
     var mk = mktGet(); if (mk.consent && mk.email) order.mkt = { consent: true, email: mk.email, name: mk.name || '', ts: mk.ts || 0 };
     var b = $('#fsend'); b.disabled = true; b.textContent = 'שולח…';
     // ללא מענה תוך 20 שניות (למשל חיבור חלש) לא משאירים את הלקוח תקוע על "שולח…"
@@ -1584,13 +1599,14 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     var saveIt = store.saveOrder(order).catch(function (e) {   // אם השרת דוחה את שדה ההסכמה, שומרים את ההזמנה בלעדיו
       if (!order.mkt) throw e; var o2 = Object.assign({}, order); delete o2.mkt; return store.saveOrder(o2).then(function () { delete order.mkt; });
     });
-    Promise.race([saveIt, guard]).then(function () { done(order); }).catch(function (e) { sendFailed(order, e, b, err); });
+    Promise.race([saveIt, guard]).then(function () { if (order.coupon === 'WELCOME5') { var m2 = mktGet(); m2.used = 1; mktSet(m2); } done(order); }).catch(function (e) { sendFailed(order, e, b, err); });
   }
   // כשהשליחה נכשלת הלקוח לא נשאר חסר אונים: ההזמנה נשמרת בעגלה, אפשר לנסות שוב, לשלוח אותה בוואטסאפ בלחיצה אחת או להתקשר
   function sendFailed(order, e, b, err) {
     var code = String((e && (e.code || e.message)) || 'unknown').slice(0, 60);
     try { console.error('saveOrder failed:', e); } catch (x) {}
     b.disabled = false; b.textContent = 'נסה שוב';
+    if (order.coupon === 'WELCOME5' && /permission/i.test(code)) { err.textContent = 'קוד ההצטרפות כבר נוצל (הוא תקף לשימוש חד פעמי) או שהוא אינו תקף. אפשר להסיר את הקופון ולשלוח שוב.'; return; }
     var h = '<div style="margin:6px 0 8px;font-weight:700">לא הצלחנו לקבל את ההזמנה דרך האתר. ההזמנה שלכם לא אבדה, אפשר ללחוץ "נסה שוב" או לשלוח אותה אלינו ישירות:</div>';
     if (CONFIG.whatsapp) h += '<a class="btn alt big" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp) + '?text=' + encodeURIComponent(waText(order)) + '">שלח את ההזמנה בוואטסאפ</a>';
     if (CONFIG.phone) h += '<a class="btn ghost big" style="display:block;text-decoration:none;text-align:center" href="tel:' + esc(CONFIG.phone) + '">התקשר אלינו ' + esc(CONFIG.phone) + '</a>';
@@ -2144,7 +2160,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-20:55 · thumbs8</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v05.12-21:30 · thumbs9</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
