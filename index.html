@@ -723,6 +723,7 @@ section.rcat .rc { text-align: right; }
 .rt { font-size: .9rem; line-height: 1.65; margin: 0; padding-inline-start: 20px; padding-inline-end: 0; color: var(--ink); }
 .field { position: relative; } .sug { position: absolute; inset-inline: 0; top: 100%; z-index: 60; max-height: 220px; overflow-y: auto; background: var(--card); border: 1.5px solid var(--gold); border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); margin-top: 2px; } .sug[hidden] { display: none; } .sug button { display: block; width: 100%; text-align: right; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-weight: 700; color: var(--ink); } .sug button:last-child { border-bottom: 0; } .sug button:active { background: var(--orange-soft); }
 
+.mnsl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .mnsw{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:20px;background:#b9b4a6;position:relative;margin:0;flex:none;cursor:pointer;transition:background .2s} .mnsw::after{content:'';position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s} .mnsw:checked{background:#2e7d32} .mnsw:checked::after{transform:translateX(-14px)}
 </style>
 </head>
 <body>
@@ -2124,6 +2125,13 @@ section.rcat .rc { text-align: right; }
 
   function consentBox(c) { return '<div class="ccons"><span class="sw sm' + (c.consent && !c.mktOff ? ' on' : '') + '" role="img" aria-label="' + (c.consent && !c.mktOff ? 'אישר פרסום ודיוור' : 'לא מקבל פרסום ודיוור') + '"><i></i></span><span>אישר פרסום ודיוור</span></div>'; }
   function todayIso() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  // תמונת מנה שנכשלה בטעינה (קובץ חסר או שם שגוי) מוחלפת בתמונת "תמונה תתווסף בקרוב"
+  document.addEventListener('error', function (e) {
+    var im = e.target; if (!im || im.tagName !== 'IMG' || im.classList.contains('ph')) return;
+    var pc = im.closest && im.closest('.item .pic'); if (!pc) return;
+    im.removeAttribute('alt'); im.className = 'ph'; im.src = PH_IMG; pc.classList.add('phpic');
+  }, true);
+  var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
     var h = '<div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
@@ -2134,14 +2142,14 @@ section.rcat .rc { text-align: right; }
       '<p class="meta">סלט: מחיר ראשון = קופסת 250, שני = קופסת 500. תוספת: ראשון = קופסת 500, שני = קופסת ליטר. עיקרית וחלה: מחיר ליחידה בשדה הראשון, והשני נשאר ריק.</p>' +
       '<label class="field"><span>תיאור קצר</span><input id="mndesc" type="text" maxlength="120"></label>' +
       '<label class="field"><span>שם קובץ תמונה (אופציונלי)</span><input id="mnimg" type="text" maxlength="60" dir="ltr" placeholder="למשל: humus.jpg"></label>' +
-      '<p class="meta">את התמונה יש להעלות לתיקיית images ב-GitHub. בלי תמונה תוצג "תמונה תתווסף בקרוב".</p>' +
-      '<div id="mnerr" class="meta" style="color:#b3261e"></div><button type="button" class="btn" id="mnadd">הוסף מנה</button></div>';
+      '<p class="meta">את התמונה יש להעלות לתיקיית images ב-GitHub, והשם כאן חייב להיות זהה בדיוק לשם הקובץ (אותיות גדולות/קטנות וסיומת, למשל jpeg ולא jpg). בלי תמונה תוצג "תמונה תתווסף בקרוב".</p>' +
+      '<div id="mnerr" class="meta" style="color:#b3261e"></div>' + (mnMsg ? '<div class="meta" role="status" style="color:#1b6b2f;font-weight:800;font-size:1rem">' + esc(mnMsg) + '</div>' : '') + '<button type="button" class="btn" id="mnadd">הוסף מנה</button></div>';
     MENU.forEach(function (c) {
       h += '<div class="rc"><div class="tiph">' + esc(c.name) + '</div>' + c.items.map(function (it) {
         var x = MENUX.items.filter(function (k) { return k.id === it.id; })[0], p2 = it.opts && it.opts[1] ? it.price + it.opts[1].d : null;
         var pr = x ? '<span class="cpw"><input type="number" class="cpin" min="0" step="any" inputmode="decimal" data-mnp="' + esc(it.id) + '" data-mf="p1" value="' + esc(it.price) + '" style="width:58px"></span>' + (p2 != null ? '<span class="cpw"><input type="number" class="cpin" min="0" step="any" inputmode="decimal" data-mnp="' + esc(it.id) + '" data-mf="p2" value="' + esc(p2) + '" style="width:58px"></span>' : '') : '<span class="meta">' + it.price + (p2 != null ? ' / ' + p2 : '') + ' ₪</span>';
         return '<div class="cprow"><span style="flex:1"><b>' + esc(it.name) + '</b>' + (x ? ' <small>(נוספה)</small>' : '') + '</span>' + pr +
-          '<label class="meta"><input type="checkbox" data-mnvis="' + esc(it.id) + '"' + (it.hidden ? '' : ' checked') + '> מוצג</label>' + (x ? '<button type="button" class="btn ghost" data-mndel="' + esc(it.id) + '" aria-label="מחק מנה">🗑</button>' : '') + '</div>';
+          '<label class="meta mnsl"><input type="checkbox" class="mnsw" data-mnvis="' + esc(it.id) + '"' + (it.hidden ? '' : ' checked') + '> <span>מוצג</span></label>' + (x ? '<button type="button" class="btn ghost" data-mndel="' + esc(it.id) + '" aria-label="מחק מנה">🗑</button>' : '') + '</div>';
       }).join('') + '</div>';
     });
     return h;
@@ -2347,10 +2355,10 @@ section.rcat .rc { text-align: right; }
       var b = e.target.closest('#mnadd, [data-mndel]'); if (!b) return false;
       if (b.id === 'mnadd') {
         var cat = $('#mncat').value, name = ($('#mnname').value || '').trim(), p1 = Number($('#mnp1').value) || 0, p2 = Number($('#mnp2').value) || 0, er = $('#mnerr'), two = cat === 'salads' || cat === 'sides';
-        if (!name) { er.textContent = 'נא למלא שם מנה'; return true; }
+        mnMsg = ''; if (!name) { er.textContent = 'נא למלא שם מנה'; return true; }
         if (p1 <= 0 || (two && p2 <= 0)) { er.textContent = two ? 'נא למלא את שני המחירים' : 'נא למלא מחיר'; return true; }
         MENUX.items.push({ id: 'x' + Date.now().toString(36), cat: cat, name: name.slice(0, 40), desc: ($('#mndesc').value || '').trim().slice(0, 120), p1: p1, p2: two ? p2 : 0, img: ($('#mnimg').value || '').trim().slice(0, 60) });
-        menuSave().then(function () { applyMenuX(); paint(); }).catch(function () { alert('השמירה נכשלה (בדוק הרשאות Firebase)'); });
+        menuSave().then(function () { applyMenuX(); mnMsg = 'המנה "' + name + '" התווספה לתפריט ✓ (מופיעה כעת אצל הלקוחות)'; paint(); window.scrollTo(0, 0); }).catch(function () { mnMsg = ''; alert('השמירה נכשלה (בדוק הרשאות Firebase)'); });
         return true;
       }
       var id = b.dataset.mndel, x = MENUX.items.filter(function (k) { return k.id === id; })[0];
