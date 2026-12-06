@@ -680,10 +680,13 @@ nav.rcnav .chip { flex: none; }
 nav.rcnav .chip[aria-current="true"] { font-weight: 800; box-shadow: 0 0 0 2px var(--gold), 0 3px 8px rgba(0,0,0,.28); }
 section.rcat { text-align: center; padding-top: 22px; scroll-margin-top: 64px; }
 /* כותרת פנימית במשיכת מכחול + אייקון i משמאלה */
-.ctm{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font-weight:700;white-space:nowrap}
+.ctm{display:contents}
+.ctm .ctclkb{flex:none;margin-inline-start:auto;padding:0;border:0;background:transparent;cursor:pointer;line-height:0}
+.ctm .ctclk{display:block}
+.ctm .ctclk.done .ctface{fill:#f2a39a;animation:ctmf .8s steps(2) infinite}
+.ctm .ctc{flex:1 1 100%;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:700}
 .ctm input{width:3.2em;height:32px;padding:0 4px;text-align:center;border:2px solid #c9a15a;border-radius:10px;background:#fffdf6;font:inherit}
-.ctm .ctmd{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;font-size:1.05rem}
-.ctm .ctmd.done{color:#c62d1f;animation:ctmf .8s steps(2) infinite}@keyframes ctmf{50%{opacity:.25}}
+@keyframes ctmf{50%{opacity:.35}}
 .ctm .ctb{height:32px;padding:0 12px;border:0;border-radius:10px;background:#24613f;color:#fff;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 .ctm .ctb.x{background:#8a8470;padding:0 9px}
 section.rcat .shd { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 14px; }
@@ -2232,7 +2235,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-23:00 · thumbs30</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-23:55 · thumbs34</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2373,11 +2376,15 @@ section.rcat .rc { text-align: right; }
   function cookTmFmt(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function cookTmLeft() { return cookTm.run ? Math.max(0, (cookTm.end - Date.now()) / 1000) : cookTm.left; }
   function cookTmHtml() {
-    var cls = cookTm.done ? 'ctmd done' : 'ctmd';
-    return '<span class="ctm"><span aria-hidden="true">⏱</span><span id="ctmd" class="' + cls + '" role="timer" aria-live="off">' + (cookTm.done ? 'הסתיים!' : cookTmFmt(cookTmLeft())) + '</span>' +
-      (cookTm.run || cookTm.left > 0 || cookTm.done ? '' : '<input type="number" id="ctmin" min="1" max="999" inputmode="numeric" value="' + cookTm.min + '" aria-label="דקות"><span>דק\'</span>') +
-      '<button type="button" class="ctb" data-ctm="' + (cookTm.run ? 'pause' : cookTm.done ? 'reset' : 'start') + '">' + (cookTm.run ? 'השהה' : cookTm.done ? 'אפס' : cookTm.left > 0 ? 'המשך' : 'התחל') + '</button>' +
-      (cookTm.run || cookTm.left > 0 || cookTm.done ? '<button type="button" class="ctb x" data-ctm="reset" aria-label="אפס טיימר">✕</button>' : '') + '</span>';
+    var idle = !(cookTm.run || cookTm.left > 0 || cookTm.done), txt = cookTmFmt(cookTm.done ? 0 : cookTmLeft()), act = cookTm.run ? 'pause' : cookTm.done ? 'reset' : 'start';
+    var ico = cookTm.run ? '<rect x="42" y="71" width="6" height="18" rx="1.5" fill="#1d4d24"/><rect x="54" y="71" width="6" height="18" rx="1.5" fill="#1d4d24"/>' : '<path d="M44 71 L61 80 L44 89 Z" fill="#1d4d24" stroke="#1d4d24" stroke-width="2" stroke-linejoin="round"/>';
+    var svg = '<svg class="ctclk' + (cookTm.done ? ' done' : '') + '" viewBox="0 0 100 112" width="66" height="74" aria-hidden="true">' +
+      '<rect x="38" y="2" width="24" height="12" rx="3" fill="#2f7a35"/><rect x="44" y="12" width="12" height="8" fill="#2f7a35"/>' +
+      '<rect x="8" y="22" width="18" height="10" rx="3" fill="#2f7a35" transform="rotate(-42 17 27)"/><rect x="74" y="22" width="18" height="10" rx="3" fill="#2f7a35" transform="rotate(42 83 27)"/>' +
+      '<circle cx="50" cy="66" r="44" fill="#6fb53f" stroke="#2f7a35" stroke-width="6"/><circle cx="50" cy="66" r="35" class="ctface" fill="#a6d65a" stroke="#2f7a35" stroke-width="4"/>' +
+      '<text id="ctmd" x="50" y="62" text-anchor="middle" textLength="52" lengthAdjust="spacingAndGlyphs" font-family="\'Courier New\',monospace" font-weight="800" font-size="23" fill="#1d4d24" direction="ltr">' + txt + '</text>' + ico + '</svg>';
+    return '<span class="ctm"><button type="button" class="ctclkb" data-ctm="' + act + '" aria-label="' + (cookTm.run ? 'השהה טיימר' : cookTm.done ? 'אפס טיימר' : 'התחל טיימר') + '" role="timer">' + svg + '</button><span class="ctc">' +
+      (idle ? '<input type="number" id="ctmin" min="1" max="999" inputmode="numeric" value="' + cookTm.min + '" aria-label="דקות"><span>דק\'</span>' : '<button type="button" class="ctb x" data-ctm="reset" aria-label="אפס טיימר">✕</button>') + '</span></span>';
   }
   function cookTmRefresh() { var el = document.querySelector('.ctm'); if (el) el.outerHTML = cookTmHtml(); }
   function cookTmBeep() {
@@ -2405,7 +2412,7 @@ section.rcat .rc { text-align: right; }
   });
   function cookHtml(orders) {
     var r = cookCalc(orders), ids = Object.keys(r.dishes), h = '', txt = [];
-    h += '<section class="rcat"><div class="shd"><h2>רשימת בישול</h2></div><div class="rc"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">לכלול הזמנות: <select class="cpin" data-cookscope aria-label="אילו הזמנות לכלול" style="width:auto"><option value="open"' + (cookScope === 'open' ? ' selected' : '') + '>חדשות + בהכנה</option><option value="new"' + (cookScope === 'new' ? ' selected' : '') + '>חדשות בלבד</option></select></label>' + cookTmHtml() +
+    h += '<section class="rcat"><div class="shd"><h2>רשימת בישול</h2></div><div class="rc"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">לכלול הזמנות: <select class="cpin" data-cookscope aria-label="אילו הזמנות לכלול" style="width:auto"><option value="open"' + (cookScope === 'open' ? ' selected' : '') + '>חדשות + בהכנה</option><option value="new"' + (cookScope === 'new' ? ' selected' : '') + '>חדשות בלבד</option></select></label>' + cookTmHtml() + '</div>' +
       '<p class="meta" style="margin:6px 0 0">' + r.n + ' הזמנות נכללות. הכמויות הן סה"כ לקדרה אחת לכל מנה. <b style="color:#d32f2f">הכמויות הן לפי ההרכב כפי שהוא מוגדר בכספים ← הרכב מנות, כלומר לפני בישול. למשל, אם עגבניות מאבדות מים בבישול, התפוקה בפועל נמוכה מהרשימה. בדיקת תפוקה אחת של אצווה ובחינה של המתכון תתקן את זה.</b></p></div>';
     if (!ids.length) h += '<div class="rc"><p style="margin:0">אין הזמנות פתוחות לבישול.</p></div>';
     ids.forEach(function (id) {
