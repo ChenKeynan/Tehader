@@ -650,11 +650,11 @@ nav.rcnav .row { padding-bottom: 10px; }
 .stm .stmr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .stm .stmr:first-of-type { border-top: 0; }
 .gg { flex: 1 1 auto; min-width: 96px; max-width: 190px; align-self: center; margin: 0 4px; }
-.gg .ggb { position: relative; display: block; height: 15px; margin: 7px 0; border-radius: 8px; background: linear-gradient(to left, #1e8a3c 0%, #1e8a3c 12%, #f2a31b 50%, #c62d1f 88%, #c62d1f 100%); }
-.gg .ggu, .gg .ggd { position: absolute; width: 0; height: 0; transform: translateX(50%); border-left: 6px solid transparent; border-right: 6px solid transparent; }
+.gg .ggb { position: relative; display: block; height: 15px; margin: 7px 0; border-radius: 8px; background: linear-gradient(to right, #1e8a3c 0%, #1e8a3c 12%, #f2a31b 50%, #c62d1f 88%, #c62d1f 100%); }
+.gg .ggu, .gg .ggd { position: absolute; width: 0; height: 0; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; }
 .gg .ggu { top: -7px; border-top: 7px solid #000; }
 .gg .ggd { bottom: -7px; border-bottom: 7px solid #000; }
-.gg .ggl { display: flex; justify-content: space-between; font-size: .66rem; font-weight: 800; line-height: 1.1; }
+.gg .ggl { display: flex; direction: rtl; justify-content: space-between; font-size: .66rem; font-weight: 800; line-height: 1.1; }
 .gg .ggl em { font-style: normal; }
 .stm .stmr.tot { font-weight: 800; border-top: 2px solid var(--line); }
 b.neg { color: #b3261e; }
@@ -1802,7 +1802,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function costsNorm(v) {
     v = v || {};
     var c = { ings: Array.isArray(v.ings) ? v.ings : [], recs: v.recs || {}, prods: Array.isArray(v.prods) ? v.prods : null, dish: v.dish || null, pk: v.pk || null,
-      bag: Number(v.bag) || 0, brand: Number(v.brand) || 0, opex: Array.isArray(v.opex) ? v.opex : null, below: Array.isArray(v.below) ? v.below : null, feePct: Number(v.feePct) || 0, taxPct: Number(v.taxPct) || 0, opexM: v.opexM && typeof v.opexM === 'object' && !Array.isArray(v.opexM) ? v.opexM : {} };
+      bag: Number(v.bag) || 0, brand: Number(v.brand) || 0, opex: Array.isArray(v.opex) ? v.opex : null, below: Array.isArray(v.below) ? v.below : null, feePct: Number(v.feePct) || 0, taxPct: Number(v.taxPct) || 0, opexM: v.opexM && typeof v.opexM === 'object' && !Array.isArray(v.opexM) ? v.opexM : {}, th: v.th && typeof v.th === 'object' && !Array.isArray(v.th) ? v.th : null, months: Array.isArray(v.months) ? v.months : null };
     if (!c.prods) {   // המרה חד-פעמית ממבנה חומרי הגלם והמתכונים הישן (הנתונים הישנים נשארים במסמך)
       c.prods = c.ings.map(function (g, i) { return { id: 'm' + i, name: g.name || '', cat: 'grocery', qty: Number(g.size) || 0, unit: g.unit === 'יחידה' ? 'יחידה' : 'גרם', price: Number(g.price) || 0, waste: Number(g.waste) || 0 }; });
       c.dish = {}; var pack = 0;
@@ -1829,7 +1829,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     return c;
   }
   var COSTS = costsNorm({});
-  var cTab = 'prods', cCat = 'all', cDish = '', cMonth = '', cPerLock = true, cpImg = '', cpForm = false;
+  var cThOpen = false, cTab = 'prods', cCat = 'all', cDish = '', cMonth = '', cPerLock = true, cpImg = '', cpForm = false;
   var costsReady = false, costsBakData = null, costsErr = false;
   // לא שומרים לפני שהנתונים נטענו מהשרת, כדי שמסך ריק לא ידרוס את הפרודוקטים וההרכבים
   function costsSave() {
@@ -2083,7 +2083,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function cGauge(k, v, rev) {
     var t = cTh(k), hi = Number(t[0]) || 1, lo = Math.min(Number(t[1]) || 0, hi), pos = null, pc = rev > 0 ? v / rev * 100 : null;
     if (pc !== null) { pos = pc < lo ? Math.max(0, pc / (lo || 1)) / 3 : pc < hi ? 1 / 3 + (pc - lo) / ((hi - lo) || 1) / 3 : 2 / 3 + Math.min((pc - hi) / hi, 1) / 3; pos = Math.max(0, Math.min(1, pos)) * 100; }
-    return '<span class="gg" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור') + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:' + pos.toFixed(1) + '%"></i><i class="ggd" style="right:' + pos.toFixed(1) + '%"></i>') + '</span><span class="ggl"><em style="color:#1e8a3c">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#c62d1f">גרוע</em></span></span>';
+    return '<span class="gg" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור') + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="left:' + pos.toFixed(1) + '%"></i><i class="ggd" style="left:' + pos.toFixed(1) + '%"></i>') + '</span><span class="ggl"><em style="color:#c62d1f">גרוע</em><em style="color:#d98200">בינוני</em><em style="color:#1e8a3c">טוב</em></span></span>';
   }
   function cMissTxt(r) { var k = Object.keys(r.miss); return k.length ? '<p class="meta" style="color:#a33">עלות הרכיבים לא כוללת מנות ללא הרכב: ' + k.map(esc).join(', ') + '</p>' : ''; }
   function cRowsEd(key, title, month) {
@@ -2114,7 +2114,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     var th = Object.keys(C_TH).map(function (k) { var t = cTh(k); return '<label class="cprow"><span>' + C_TH[k][2] + '</span><span>' + (C_TH[k][3] ? 'טוב עד' : 'טוב מ-') + '</span>' + cNum('data-th="' + k + '" data-i="0" aria-label="סף טוב"', t[0], 56) + '<span>' + (C_TH[k][3] ? 'גרוע מעל' : 'גרוע מתחת ל-') + '</span>' + cNum('data-th="' + k + '" data-i="1" aria-label="סף גרוע"', t[1], 56) + '</label>'; }).join('');
     return '<div class="rc"><div class="tiph">בדיקת רווחיות</div>' + (ok ? '' : '<p class="meta">אין מספיק נתונים לדירוג (נדרשות לפחות 5 הזמנות בתקופה).</p>') +
       '<table class="cdt cgm chl"><thead><tr class="cdh"><th scope="row">מדד</th><th scope="col">סכום</th><th scope="col">% מהמחזור</th><th scope="col">דירוג</th></tr></thead><tbody>' + body + '</tbody></table>' +
-      (adv.length ? '<p class="meta chadv">' + adv.join('<br>') + '</p>' : '') + '<details class="cthd"><summary>שינוי ספי הדירוג</summary>' + th + '</details></div>';
+      (adv.length ? '<p class="meta chadv">' + adv.join('<br>') + '</p>' : '') + '<details class="cthd"' + (cThOpen ? ' open' : '') + '><summary>שינוי ספי הדירוג</summary>' + th + '</details></div>';
   }
   function cNetHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
@@ -2212,7 +2212,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-18:30 · thumbs20</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-18:55 · thumbs22</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2509,7 +2509,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       if (d.pk != null) { COSTS.pk[d.pk] = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
       if (t.id === 'cbag') { COSTS.bag = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
       if (t.id === 'cbrand') { COSTS.brand = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
-      if (t.dataset && t.dataset.th) { var thk = t.dataset.th, cur = cTh(thk).slice(); cur[Number(t.dataset.i)] = Math.min(100, Math.max(0, Number(t.value) || 0)); COSTS.th = COSTS.th || {}; COSTS.th[thk] = cur; costsSave(); paint(); return true; }
+      if (t.dataset && t.dataset.th) { var thk = t.dataset.th, cur = cTh(thk).slice(); cur[Number(t.dataset.i)] = Math.min(100, Math.max(0, Number(t.value) || 0)); COSTS.th = COSTS.th || {}; COSTS.th[thk] = cur; cThOpen = true; costsSave().catch(function () { }); paint(); return true; }
       if (t.id === 'cfee') { COSTS.feePct = Math.min(100, Math.max(0, Number(t.value) || 0)); costsSave(); paint(); return true; }
       if (t.id === 'ctax') { COSTS.taxPct = Math.min(100, Math.max(0, Number(t.value) || 0)); costsSave(); paint(); return true; }
       if (d.cx != null) { var row = (d.cm ? cOpexList(d.cm, true) : COSTS[d.cx])[Number(d.i)]; if (!row) return true; if (d.f === 'n') row.n = String(t.value).trim().slice(0, 40); else row.v = Math.max(0, Number(t.value) || 0); costsSave(); paint(); return true; }
