@@ -573,7 +573,8 @@ nav.rcnav.cstabs .chip:nth-child(-n+2) { grid-column: span 3; font-size: 1rem; m
 .cdates { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 0 4px; font-size: .88rem; color: var(--muted); }
 .cdates label { display: flex; align-items: center; gap: 6px; font-weight: 700; }
 .cdates input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
-.cust .ccons .mdt { margin-inline-start: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font-size: .78rem; font-weight: 400; color: var(--muted); text-align: left; white-space: nowrap; }
+.cust .ccons .mdt { margin-inline-start: auto; flex: none; display: grid; grid-template-columns: 4.2em 5.6em; gap: 1px 6px; align-items: baseline; font-size: .78rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.cust .ccons .mdt .mdd { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
 .cust .ccons .mdt b { font-weight: 700; color: #4a3519; }
 .moffd { margin-inline-start: auto; font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .moffd input { width: auto; height: 30px; font: inherit; font-size: .85rem; border: 2px solid #c9a15a; border-radius: 10px; padding: 0 6px; background: #fffdf6; }
@@ -648,6 +649,13 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
 .stm .stmr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .stm .stmr:first-of-type { border-top: 0; }
+.gg { flex: 1 1 auto; min-width: 96px; max-width: 190px; align-self: center; margin: 0 4px; }
+.gg .ggb { position: relative; display: block; height: 15px; margin: 7px 0; border-radius: 8px; background: linear-gradient(to left, #1e8a3c 0%, #1e8a3c 12%, #f2a31b 50%, #c62d1f 88%, #c62d1f 100%); }
+.gg .ggu, .gg .ggd { position: absolute; width: 0; height: 0; transform: translateX(50%); border-left: 6px solid transparent; border-right: 6px solid transparent; }
+.gg .ggu { top: -7px; border-top: 7px solid #000; }
+.gg .ggd { bottom: -7px; border-bottom: 7px solid #000; }
+.gg .ggl { display: flex; justify-content: space-between; font-size: .66rem; font-weight: 800; line-height: 1.1; }
+.gg .ggl em { font-style: normal; }
 .stm .stmr.tot { font-weight: 800; border-top: 2px solid var(--line); }
 b.neg { color: #b3261e; }
 b.pos { color: #1f6b3a; }
@@ -2070,7 +2078,13 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       sel('cqtr', 'q', 'רבעון', qs.map(function (q) { var p = q.split('-'); return ['Q:' + q, 'רבעון ' + p[1] + '/' + p[0].slice(2)]; })) +
       sel('cyr', 'y', 'שנה', ys.map(function (y) { return ['Y:' + y, cPeriodLbl('Y:' + y)]; })) + '</div></div>';
   }
-  function cRow(lbl, v, cls) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span><b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
+  function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
+  // סרגל צבעים: ירוק (טוב) ← כתום (בינוני) ← אדום (גרוע). הספים נלקחים מ-cTh ואפשר לשנות אותם בבדיקת הרווחיות
+  function cGauge(k, v, rev) {
+    var t = cTh(k), hi = Number(t[0]) || 1, lo = Math.min(Number(t[1]) || 0, hi), pos = null, pc = rev > 0 ? v / rev * 100 : null;
+    if (pc !== null) { pos = pc < lo ? Math.max(0, pc / (lo || 1)) / 3 : pc < hi ? 1 / 3 + (pc - lo) / ((hi - lo) || 1) / 3 : 2 / 3 + Math.min((pc - hi) / hi, 1) / 3; pos = Math.max(0, Math.min(1, pos)) * 100; }
+    return '<span class="gg" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור') + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:' + pos.toFixed(1) + '%"></i><i class="ggd" style="right:' + pos.toFixed(1) + '%"></i>') + '</span><span class="ggl"><em style="color:#1e8a3c">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#c62d1f">גרוע</em></span></span>';
+  }
   function cMissTxt(r) { var k = Object.keys(r.miss); return k.length ? '<p class="meta" style="color:#a33">עלות הרכיבים לא כוללת מנות ללא הרכב: ' + k.map(esc).join(', ') + '</p>' : ''; }
   function cRowsEd(key, title, month) {
     var list = month ? cOpexView(month) : COSTS[key], ma = month ? ' data-cm="' + month + '"' : '';
@@ -2082,9 +2096,9 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function cOperHtml(orders) {
     var tok = cMonth || cMonthKey(Date.now()), r = cCalc(orders, tok), single = !/^[QY]:/.test(tok), per = cPeriod(tok, cKnownMonths(orders));
     return '<section class="rcat">' + cSecHead('oper', 'רווח תפעולי') + '' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · סכום ההוצאות של ' + r.mn + ' חודשים' : '') + '</p>' +
-      cRow('הכנסות (כולל דמי משלוח)', r.rev) + cRow('עלות רכיבים', -r.ing) + cRow('שקיות ומיתוג', -r.bag) + cRow('רווח גולמי', r.gross, 'tot') + cRow('הוצאות תפעול', -r.opex) + cRow('רווח תפעולי', r.oper, 'tot') + cMissTxt(r) + '</div>' + (single ? cRowsEd('opex', 'הוצאות תפעול', tok) : '<div class="rc"><b>הוצאות תפעול לפי חודש</b><p class="meta">לעריכה בחר חודש בודד.</p>' + per.ks.map(function (m) { return cRow(cMonthLbl(m), -cOpexSum(m)); }).join('') + '</div>') + '</section>';
+      cRow('הכנסות (כולל דמי משלוח)', r.rev) + cRow('עלות רכיבים', -r.ing) + cRow('שקיות ומיתוג', -r.bag) + cRow('רווח גולמי', r.gross, 'tot') + cRow('הוצאות תפעול', -r.opex) + cRow('רווח תפעולי', r.oper, 'tot', cGauge('oper', r.oper, r.rev)) + cMissTxt(r) + '</div>' + (single ? cRowsEd('opex', 'הוצאות תפעול', tok) : '<div class="rc"><b>הוצאות תפעול לפי חודש</b><p class="meta">לעריכה בחר חודש בודד.</p>' + per.ks.map(function (m) { return cRow(cMonthLbl(m), -cOpexSum(m)); }).join('') + '</div>') + '</section>';
   }
-  var C_TH = { food: [33, 40, 'עלות רכיבים % מהמחזור', 1], gross: [60, 50, 'רווח גולמי %', 0], oper: [15, 8, 'רווח תפעולי %', 0], net: [10, 5, 'רווח נקי %', 0] };
+  var C_TH = { food: [33, 40, 'עלות רכיבים % מהמחזור', 1], gross: [60, 50, 'רווח גולמי %', 0], oper: [20, 10, 'רווח תפעולי %', 0], net: [10, 5, 'רווח נקי %', 0] };
   function cTh(k) { var t = COSTS.th && COSTS.th[k]; return t && t.length === 2 ? t : [C_TH[k][0], C_TH[k][1]]; }
   function cRate(k, v) { var t = cTh(k), low = C_TH[k][3]; var g = low ? v <= t[0] : v >= t[0], m = low ? v <= t[1] : v >= t[1]; return g ? 2 : m ? 1 : 0; }
   var C_RL = [['🔴', 'גרוע', 'rbad'], ['🟡', 'בינוני', 'rmid'], ['🟢', 'טוב', 'rgood']];
@@ -2105,7 +2119,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function cNetHtml(orders) {
     var r = cCalc(orders, cMonth || cMonthKey(Date.now()));
     return '<section class="rcat">' + cSecHead('net', 'רווח נקי') + '' + cMonthSel(orders) + '<div class="rc stm"><p class="meta" style="margin:0 0 6px">' + r.n + ' הזמנות, ' + r.boxes + ' פריטים' + (r.mn > 1 ? ' · סכום ההוצאות של ' + r.mn + ' חודשים' : '') + '</p>' +
-      cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot') + cMissTxt(r) + '</div>' + cHealthHtml(r) +
+      cRow('רווח תפעולי', r.oper) + cRow('עמלות סליקה (' + (Number(COSTS.feePct) || 0) + '%)', -r.fees) + cRow('הוצאות נוספות', -r.other) + cRow('רווח לפני מס', r.pre, 'tot') + cRow('מס (' + (Number(COSTS.taxPct) || 0) + '%)', -r.tax) + cRow('רווח נקי', r.net, 'tot', cGauge('net', r.net, r.rev)) + cMissTxt(r) + '</div>' + cHealthHtml(r) +
       '<div class="rc"><label class="cprow"><span>עמלות סליקה (% מההכנסות)</span>' + cNum('id="cfee" aria-label="עמלות"', COSTS.feePct || 0, 70) + '</label><label class="cprow"><span>מס (% מהרווח לפני מס)</span>' + cNum('id="ctax" aria-label="מס"', COSTS.taxPct || 0, 70) + '</label></div>' + cRowsEd('below', 'הוצאות נוספות') + '</section>';
   }
   function costsHtml(orders) {
@@ -2198,7 +2212,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var mnMsg = '';
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-18:00 · thumbs18</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-18:30 · thumbs20</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2228,7 +2242,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
         (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') +
         '<div class="ccons"><button type="button" class="sw' + (off ? '' : ' on') + '" role="switch" aria-checked="' + (!off) + '" data-moff="' + esc(c.phone) + '" aria-label="דיוור פעיל"' + (off ? ' disabled title="רק הלקוח יכול לאשר שוב"' : '') + '><i></i></button><span>' + (off ? 'דיוור כבוי' : 'דיוור פעיל') + '</span>' +
-        '<span class="mdt"><span>הצטרפות: <b>' + (c.consentTs ? new Date(c.consentTs).toLocaleDateString('he-IL') : '-') + '</b></span><span>עזיבה: <b>' + (off && c.mktOffDate ? new Date(c.mktOffDate).toLocaleDateString('he-IL') : (off ? '-' : '-')) + '</b></span></span></div></div>';
+        '<span class="mdt"><span>הצטרפות:</span><b class="mdd">' + (c.consentTs ? new Date(c.consentTs).toLocaleDateString('he-IL') : '-') + '</b><span>עזיבה:</span><b class="mdd">' + (off && c.mktOffDate ? new Date(c.mktOffDate).toLocaleDateString('he-IL') : '-') + '</b></span></div></div>';
     }).join('');
   }
   function tipsHtml() { return '<div class="tip"><div class="tiph">בשר טחון</div><p><span class="tips">צמצום פחת באפייה:</span> הפשרה איטית במקרר: להוציא את הנוזלים המיותרים כבר בשלב ההפשרה (למשל על רשת/מסננת מעל קערה) ולא בתוך המאפה עצמו.</p><p><span class="tips">סינון או ניצול הנוזלים:</span> אם מדובר במילוי לבצק/מאפה – כדאי לסנן היטב את הבשר המבושל/מאודה לפני המילוי כדי שהבצק לא יירטב ויתפרק. אם מדובר בתבנית קציצות או מאפה ביתי – הנוזלים והשומן שבתבנית הם לעיתים קרובות חלק מהטעם, ואפשר להשתמש בהם לרוטב או להשאיר אותם בתבנית אם זה מתאים למנה.</p><p><span class="tips">תכנון כמויות מראש:</span> אם את/ה צריך/ה 500 גרם בשר נטו למנה אחרי הפשרה ואפייה, כדאי לקחת בחשבון לפחות 700–800 גרם מהחבילה הקפואה כדי לא להיתקע עם כמות חסרה.</p></div><div class="tip"><div class="tiph">סוכר</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות ונמלים.</p></div><div class="tip"><div class="tiph">מלח</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות</p></div><div class="tip"><div class="tiph">תבלינים במשקל</div><p>שמור את התבלינים בקופסאות אטומות במקום קריר וחשוך (לא מעל הכיריים/תנור), והוצא לקו העבודה רק צנצנות קטנות לשימוש יומיומי.</p></div>'; }
