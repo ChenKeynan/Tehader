@@ -15,6 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Rubik:wght@500;700;800&family=Secular+One&family=Gveret+Levin&family=Amatic+SC:wght@700&family=Playpen+Sans+Hebrew:wght@400;700&display=swap" rel="stylesheet">
 <style>
+button[data-plus],button[data-minus]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
 :root {
   --bg: #fbf6ec; --card: #ffffff; --ink: #2b2a26; --muted: #7a7466; --line: #eadfca;
   --green: #2f7d4f; --green-ink: #ffffff; --orange: #e8892b; --orange-soft: #fdeed8; --red: #c0392b; --ok: #2f7d4f;
@@ -1261,6 +1263,7 @@ section.rcat .rc { text-align: right; }
   var flying = 0;
   function paintBadge() { var n = count(), b = $('#fbdg'); if (!b) return; b.hidden = n === 0; b.textContent = n; }
   function flyToCart(srcEl) {
+    if (window.holdRep) return;   // בלחיצה ממושכת לא מפעילים אנימציה בכל קפיצה
     var fc = $('#fcart');
     if (!fc || !srcEl || !srcEl.getBoundingClientRect || !fc.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('a11y-noanim')) return;
     var a = srcEl.getBoundingClientRect(), c = fc.getBoundingClientRect();
@@ -1290,7 +1293,7 @@ section.rcat .rc { text-align: right; }
   function change(id, opt, delta) {
     var k = cKey(id, opt);
     if (!cart[k]) cart[k] = { id: id, opt: opt, qty: 0 };
-    cart[k].qty = Math.max(0, Math.min(30, cart[k].qty + delta));
+    cart[k].qty = Math.max(0, Math.min(99, cart[k].qty + delta));
     if (!cart[k].qty) delete cart[k];
   }
 
@@ -2235,7 +2238,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v06.12-23:55 · thumbs34</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v07.12-19:10 · thumbs35</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2757,6 +2760,32 @@ section.rcat .rc { text-align: right; }
     if (e.target.closest('[data-plus]')) { var pb = e.target.closest('[data-plus]'); change(id, it.opts ? o : null, 1); flyToCart(pb); renderMenuKeep(); }
     else if (e.target.closest('[data-minus]')) { change(id, it.opts ? o : null, -1); renderMenuKeep(); }
   });
+
+  /* לחיצה ממושכת על + / −: בהתחלה איטי ואחר כך מאיץ (לחיצה קצרה נשארת שינוי של 1) */
+  (function () {
+    var tm = null, rep = false, sel = null, holdBtn = null;
+    function stop() { if (tm) { clearTimeout(tm); tm = null; } holdBtn = null; setTimeout(function () { window.holdRep = false; }, 0); }
+    function selFor(b) {
+      var sign = b.hasAttribute('data-plus') ? '[data-plus]' : '[data-minus]', o = b.hasAttribute('data-o') ? '[data-o="' + b.getAttribute('data-o') + '"]' : '', it = b.closest('.item'), row = b.closest('[data-k]');
+      if (row && row.closest('#clines')) return '#clines [data-k="' + row.dataset.k + '"] button' + sign;
+      if (it) return '.item[data-item="' + it.dataset.item + '"] button' + sign + o;
+      return null;
+    }
+    function tick(d) {
+      var el = sel && document.querySelector(sel); if (!el) { stop(); return; }
+      rep = true; window.holdRep = true; el.click();
+      tm = setTimeout(function () { tick(Math.max(45, d * .82)); }, d);
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.button) return; var b = e.target.closest && e.target.closest('button[data-plus],button[data-minus]'); if (!b) return;
+      sel = selFor(b); if (!sel) return; rep = false; holdBtn = b;
+      tm = setTimeout(function () { tick(320); }, 450);
+    });
+    ['pointerup', 'pointercancel', 'dragstart'].forEach(function (ev) { document.addEventListener(ev, function () { if (tm) stop(); }, true); });
+    document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('button[data-plus],button[data-minus]')) e.preventDefault(); });
+    // אחרי החזקה ממושכת – מבטלים את ה-click שנגרם בשחרור, כדי שלא יוסיף עוד אחד
+    document.addEventListener('click', function (e) { if (rep && !window.holdRep && e.isTrusted && e.target.closest && e.target.closest('button[data-plus],button[data-minus]')) { rep = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
   $('#cartBtn').onclick = openCheckout;
   $('#fcart').onclick = openCheckout;
   window.addEventListener('scroll', spy, { passive: true });
