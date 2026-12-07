@@ -2108,7 +2108,7 @@ section.rcat .rc { text-align: right; }
   function cGauge(k, v, rev) {
     var t = cTh(k), hi = Number(t[0]) || 1, lo = Math.min(Number(t[1]) || 0, hi), pos = null, pc = rev > 0 ? v / rev * 100 : null;
     if (pc !== null) { pos = pc < lo ? Math.max(0, pc / (lo || 1)) / 3 : pc < hi ? 1 / 3 + (pc - lo) / ((hi - lo) || 1) / 3 : 2 / 3 + Math.min((pc - hi) / hi, 1) / 3; pos = Math.max(0, Math.min(1, pos)) * 100; }
-    return '<span class="gg" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור') + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:' + pos.toFixed(1) + '%"></i><i class="ggd" style="right:' + pos.toFixed(1) + '%"></i>') + '</span><span class="ggl"><em style="color:#1e8a3c">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#c62d1f">גרוע</em></span></span>';
+    return '<span class="gg" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור') + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i><i class="ggd" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i>') + '</span><span class="ggl"><em style="color:#1e8a3c">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#c62d1f">גרוע</em></span></span>';
   }
   function cMissTxt(r) { var k = Object.keys(r.miss); return k.length ? '<p class="meta" style="color:#a33">עלות הרכיבים לא כוללת מנות ללא הרכב: ' + k.map(esc).join(', ') + '</p>' : ''; }
   function cRowsEd(key, title, month) {
@@ -2240,7 +2240,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v07.12-19:25 · thumbs36</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v07.12-19:55 · thumbs38</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
