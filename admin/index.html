@@ -613,8 +613,8 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cpf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .cpf select.cpin, .cdl select.cpin:not(.cdp), .cprow select.cpin { width: 70px; flex: none; padding: 0 4px; }
 .cdl select.cpin:not(.cdp) { width: 48px; min-width: 0; max-width: 48px; padding: 0 2px 0 12px; font-size: .85rem; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23666'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 3px center; }
-.cdl .cpw { width: 48px !important; }
-.cdl .cpw .cpin { padding: 0 4px; text-align: center; }
+.cdl .cpw { width: 44px !important; }   /* תיבת הכמות: מקום ל-12.5 (4 תווים); השאר לתיבת בחר רכיב */
+.cdl .cpw .cpin { padding: 0 2px; text-align: center; }
 .cpw { position: relative; display: inline-block; flex: none; }
 .cpw .cpin { width: 100%; }
 .cpw i { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); pointer-events: none; font-size: .85rem; }
@@ -627,6 +627,11 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cport .chip { flex: 1; padding: 6px 4px; }
 .cdbox { padding: 10px 6px; }
 .cdl { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .9rem; }
+/* תווית BOM בתוך המסגרת, בצד תיבת בחר רכיב: המקום שלה שמור מראש בכל השורות (גם כשאין BOM) כך שכל התיבות באותו רוחב. מספר השורה תלוי בשוליים הימניים */
+.cdl { position: relative; margin-bottom: 10px; }
+.cdl .bomslot { flex: none; width: 13px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.cdl .cdn { position: absolute; z-index: 3; top: 9px; right: -22px; box-sizing: border-box; min-width: 14px; height: 14px; padding: 0 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #efe0bd; border: 1px solid #c9a15a; color: #4a3519; font-size: .55rem; font-weight: 800; line-height: 1; }
+.cdl .bomtag { box-sizing: border-box; width: 13px; height: 24px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ff5a14; border-radius: 4px; background: linear-gradient(180deg, #0f2f7a, #1f4ea8); color: #fff; font: 800 .52rem/1 Arial, sans-serif; letter-spacing: 0; writing-mode: vertical-rl; transform: rotate(180deg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cdl .cdpw { position: relative; flex: 1 1 0; min-width: 0; }   /* כל תיבות שם הרכיב באותו רוחב: מה שנשאר בשורה */
 .cdl .cdp { width: 100%; padding: 0 8px 0 28px; text-overflow: clip; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23444' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 7px center; }
 .cdl .cmore { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; display: none; pointer-events: none; }
@@ -2059,9 +2064,8 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     h += '<div class="rc cdbox">' + (d.lines || []).map(function (l, i) {
       var size = mode === 'g' ? cPort : 0, p = cLineProd(l, size), isBox = cIsBox(l, size), lid = p ? p.id : (l.p || ''), f = p ? cFam(p.unit, p) : null, keys = p ? Object.keys(f) : C_LINE_UNITS, u = keys.indexOf(l.u) >= 0 ? l.u : keys[0];
       var nl = Math.max(4, String(p ? p.name : '').length);   // רוחב השם שנבחר: אם הכל נכנס בשורה אחת הוא נשאר בה, אחרת הפקדים יורדים לשורה חדשה
-      return '<div class="cdl"><span class="cdpw"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + lid + '"', 'value="' + lid + '" selected') + '</select><i class="cmore" aria-hidden="true">◀</i></span><span class="cdr">' +
+      return '<div class="cdl"><span class="cdn" aria-label="רכיב ' + (i + 1) + '">' + (i + 1) + '</span><span class="bomslot">' + bomTag(p ? p.name : '') + '</span><span class="cdpw"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + lid + '"', 'value="' + lid + '" selected') + '</select><i class="cmore" aria-hidden="true">◀</i></span><span class="cdr">' +
         cField('data-dl="' + i + '" data-f="q" aria-label="כמות"', cRnd((Number(l.q) || 0) * (isBox ? 1 : sc)), '', '', 58) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידת מידה"', keys, u) +
-        '<button type="button" class="uinfo" data-uinfo="' + i + '" aria-label="מידע על יחידות מידה" aria-expanded="' + (cUinfo === i) + '">i</button>' +
         '<span class="cdc">' + money2(cLineCostP(l, size)) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
     }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
     var hasBox = function (size) { return size && (d.lines || []).some(function (l) { return cIsBox(l, size); }); };
@@ -2099,7 +2103,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         if (ing === null) { out += '<tr><th scope="row">' + lbl + '</th><td colspan="4" class="gmno">אין הרכב מנה</td></tr>'; return; }
         var cost = ing + pk, pr = sale - cost, pc = sale ? Math.round(pr / sale * 100) : 0, cl = pr < 0 ? 'neg' : 'pos';
         if (sale && (!worst || pr / sale * 100 < worst.p)) worst = { p: pr / sale * 100, l: o ? o.n : null };
-        out += '<tr><th scope="row">' + lbl + '</th><td class="cdv">' + sale + ' ₪</td><td class="cdv">' + money2(cost) + ' ₪</td><td class="cdv ' + cl + '">' + money2(pr) + ' ₪</td><td class="cdv ' + cl + '">' + pc + '%</td></tr>';
+        out += '<tr><th scope="row">' + lbl + '</th><td class="cdv">' + sale + ' ₪</td><td class="cdv" dir="ltr">' + money2(cost) + ' ₪</td><td class="cdv ' + cl + '" dir="ltr">' + money2(pr) + ' ₪</td><td class="cdv ' + cl + '" dir="ltr">' + pc + '%</td></tr>';
       });
       h += '<div class="rc"><div class="tiph">' + esc(it.name) + '</div><table class="cdt cgm"><thead><tr class="cdh"><th scope="row">גודל</th><th scope="col">מחיר מכירה</th><th scope="col">עלות</th><th scope="col">רווח בש"ח</th><th scope="col">רווח ב-%</th></tr></thead><tbody>' + out + '</tbody></table>' + (worst ? '<div class="gmg"><span class="gmgl">' + (worst.l ? 'לפי הגודל ' + esc(worst.l) : 'לפי היחידה') + '</span>' + cGauge('gross', worst.p, 100, true) + '</div>' : '') + '</div>';
     });
@@ -2128,6 +2132,11 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   }
   function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
   // סרגל צבעים: ירוק (טוב) ← כתום (בינוני) ← אדום (גרוע). הספים נלקחים מ-cTh ואפשר לשנות אותם בבדיקת הרווחיות
+  // רכיבים שיש להם BOM: מופיעה לידם תווית BOM שמעבירה ללשונית BOM במזווה
+  var BOM_NAMES = ["ביצה", "שום", "קרח", "פטרוזיליה", "כוסברה", "שמיר", "פלפל שחור", "כמון", "כורכום", "בהרט", "מלח", "פפריקה אדומה", "סוכר", "אריסה", "שמן קנולה", "חומץ", "צ'ילי", "מלח גס", "טימין טרי", "סויה", "סילאן", "שמן שומשום", "פלפל שחור גרוס", "חרדל", "שמן זית"];
+  function bomNorm(s) { return String(s || '').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim(); }
+  var BOM_SET = {}; BOM_NAMES.forEach(function (n) { BOM_SET[bomNorm(n)] = 1; });
+  function bomTag(name) { return BOM_SET[bomNorm(name)] ? '<button type="button" class="bomtag" data-gobom="1" title="מעבר ללשונית BOM" aria-label="BOM – מעבר ללשונית BOM במזווה">BOM</button>' : ''; }
   function cGauge(k, v, rev, mini) {
     // 5 רמות: קטסטרופה · גרוע · בינוני · טוב · מצוין (ספים בעמודת הרווח התפעולי / הנקי של טבלת הדירוג)
     var T = (k === 'net' ? [0, 5, 10, 15] : k === 'gross' ? [40, 50, 60, 70] : [0, 10, 20, 30]), pos = null, pc = rev > 0 ? v / rev * 100 : null, lv = 0;
@@ -2138,7 +2147,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       pos = Math.max(0, Math.min(1, pos)) * 100;
     }
     var NM = ['קטסטרופה', 'גרוע', 'בינוני', 'טוב', 'מצוין'];
-    return '<span class="gg' + (mini ? ' mini' : '') + '" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור – ' + NM[lv]) + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i><i class="ggd" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i>') + '</span><span class="ggl"><em style="color:#12702f">מצוין</em><em style="color:#4f9a34">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#d4491a">גרוע</em><em style="color:#8f1d14">קטסטרופה</em></span></span>';
+    return '<span class="gg' + (mini ? ' mini' : '') + '" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור – ' + NM[lv]) + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:clamp(6px, ' + (100 - pos).toFixed(1) + '%, calc(100% - 6px))"></i><i class="ggd" style="right:clamp(6px, ' + (100 - pos).toFixed(1) + '%, calc(100% - 6px))"></i>') + '</span><span class="ggl"><em style="color:#12702f">מצוין</em><em style="color:#4f9a34">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#d4491a">גרוע</em><em style="color:#8f1d14">קטסטרופה</em></span></span>';
   }
   // טבלת דירוג רווחיות (הערכה לעסק ביתי בתחילת הדרך). hl: 0=גולמי 1=תפעולי 2=נקי – העמודה המודגשת
   function cLevelsTbl(hl) {
@@ -2284,7 +2293,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v08.12-04:00 · thumbs43</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-01:40 · thumbs53</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2680,6 +2689,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var dz = e.target.closest('[data-delord]'); if (dz) { if (!confirm('למחוק את ההזמנה הזו לצמיתות?')) return; store.deleteOrder(dz.dataset.delord).then(function () { if (store.mode === 'local') { store.watchOrders(function (o) { orders = o; paint(); }); } }).catch(function () { alert('המחיקה נכשלה'); }); return; }
       var d = e.target.closest('[data-del]'); if (d) { store.deleteCoupon(d.dataset.del).then(function () { if (store.mode === 'local') { store.watchCoupons(function (c) { coupons = c; paint(); }); } }); return; }
       var rcb = e.target.closest('[data-rcat]'); if (rcb) { rcActive = rcb.dataset.rcat; rcLock = Date.now() + 900; rcMark(); var sx = $('#rcat-' + rcActive); if (sx) sx.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      var gb = e.target.closest('[data-gobom]'); if (gb) { tab = 'bom'; paint(); try { window.scrollTo({ top: 0 }); } catch (x) { } return; }
       var bd = e.target.closest('[data-bomdel]'); if (bd) { if (!confirm('למחוק את השורה?')) return; BOM.splice(Number(bd.dataset.bomdel), 1); bomSave(); paint(); return; }
       if (e.target.id === 'bomadd') {
         var bn = $('#bomname').value.trim(), br = Number($('#bomraw').value), bp = $('#bomprod').value.trim();
