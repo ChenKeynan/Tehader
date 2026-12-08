@@ -653,7 +653,7 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
 .stm .stmr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .stm .stmr:first-of-type { border-top: 0; }
-.gg { flex: 1 1 auto; min-width: 96px; max-width: 190px; align-self: center; margin: 0 4px; }
+.gg { flex: 1 1 auto; min-width: 96px; max-width: 190px; align-self: flex-start; margin: -3px 4px 0; }   /* המשולש העליון בדיוק 3px מתחת לקו המפריד (6px padding של השורה - 3px) */
 .gg .ggb { position: relative; display: block; height: 15px; margin: 7px 0; border-radius: 8px; background: linear-gradient(to left, #1e8a3c 0%, #1e8a3c 12%, #f2a31b 50%, #c62d1f 88%, #c62d1f 100%); }
 .gg .ggu, .gg .ggd { position: absolute; width: 0; height: 0; transform: translateX(50%); border-left: 6px solid transparent; border-right: 6px solid transparent; }
 .gg .ggu { top: -7px; border-top: 7px solid #000; }
@@ -2243,7 +2243,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v07.12-19:55 · thumbs38</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v08.12-03:00 · thumbs40</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
