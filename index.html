@@ -666,6 +666,14 @@ nav.rcnav .row { padding-bottom: 10px; }
 .lvt tbody td:last-child { border-radius: 10px 0 0 10px; border-left: 1px solid #ead9b3; }
 .lvt tbody td.hl { background: #fff1c9; font-weight: 800; }
 .gg .ggu, .gg .ggd { position: absolute; width: 0; height: 0; transform: translateX(50%); border-left: 6px solid transparent; border-right: 6px solid transparent; }
+.gmg { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.gmg .gmgl { flex: none; font-size: .72rem; font-weight: 700; color: var(--muted, #6b5a3a); white-space: nowrap; }
+.gg.mini { flex: 1 1 auto; max-width: none; margin: 0; align-self: center; }
+.gg.mini .ggb { height: 7px; margin: 5px 0; border-radius: 4px; }
+.gg.mini .ggu, .gg.mini .ggd { border-left-width: 4px; border-right-width: 4px; }
+.gg.mini .ggu { top: -5px; border-top: 5px solid #000; }
+.gg.mini .ggd { bottom: -5px; border-bottom: 5px solid #000; }
+.gg.mini .ggl { font-size: .5rem; }
 .gg .ggu { top: -7px; border-top: 7px solid #000; }
 .gg .ggd { bottom: -7px; border-bottom: 7px solid #000; }
 .gg .ggl { display: flex; justify-content: space-between; font-size: .56rem; font-weight: 800; line-height: 1.1; }
@@ -2082,13 +2090,15 @@ section.rcat .rc { text-align: right; }
     h += '<p class="meta" style="margin:6px 0 10px">הרווח מחושב לפני שקית ומיתוג (הם להזמנה, לא למנה). הם נכללים בלשוניות התפעולי והנקי.</p>';
     cAllItems().forEach(function (x) {
       var it = x.it, mode = cMode(it), rows = mode === 'g' ? it.opts : [null], out = '';
+      var worst = null;
       rows.forEach(function (o) {
         var sale = it.price + (o ? o.d || 0 : 0), ing = cIngr(it, o), pk = o ? cPack(o.n) : 0, lbl = o ? esc(o.n) : 'ליחידה';
         if (ing === null) { out += '<tr><th scope="row">' + lbl + '</th><td colspan="4" class="gmno">אין הרכב מנה</td></tr>'; return; }
         var cost = ing + pk, pr = sale - cost, pc = sale ? Math.round(pr / sale * 100) : 0, cl = pr < 0 ? 'neg' : 'pos';
+        if (sale && (!worst || pr / sale * 100 < worst.p)) worst = { p: pr / sale * 100, l: o ? o.n : null };
         out += '<tr><th scope="row">' + lbl + '</th><td class="cdv">' + sale + ' ₪</td><td class="cdv">' + money2(cost) + ' ₪</td><td class="cdv ' + cl + '">' + money2(pr) + ' ₪</td><td class="cdv ' + cl + '">' + pc + '%</td></tr>';
       });
-      h += '<div class="rc"><div class="tiph">' + esc(it.name) + '</div><table class="cdt cgm"><thead><tr class="cdh"><th scope="row">גודל</th><th scope="col">מחיר מכירה</th><th scope="col">עלות</th><th scope="col">רווח בש"ח</th><th scope="col">רווח ב-%</th></tr></thead><tbody>' + out + '</tbody></table></div>';
+      h += '<div class="rc"><div class="tiph">' + esc(it.name) + '</div><table class="cdt cgm"><thead><tr class="cdh"><th scope="row">גודל</th><th scope="col">מחיר מכירה</th><th scope="col">עלות</th><th scope="col">רווח בש"ח</th><th scope="col">רווח ב-%</th></tr></thead><tbody>' + out + '</tbody></table>' + (worst ? '<div class="gmg"><span class="gmgl">' + (worst.l ? 'לפי הגודל ' + esc(worst.l) : 'לפי היחידה') + '</span>' + cGauge('gross', worst.p, 100, true) + '</div>' : '') + '</div>';
     });
     return h + cLevelsTbl(1) + '</section>';
   }
@@ -2115,9 +2125,9 @@ section.rcat .rc { text-align: right; }
   }
   function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
   // סרגל צבעים: ירוק (טוב) ← כתום (בינוני) ← אדום (גרוע). הספים נלקחים מ-cTh ואפשר לשנות אותם בבדיקת הרווחיות
-  function cGauge(k, v, rev) {
+  function cGauge(k, v, rev, mini) {
     // 5 רמות: קטסטרופה · גרוע · בינוני · טוב · מצוין (ספים בעמודת הרווח התפעולי / הנקי של טבלת הדירוג)
-    var T = (k === 'net' ? [0, 5, 10, 15] : [0, 10, 20, 30]), pos = null, pc = rev > 0 ? v / rev * 100 : null, lv = 0;
+    var T = (k === 'net' ? [0, 5, 10, 15] : k === 'gross' ? [40, 50, 60, 70] : [0, 10, 20, 30]), pos = null, pc = rev > 0 ? v / rev * 100 : null, lv = 0;
     if (pc !== null) {
       if (pc < T[0]) { lv = 0; pos = (1 - Math.min(1, (T[0] - pc) / (T[1] || 1))) / 5; }
       else if (pc >= T[3]) { lv = 4; pos = (4 + Math.min(1, (pc - T[3]) / (T[3] - T[2] || 1))) / 5; }
@@ -2125,7 +2135,7 @@ section.rcat .rc { text-align: right; }
       pos = Math.max(0, Math.min(1, pos)) * 100;
     }
     var NM = ['קטסטרופה', 'גרוע', 'בינוני', 'טוב', 'מצוין'];
-    return '<span class="gg" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור – ' + NM[lv]) + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i><i class="ggd" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i>') + '</span><span class="ggl"><em style="color:#12702f">מצוין</em><em style="color:#4f9a34">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#d4491a">גרוע</em><em style="color:#8f1d14">קטסטרופה</em></span></span>';
+    return '<span class="gg' + (mini ? ' mini' : '') + '" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור – ' + NM[lv]) + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i><i class="ggd" style="right:calc(6px + (100% - 12px) * ' + ((100 - pos) / 100).toFixed(3) + ')"></i>') + '</span><span class="ggl"><em style="color:#12702f">מצוין</em><em style="color:#4f9a34">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#d4491a">גרוע</em><em style="color:#8f1d14">קטסטרופה</em></span></span>';
   }
   // טבלת דירוג רווחיות (הערכה לעסק ביתי בתחילת הדרך). hl: 0=גולמי 1=תפעולי 2=נקי – העמודה המודגשת
   function cLevelsTbl(hl) {
@@ -2271,7 +2281,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v08.12-03:40 · thumbs42</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v08.12-04:00 · thumbs43</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
