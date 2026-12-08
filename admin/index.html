@@ -729,8 +729,9 @@ section.rcat .rc { text-align: right; }
 
 .pr { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 10px; background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 75%, transparent); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; text-align: right; }
 .pr .pi { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: var(--orange-soft); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-.pr img.pi { background: var(--bg); border: 1px solid #eadfc8; mix-blend-mode: multiply; }
-.cpr img.pi { background: var(--bg); mix-blend-mode: multiply; }
+.pr .pi, .cpr .pi { box-sizing: border-box; border: 1px solid var(--line); }
+.pr img.pi { background: var(--card); mix-blend-mode: multiply; }
+.cpr img.pi { background: var(--card); mix-blend-mode: multiply; }
 .pr .pn { flex: 1; min-width: 0; font-weight: 800; overflow-wrap: anywhere; }
 .pr .pmain { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .pr .ptop { display: flex; align-items: center; gap: 8px; }
@@ -2300,7 +2301,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-02:25 · thumbs56</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-02:50 · thumbs58</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
