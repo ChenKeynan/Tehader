@@ -631,7 +631,7 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cdl { position: relative; margin-bottom: 10px; }
 .cdl .bomslot { flex: none; width: 13px; height: 32px; display: flex; align-items: center; justify-content: center; }
 .cdl .cdn { position: absolute; z-index: 3; top: 9px; right: -22px; box-sizing: border-box; min-width: 14px; height: 14px; padding: 0 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #efe0bd; border: 1px solid #c9a15a; color: #4a3519; font-size: .55rem; font-weight: 800; line-height: 1; }
-.cdl .bomtag { box-sizing: border-box; width: 13px; height: 24px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ff5a14; border-radius: 4px; background: linear-gradient(180deg, #0f2f7a, #1f4ea8); color: #fff; font: 800 .52rem/1 Arial, sans-serif; letter-spacing: 0; writing-mode: vertical-rl; transform: rotate(180deg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cdl .bomtag { box-sizing: border-box; width: 13px; height: 32px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #f59a1b; border-radius: 4px; background: linear-gradient(180deg, #0f2f7a, #1f4ea8); color: #fff; font: 800 .52rem/1 Arial, sans-serif; letter-spacing: 0; writing-mode: vertical-rl; transform: rotate(180deg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cdl .cdpw { position: relative; flex: 1 1 0; min-width: 0; }   /* כל תיבות שם הרכיב באותו רוחב: מה שנשאר בשורה */
 .cdl .cdp { width: 100%; padding: 0 8px 0 28px; text-overflow: clip; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23444' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 7px center; }
 .cdl .cmore { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .55rem; line-height: 1; color: #000; display: none; pointer-events: none; }
@@ -1090,7 +1090,7 @@ section.rcat .rc { text-align: right; }
         var hasOpts = !!it.opts, o = selOpt[it.id] == null ? 0 : selOpt[it.id], open = hasOpts && (openOpt[it.id] || selOpt[it.id] != null);
         var key = cKey(it.id, hasOpts ? o : null), q = cart[key] ? cart[key].qty : 0;
         var price = it.price + (hasOpts ? it.opts[o].d : 0), grams = hasOpts ? it.opts[o].g : it.g;
-        h += '<div class="item' + (open ? ' open' : '') + '" data-item="' + it.id + '"><div class="pic' + (it.img ? '' : ' phpic') + '">' + (it.img ? '<img src="' + esc(it.img) + '"' + (it.alt ? ' data-alt="' + esc(it.alt) + '"' : '') + ' alt="' + esc(it.name) + '" loading="lazy">' : '<img class="ph" src="' + PH_IMG + '" alt="" loading="lazy">') + '</div><div class="info"><h3>' + esc(it.name) + '</h3>' + (it.desc ? '<div class="desc">' + esc(it.desc) + '</div>' : '');
+        h += '<div class="item' + (open ? ' open' : '') + '" data-item="' + it.id + '"><div class="pic' + (it.img ? '' : ' phpic') + '">' + (it.img ? '<img src="' + esc(it.img) + '"' + (it.alt ? ' data-alt="' + esc(it.alt) + '"' : '') + ' alt="' + esc(it.name) + '" loading="lazy">' : '<img class="ph" src="' + PH_IMG + '" alt="" loading="lazy">') + '</div><div class="info"><h3>' + esc(it.name) + '</h3>' + (it.desc ? '<div class="desc">' + esc(it.desc) + '</div>' : '') + unitNote(it);
         var sizeTxt = hasOpts ? it.opts.map(function (op) { return op.g; }).filter(Boolean).join(' / ') : (it.g || '');
         if (sizeTxt) h += '<div class="per">' + sizeTxt + ' גרם</div>';
         if (open) h += '<div class="opts" role="group" aria-label="אפשרויות">' + it.opts.map(function (op, i) { var oi = optPic(it, op); if (oi) { var op100 = ((it.price + op.d) / oi.g * 100).toFixed(1); var oq = cart[cKey(it.id, i)] ? cart[cKey(it.id, i)].qty : 0, octl = '<div class="stepper mini"><button data-minus data-o="' + i + '" aria-label="הפחת">−</button><span>' + oq + '</span><button data-plus data-o="' + i + '" aria-label="הוסף">+</button></div>'; return '<div class="optcell"><div class="opt optpic' + (zoomOpt[it.id] === i ? ' zoomed' : '') + '" role="button" tabindex="0" data-opt="' + i + '" aria-pressed="' + (i === o) + '" aria-label="' + esc(op.n) + '"><img src="' + oi.src + '" alt=""><small>כ-' + oi.g + ' גר\'</small><small class="optprice">' + money(it.price + op.d) + '</small><small class="p100">(' + op100 + ' ש"ח ל-100 גר\')</small></div><div class="ocart">' + octl + '</div></div>'; } return '<button class="opt" data-opt="' + i + '" aria-pressed="' + (i === o) + '">' + esc(op.n) + (op.d ? ' (+₪' + op.d + ')' : '') + '</button>'; }).join('') + '</div>';
@@ -2130,6 +2130,12 @@ section.rcat .rc { text-align: right; }
   function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
   // סרגל צבעים: ירוק (טוב) ← כתום (בינוני) ← אדום (גרוע). הספים נלקחים מ-cTh ואפשר לשנות אותם בבדיקת הרווחיות
   // רכיבים שיש להם BOM: מופיעה לידם תווית BOM שמעבירה ללשונית BOM במזווה
+  var UNIT_NOTES = [[/שניצל/, "כ-180 גר' ליחידה"], [/דג מושט/, "כ-350 גר' ליחידה"], [/צלי כתף/, "כ-300 גר' ליחידה"], [/עוף בתנור|שוקיים/, "כ-165 גר' ליחידה"]];
+  function unitNote(it) {
+    var n = String(it.name || '');
+    for (var i = 0; i < UNIT_NOTES.length; i++) if (UNIT_NOTES[i][0].test(n)) return '<div class="desc">(' + UNIT_NOTES[i][1] + ')</div>';
+    return '';
+  }
   var BOM_NAMES = ["ביצה", "שום", "קרח", "פטרוזיליה", "כוסברה", "שמיר", "פלפל שחור", "כמון", "כורכום", "בהרט", "מלח", "פפריקה אדומה", "סוכר", "אריסה", "שמן קנולה", "חומץ", "צ'ילי", "מלח גס", "טימין טרי", "סויה", "סילאן", "שמן שומשום", "פלפל שחור גרוס", "חרדל", "שמן זית"];
   function bomNorm(s) { return String(s || '').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim(); }
   var BOM_SET = {}; BOM_NAMES.forEach(function (n) { BOM_SET[bomNorm(n)] = 1; });
@@ -2290,7 +2296,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-01:40 · thumbs53</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-02:12 · thumbs55</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
