@@ -730,8 +730,7 @@ section.rcat .rc { text-align: right; }
 .pr { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 10px; background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 75%, transparent); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; text-align: right; }
 .pr .pi { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: var(--orange-soft); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
 .pr .pi, .cpr .pi { box-sizing: border-box; border: 1px solid var(--line); }
-.pr img.pi { background: var(--card); mix-blend-mode: multiply; }
-.cpr img.pi { background: var(--card); mix-blend-mode: multiply; }
+.pr img.pi, .cpr img.pi { background: var(--card); }
 .pr .pn { flex: 1; min-width: 0; font-weight: 800; overflow-wrap: anywhere; }
 .pr .pmain { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .pr .ptop { display: flex; align-items: center; gap: 8px; }
@@ -2135,6 +2134,18 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
   // סרגל צבעים: ירוק (טוב) ← כתום (בינוני) ← אדום (גרוע). הספים נלקחים מ-cTh ואפשר לשנות אותם בבדיקת הרווחיות
   // רכיבים שיש להם BOM: מופיעה לידם תווית BOM שמעבירה ללשונית BOM במזווה
+  document.addEventListener('load', function (e) {
+    var im = e.target;
+    if (!im || im.tagName !== 'IMG' || !im.classList.contains('pi')) return;
+    try {
+      var w = im.naturalWidth, h = im.naturalHeight; if (!w || !h) return;
+      var cv = document.createElement('canvas'); cv.width = 8; cv.height = 8;
+      var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, w, h, 0, 0, 8, 8);
+      var d = cx.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, n = 0, k, pts = [0, 7, 56, 63];
+      for (k = 0; k < pts.length; k++) { var o = pts[k] * 4; if (d[o + 3] > 200) { r += d[o]; g += d[o + 1]; b += d[o + 2]; n++; } }
+      if (n) im.style.background = 'rgb(' + Math.round(r / n) + ',' + Math.round(g / n) + ',' + Math.round(b / n) + ')';
+    } catch (err) {}
+  }, true);
   var UNIT_NOTES = [[/שניצל/, "כ-180 גר' ליחידה"], [/דג מושט/, "כ-350 גר' ליחידה"], [/צלי כתף/, "כ-300 גר' ליחידה"], [/עוף בתנור|שוקיים/, "כ-165 גר' ליחידה"]];
   function unitNote(it) {
     var n = String(it.name || '');
@@ -2301,7 +2312,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-02:50 · thumbs58</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-03:05 · thumbs59</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
