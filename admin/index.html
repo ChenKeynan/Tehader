@@ -629,6 +629,8 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cdl { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .9rem; }
 /* תווית BOM בתוך המסגרת, בצד תיבת בחר רכיב: המקום שלה שמור מראש בכל השורות (גם כשאין BOM) כך שכל התיבות באותו רוחב. מספר השורה תלוי בשוליים הימניים */
 .cdl { position: relative; margin-bottom: 10px; }
+.cdl .cdnote { display: block; width: calc(100% - 18px); margin: 1px 18px 0 0; box-sizing: border-box; padding: 2px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--muted); font: inherit; font-size: .9rem; line-height: 1.3; }
+.cdl .cdnote:focus { outline: 0; border-bottom-color: var(--gold, #b3862f); color: var(--ink); }
 .cdl .bomslot { flex: none; width: 13px; height: 32px; display: flex; align-items: center; justify-content: center; }
 .cdl .cdn { position: absolute; z-index: 3; top: 9px; right: -22px; box-sizing: border-box; min-width: 14px; height: 14px; padding: 0 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #efe0bd; border: 1px solid #c9a15a; color: #4a3519; font-size: .55rem; font-weight: 800; line-height: 1; }
 .cdl .bomtag { box-sizing: border-box; width: 13px; height: 32px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #f59a1b; border-radius: 4px; background: linear-gradient(180deg, #0f2f7a, #1f4ea8); color: #fff; font: 800 .52rem/1 Arial, sans-serif; letter-spacing: 0; writing-mode: vertical-rl; transform: rotate(180deg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2075,7 +2077,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var nl = Math.max(4, String(p ? p.name : '').length);   // רוחב השם שנבחר: אם הכל נכנס בשורה אחת הוא נשאר בה, אחרת הפקדים יורדים לשורה חדשה
       return '<div class="cdl"><span class="cdn" aria-label="רכיב ' + (i + 1) + '">' + (i + 1) + '</span><span class="bomslot">' + bomTag(p ? p.name : '') + '</span><span class="cdpw"><select class="cpin cdp" data-dl="' + i + '" data-f="p" aria-label="רכיב">' + opts.replace('value="' + lid + '"', 'value="' + lid + '" selected') + '</select><i class="cmore" aria-hidden="true">◀</i></span><span class="cdr">' +
         cField('data-dl="' + i + '" data-f="q" aria-label="כמות"', cRnd((Number(l.q) || 0) * (isBox ? 1 : sc)), '', '', 58) + cSel('data-dl="' + i + '" data-f="u" aria-label="יחידת מידה"', keys, u) +
-        '<span class="cdc">' + money2(cLineCostP(l, size)) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '</div>';
+        '<span class="cdc">' + money2(cLineCostP(l, size)) + ' ₪</span><button type="button" class="pdel" data-dldel="' + i + '" aria-label="מחק רכיב">✕</button></span>' + (cUinfo === i ? C_UINFO : '') + '<input type="text" class="cdnote" data-dl="' + i + '" data-f="note" maxlength="80" placeholder="הערה…" aria-label="הערה לרכיב" value="' + esc(l.note || '') + '"></div>';
     }).join('') + '<button type="button" class="btn alt" id="dlnew" style="margin-top:6px">➕ רכיב</button></div>';
     var hasBox = function (size) { return size && (d.lines || []).some(function (l) { return cIsBox(l, size); }); };
     // סימון בגבול כתום עבה: סלטים 250+500, תוספות 500+1000 (בלי קו ביניהן), עיקריות/חלות העלות הבודדת
@@ -2320,7 +2322,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-07:00 · thumbs61</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-07:30 · thumbs63</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2658,6 +2660,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       if (t.id === 'cdsel') { cDish = t.value; paint(); return true; }
       if (d.dl != null) {
         l = cD(cDish).lines[Number(d.dl)]; if (!l) return true; f = d.f;
+        if (f === 'note') { l.note = String(t.value).trim().slice(0, 80); costsSave(); return true; }
         if (f === 'q') { var itd = findItem(cDish); l.q = Math.max(0, Number(t.value) || 0) / (itd && !cIsBox(l, cMode(itd) === 'g' ? cPort : 0) ? cScale(itd) : 1); } else { l[f] = t.value; if (f === 'p') { var pp = cProd(t.value); l.u = pp && cIsCnt(pp.unit) ? pp.unit : 'גרם'; } }
         costsSave(); paint(); return true;
       }
