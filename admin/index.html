@@ -215,6 +215,12 @@ footer a { color: inherit; }
 .tblwrap { overflow-x: auto; }
 .tbl.cpt th, .tbl.cpt td { padding: 8px 4px; font-size: .82rem; }
 .tbl .nw { white-space: nowrap; direction: ltr; text-align: right; }
+.bomr { padding: 3px 12px !important; margin: 0 0 6px !important; line-height: 1.3; }
+.bomf { padding: 8px 12px !important; }
+.bomf .bomrow { display: flex; gap: 8px; margin: 0 0 6px; align-items: flex-end; }
+.bomf .field { margin: 0; min-width: 0; }
+.bomf .field span { font-size: .8rem; line-height: 1.2; }
+.bomf input, .bomf select { box-sizing: border-box; width: 100%; height: auto; min-height: 0; padding: 2px 8px; font-size: .9rem; line-height: 1.3; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: up .25s ease; } @keyframes up { from { transform: translateY(40px); opacity: .4; } } }
@@ -1824,11 +1830,11 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     return '<div class="rc"><label class="field"><span>שם המוצר</span><input id="pnname" type="text" maxlength="60"></label><div class="grid2 pg3"><label class="field"><span>מלאי מינימום</span><input id="pnmin" type="number" min="0" step="any" inputmode="decimal" value="1"></label><label class="field"><span>יחידת מידה</span>' + pnUnitSel('יחידה', 'id="pnunit"') + '</label><div class="field"><span>מלאי קיים</span><span class="stepper"><button type="button" data-fstep="-1" aria-label="הפחת">−</button><input id="pnstock" type="number" min="0" step="any" inputmode="decimal" value="0" aria-label="מלאי קיים"><button type="button" data-fstep="1" aria-label="הוסף">+</button></span></div></div><label class="field"><span>תמונה (אופציונלי)</span><input id="pnfile" type="file" accept="image/*"></label><input type="hidden" id="pncat" value="' + c + '"><button class="btn" id="pnsave">הוסף</button> <button class="btn ghost" id="pncancel">ביטול</button><div class="msg err" id="pnerr"></div></div>';
   }
   // ---- BOM: כמה חומר גלם נדרש לכל מוצר מוכן. משותף לבעלים (settings/bom). ----
-  var BOM_PRODS = ['יחידה', "קופסא לסלט 250 גר'", "קופסא לסלט 500 גר'", "קופסא לתוספות 500 גר'", "קופסא לתוספות 1000 גר'"];
+  var BOM_PRODS = ['יחידה', "קופסא לסלט 250 גר'", "קופסא לסלט 500 גר'", "קופסא לתוספות 500 גר'", "קופסא לתוספות 1000 גר'", "גר'", 'מ"ל'];
   (function () {   // כפיות וכפות: 1/8, 1/4, 1/2, 3/4, כפית, ואז בקפיצות של רבע עד 4
-    var FR = ['', ' 1/4', ' 1/2', ' 3/4'];
+    var FR = ['', ' \u00BC', ' \u00BD', ' \u00BE'];
     [['כפית', 'כפיות'], ['כף', 'כפות']].forEach(function (u) {
-      BOM_PRODS.push('1/8 ' + u[0], '1/4 ' + u[0], '1/2 ' + u[0], '3/4 ' + u[0], u[0]);
+      BOM_PRODS.push('\u215B ' + u[0], '\u00BC ' + u[0], '\u00BD ' + u[0], '\u00BE ' + u[0], u[0]);
       for (var q = 1.25; q <= 4; q += 0.25) { var w = Math.floor(q), fr = FR[Math.round((q - w) * 4)]; BOM_PRODS.push(w + fr + ' ' + (q > 1 ? u[1] : u[0])); }
     });
   })();
@@ -1836,11 +1842,14 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function bomUnitTxt(u, n) { u = u || 'גרם'; return u === 'גרם' ? "גר'" : pnUnitTxt(u, n); }
   function bomHtml() {
     var rows = BOM.length ? BOM.map(function (b, i) {
-      return '<div class="rc" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + ' = ' + esc(b.prod) + '</span><button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
+      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + ' = ' + esc(b.prod) + '</span><button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
     }).join('') : '<p class="meta">אין שורות עדיין.</p>';
-    var form = '<div class="rc"><h3 style="margin:0 0 8px">שורה חדשה</h3><div class="grid2"><label class="field"><span>חומר גלם</span><input id="bomname" type="text" maxlength="40"></label><label class="field"><span>כמות</span><input id="bomraw" type="number" min="0" step="any" inputmode="decimal"></label></div>' +
-      '<label class="field"><span>יחידת מידה</span>' + pnUnitSel('גרם', 'id="bomunit"') + '</label>' +
-      '<label class="field"><span>מייצר (יחידת מידה)</span><select id="bomprod">' + BOM_PRODS.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('') + '</select></label><button type="button" class="btn" id="bomadd" style="margin-top:8px">➕ הוסף</button></div>';
+    var BU = PN_UNITS.slice(); BU.splice(1, 0, 'מ"ל');
+    var usel = '<select id="bomunit" aria-label="יחידת מידה">' + BU.map(function (u) { return '<option' + (u === 'גרם' ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select>';
+    var form = '<div class="rc bomf"><h3 style="margin:0 0 6px">שורה חדשה</h3>' +
+      '<div class="bomrow"><label class="field" style="flex:2"><span>חומר גלם</span><input id="bomname" type="text" maxlength="40"></label><label class="field" style="flex:1"><span>כמות</span><input id="bomraw" type="number" min="0" step="any" inputmode="decimal"></label></div>' +
+      '<div class="bomrow"><label class="field" style="flex:1"><span>יחידת מידה</span>' + usel + '</label>' +
+      '<label class="field" style="flex:2"><span>מייצר</span><select id="bomprod">' + BOM_PRODS.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('') + '</select></label></div><button type="button" class="btn" id="bomadd" style="margin-top:6px">➕ הוסף</button></div>';
     return '<section class="rcat"><h2>BOM</h2>' + rows + form + '</section>';
   }
   function bomSave() { return store.saveBom({ items: BOM }); }
@@ -2322,7 +2331,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-07:30 · thumbs63</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-21:30 · thumbs68</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2355,7 +2364,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         '<span class="mdt"><span>הצטרפות:</span><b class="mdd">' + (c.consentTs ? new Date(c.consentTs).toLocaleDateString('he-IL') : '-') + '</b><span>עזיבה:</span><b class="mdd">' + (off && c.mktOffDate ? new Date(c.mktOffDate).toLocaleDateString('he-IL') : '-') + '</b></span></div></div>';
     }).join('');
   }
-  function tipsHtml() { return '<div class="tip"><div class="tiph">בשר טחון</div><p><span class="tips">צמצום פחת באפייה:</span> הפשרה איטית במקרר: להוציא את הנוזלים המיותרים כבר בשלב ההפשרה (למשל על רשת/מסננת מעל קערה) ולא בתוך המאפה עצמו.</p><p><span class="tips">סינון או ניצול הנוזלים:</span> אם מדובר במילוי לבצק/מאפה – כדאי לסנן היטב את הבשר המבושל/מאודה לפני המילוי כדי שהבצק לא יירטב ויתפרק. אם מדובר בתבנית קציצות או מאפה ביתי – הנוזלים והשומן שבתבנית הם לעיתים קרובות חלק מהטעם, ואפשר להשתמש בהם לרוטב או להשאיר אותם בתבנית אם זה מתאים למנה.</p><p><span class="tips">תכנון כמויות מראש:</span> אם את/ה צריך/ה 500 גרם בשר נטו למנה אחרי הפשרה ואפייה, כדאי לקחת בחשבון לפחות 700–800 גרם מהחבילה הקפואה כדי לא להיתקע עם כמות חסרה.</p></div><div class="tip"><div class="tiph">סוכר</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות ונמלים.</p></div><div class="tip"><div class="tiph">מלח</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות</p></div><div class="tip"><div class="tiph">תבלינים במשקל</div><p>שמור את התבלינים בקופסאות אטומות במקום קריר וחשוך (לא מעל הכיריים/תנור), והוצא לקו העבודה רק צנצנות קטנות לשימוש יומיומי.</p></div>'; }
+  function tipsHtml() { return '<div class="tip"><div class="tiph">בשר טחון</div><p><span class="tips">צמצום פחת באפייה:</span> הפשרה איטית במקרר: להוציא את הנוזלים המיותרים כבר בשלב ההפשרה (למשל על רשת/מסננת מעל קערה) ולא בתוך המאפה עצמו.</p><p><span class="tips">סינון או ניצול הנוזלים:</span> אם מדובר במילוי לבצק/מאפה – כדאי לסנן היטב את הבשר המבושל/מאודה לפני המילוי כדי שהבצק לא יירטב ויתפרק. אם מדובר בתבנית קציצות או מאפה ביתי – הנוזלים והשומן שבתבנית הם לעיתים קרובות חלק מהטעם, ואפשר להשתמש בהם לרוטב או להשאיר אותם בתבנית אם זה מתאים למנה.</p><p><span class="tips">תכנון כמויות מראש:</span> אם את/ה צריך/ה 500 גרם בשר נטו למנה אחרי הפשרה ואפייה, כדאי לקחת בחשבון לפחות 700–800 גרם מהחבילה הקפואה כדי לא להיתקע עם כמות חסרה.</p></div><div class="tip"><div class="tiph">סוכר</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות ונמלים.</p></div><div class="tip"><div class="tiph">מלח</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות</p></div><div class="tip"><div class="tiph">תבלינים במשקל</div><p>שמור את התבלינים בקופסאות אטומות במקום קריר וחשוך (לא מעל הכיריים/תנור), והוצא לקו העבודה רק צנצנות קטנות לשימוש יומיומי.</p></div><div class="tip"><div class="tiph">ציפוי שניצלים</div><p>שים בקערת הציפוי רק כמות מדודה לפי מספר השניצלים שבאותו סבב (כ-25–30 גרם ליחידה) והוסף מעט בהדרגה אם חסר — כך הפחת התפעולי יירד כמעט לאפס.</p></div><div class="tip"><div class="tiph">ירקות</div></div><div class="tip"><div class="tiph">לימון</div></div><div class="tip"><div class="tiph">בצל (לבן / סגול)</div></div><div class="tip"><div class="tiph">שום</div></div><div class="tip"><div class="tiph">עלים ירוקים</div></div><div class="tip"><div class="tiph">פלפל חריף</div></div><div class="tip"><div class="tiph">סלק</div></div><div class="tip"><div class="tiph">פטריות</div></div><div class="tip"><div class="tiph">עשבי תיבול</div></div><div class="tip"><div class="tiph">מכולת לחים</div></div><div class="tip"><div class="tiph">שימורים</div></div><div class="tip"><div class="tiph">מכולת יבשים</div></div><div class="tip"><div class="tiph">שמנים</div></div><div class="tip"><div class="tiph">מיצים ורטבים</div></div><div class="tip"><div class="tiph">שמרים</div></div><div class="tip"><div class="tiph">מים</div></div><div class="tip"><div class="tiph">ביצים</div></div><div class="tip"><div class="tiph">תבלינים</div></div><div class="tip"><div class="tiph">קפואים</div></div><div class="tip"><div class="tiph">בשר, עוף ודגים</div></div>'; }
   function customersHtml() {
     if (custErr) return '<p>אין הרשאה לקרוא או לשמור לקוחות. יש להוסיף ל-Firestore Rules כלל לאוסף <b>customers</b>.</p>';
     var lastOf = function (c) { var m = Number(c.last) || 0; (c.orders || []).forEach(function (o) { if ((o.d || 0) > m) m = o.d; }); return m; };   // תאריך ההזמנה האחרונה של הלקוח
