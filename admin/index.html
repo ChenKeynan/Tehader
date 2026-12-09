@@ -216,6 +216,7 @@ footer a { color: inherit; }
 .tbl.cpt th, .tbl.cpt td { padding: 8px 4px; font-size: .82rem; }
 .tbl .nw { white-space: nowrap; direction: ltr; text-align: right; }
 section.rcat > .tip { text-align: right; margin: 6px 0 4px; }
+.bomr .bomcs { flex: none; max-width: 38%; padding: 1px 4px; font-size: .75rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); }
 .bomr { padding: 3px 12px !important; margin: 0 0 6px !important; line-height: 1.3; }
 .bomf { padding: 8px 12px !important; }
 .bomf .bomrow { display: flex; gap: 8px; margin: 0 0 6px; align-items: flex-end; }
@@ -1831,20 +1832,22 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     return '<div class="rc"><label class="field"><span>שם המוצר</span><input id="pnname" type="text" maxlength="60"></label><div class="grid2 pg3"><label class="field"><span>מלאי מינימום</span><input id="pnmin" type="number" min="0" step="any" inputmode="decimal" value="1"></label><label class="field"><span>יחידת מידה</span>' + pnUnitSel('יחידה', 'id="pnunit"') + '</label><div class="field"><span>מלאי קיים</span><span class="stepper"><button type="button" data-fstep="-1" aria-label="הפחת">−</button><input id="pnstock" type="number" min="0" step="any" inputmode="decimal" value="0" aria-label="מלאי קיים"><button type="button" data-fstep="1" aria-label="הוסף">+</button></span></div></div><label class="field"><span>תמונה (אופציונלי)</span><input id="pnfile" type="file" accept="image/*"></label><input type="hidden" id="pncat" value="' + c + '"><button class="btn" id="pnsave">הוסף</button> <button class="btn ghost" id="pncancel">ביטול</button><div class="msg err" id="pnerr"></div></div>';
   }
   // ---- BOM: כמה חומר גלם נדרש לכל מוצר מוכן. משותף לבעלים (settings/bom). ----
-  var BOM_PRODS = ['יחידה', "קופסא לסלט 250 גר'", "קופסא לסלט 500 גר'", "קופסא לתוספות 500 גר'", "קופסא לתוספות 1000 גר'", "גר'", 'מ"ל'];
+  var BOM_BOXES = ["קופסא לסלט 250 גר'", "קופסא לסלט 500 גר'", "קופסא לתוספות 500 גר'", "קופסא לתוספות 1000 גר'"];
+  var BOM_PRODS = ['יחידה', "גר'", 'מ"ל'];
   (function () {   // כפיות וכפות: 1/8, 1/4, 1/2, 3/4, כפית, ואז בקפיצות של רבע עד 4
-    var FR = ['', ' \u00BC', ' \u00BD', ' \u00BE'];
+    var FR = ['', '\u00BC', '\u00BD', '\u00BE'];
     [['כפית', 'כפיות'], ['כף', 'כפות']].forEach(function (u) {
       BOM_PRODS.push('\u215B ' + u[0], '\u00BC ' + u[0], '\u00BD ' + u[0], '\u00BE ' + u[0], u[0]);
-      for (var q = 1.25; q <= 4; q += 0.25) { var w = Math.floor(q), fr = FR[Math.round((q - w) * 4)]; BOM_PRODS.push(w + fr + ' ' + (q > 1 ? u[1] : u[0])); }
+      for (var q = 1.25; q <= 4; q += 0.25) { var w = Math.floor(q), fr = FR[Math.round((q - w) * 4)]; BOM_PRODS.push('\u2066' + w + fr + '\u2069 ' + (q > 1 ? u[1] : u[0])); }
     });
+    BOM_PRODS = BOM_PRODS.concat(BOM_BOXES);
   })();
   var BOM_CATS = ["ירקות", "לימון", "בצל (לבן / סגול)", "שום", "עלים ירוקים", "פלפל חריף", "סלק", "פטריות", "עשבי תיבול", "מכולת לחים", "שימורים", "מכולת יבשים", "שמנים", "מיצים ורטבים", "שמרים", "מים", "ביצים", "תבלינים", "קפואים", "בשר, עוף ודגים"];
   var BOM = [{ name: 'אורז בסמטי', raw: 133, unit: 'גרם', prod: "קופסא לתוספות 500 גר'", cat: 'מכולת יבשים' }];
   function bomUnitTxt(u, n) { u = u || 'גרם'; return u === 'גרם' ? "גר'" : pnUnitTxt(u, n); }
   function bomHtml() {
     function bomRow(b, i) {
-      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + ' = ' + esc(b.prod) + '</span><button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
+      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + ' = ' + esc(b.prod) + '</span><select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה">' + (b.cat ? '' : '<option value="">ללא קטגוריה</option>') + BOM_CATS.map(function (c) { return '<option' + (c === b.cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
     }
     var groups = BOM_CATS.slice(), rows = '';
     BOM.forEach(function (b) { if (b.cat && groups.indexOf(b.cat) < 0) groups.push(b.cat); });
@@ -2344,7 +2347,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-21:45 · thumbs69</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-22:10 · thumbs71</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2791,6 +2794,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       store.savePantry(it);
     }
     $('#ap').addEventListener('change', function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute('data-bomcat')) { var bi = BOM[Number(e.target.dataset.bomcat)]; if (bi && e.target.value) { bi.cat = e.target.value; bomSave(); paint(); } return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-cookscope')) { cookScope = e.target.value; paint(); return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-punit')) { var ur = e.target.closest('.pr'), ui = PANTRY.filter(function (x) { return x.id === ur.dataset.pid; })[0]; if (ui) { ui.unit = e.target.value; store.savePantry(ui); } return; }
       if (e.target.hasAttribute && e.target.hasAttribute('data-pstock')) { pnStock(e.target.closest('.pr'), e.target); return; }
@@ -2829,7 +2833,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       else store.getCostsBak().then(function (b) { if (costsHasData(b)) { costsBakData = b; if (tab === 'costs') paint(); } else { try { var l = JSON.parse(localStorage.getItem('salads.costs.bak') || 'null'); if (costsHasData(l)) { costsBakData = l; if (tab === 'costs') paint(); } } catch (e) { } } });
       if (tab === 'costs' || tab === 'cook') paint();
     });
-    store.getBom().then(function (v) { if (v && Array.isArray(v.items)) { BOM = v.items; if (tab === 'bom') paint(); } });
+    store.getBom().then(function (v) { if (v && Array.isArray(v.items)) { BOM = v.items; BOM.forEach(function (x) { if (!x.cat && bomNorm(x.name) === 'אורז בסמטי') x.cat = 'מכולת יבשים'; }); if (tab === 'bom') paint(); } });
     loadRecipes(); loadPantry(); loadCustomers();
     if (window._rcSpy) window.removeEventListener('scroll', window._rcSpy);
     window._rcSpy = function () {
