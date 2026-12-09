@@ -683,6 +683,7 @@ nav.rcnav .row { padding-bottom: 10px; }
 .gg .ggd { bottom: -7px; border-bottom: 7px solid #000; }
 .gg .ggl { display: flex; justify-content: space-between; font-size: .56rem; font-weight: 800; line-height: 1.1; }
 .gg .ggl em { font-style: normal; }
+.gg .ggp { display: block; margin-top: 2px; font-size: .62rem; font-weight: 800; color: var(--muted); direction: rtl; text-align: center; }
 .stm .stmr.tot { font-weight: 800; border-top: 2px solid var(--line); }
 b.neg { color: #b3261e; }
 b.pos { color: #1f6b3a; }
@@ -1819,6 +1820,13 @@ section.rcat .rc { text-align: right; }
   }
   // ---- BOM: כמה חומר גלם נדרש לכל מוצר מוכן. משותף לבעלים (settings/bom). ----
   var BOM_PRODS = ['יחידה', "קופסא לסלט 250 גר'", "קופסא לסלט 500 גר'", "קופסא לתוספות 500 גר'", "קופסא לתוספות 1000 גר'"];
+  (function () {   // כפיות וכפות: 1/8, 1/4, 1/2, 3/4, כפית, ואז בקפיצות של רבע עד 4
+    var FR = ['', ' 1/4', ' 1/2', ' 3/4'];
+    [['כפית', 'כפיות'], ['כף', 'כפות']].forEach(function (u) {
+      BOM_PRODS.push('1/8 ' + u[0], '1/4 ' + u[0], '1/2 ' + u[0], '3/4 ' + u[0], u[0]);
+      for (var q = 1.25; q <= 4; q += 0.25) { var w = Math.floor(q), fr = FR[Math.round((q - w) * 4)]; BOM_PRODS.push(w + fr + ' ' + (q > 1 ? u[1] : u[0])); }
+    });
+  })();
   var BOM = [{ name: 'אורז בסמטי', raw: 133, unit: 'גרם', prod: "קופסא לתוספות 500 גר'" }];
   function bomUnitTxt(u, n) { u = u || 'גרם'; return u === 'גרם' ? "גר'" : pnUnitTxt(u, n); }
   function bomHtml() {
@@ -2163,7 +2171,7 @@ section.rcat .rc { text-align: right; }
       pos = Math.max(0, Math.min(1, pos)) * 100;
     }
     var NM = ['קטסטרופה', 'גרוע', 'בינוני', 'טוב', 'מצוין'];
-    return '<span class="gg' + (mini ? ' mini' : '') + '" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור – ' + NM[lv]) + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:clamp(6px, ' + (100 - pos).toFixed(1) + '%, calc(100% - 6px))"></i><i class="ggd" style="right:clamp(6px, ' + (100 - pos).toFixed(1) + '%, calc(100% - 6px))"></i>') + '</span><span class="ggl"><em style="color:#12702f">מצוין</em><em style="color:#4f9a34">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#d4491a">גרוע</em><em style="color:#8f1d14">קטסטרופה</em></span></span>';
+    return '<span class="gg' + (mini ? ' mini' : '') + '" role="img" aria-label="' + (pc === null ? 'אין נתונים' : pc.toFixed(1) + '% מהמחזור – ' + NM[lv]) + '"><span class="ggb">' + (pos === null ? '' : '<i class="ggu" style="right:clamp(6px, ' + (100 - pos).toFixed(1) + '%, calc(100% - 6px))"></i><i class="ggd" style="right:clamp(6px, ' + (100 - pos).toFixed(1) + '%, calc(100% - 6px))"></i>') + '</span><span class="ggl"><em style="color:#12702f">מצוין</em><em style="color:#4f9a34">טוב</em><em style="color:#d98200">בינוני</em><em style="color:#d4491a">גרוע</em><em style="color:#8f1d14">קטסטרופה</em></span>' + (!mini && pc !== null ? '<span class="ggp">' + pc.toFixed(1) + '% מההכנסות · ' + NM[lv] + '</span>' : '') + '</span>';
   }
   // טבלת דירוג רווחיות (הערכה לעסק ביתי בתחילת הדרך). hl: 0=גולמי 1=תפעולי 2=נקי – העמודה המודגשת
   function cLevelsTbl(hl) {
@@ -2309,7 +2317,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-03:05 · thumbs59</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v09.12-07:00 · thumbs61</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
