@@ -2158,9 +2158,9 @@ section.rcat .rc { text-align: right; }
   function cGrossHtml() {
     var cg = cBagCfg(), h = '<section class="rcat">' + cSecHead('gross', 'רווח גולמי') + '<div class="rc"><b>עלויות ישירות</b><p class="meta" style="margin:4px 0 8px">מדבקה לכל קופסה, ושקיות לפי כמות הקופסאות בהזמנה (עלות הקופסה עצמה נספרת כרכיב בהרכב מנות):</p>' +
       '<label class="cprow"><span>מדבקת מיתוג לקופסה (סלט / תוספת)</span>' + cNum('id="cstbox"', cg.stickerBox, 80) + ' <span>₪</span></label>' +
+      '<label class="cprow"><span>מדבקת מיתוג לשקית</span>' + cNum('id="cstbag"', cg.stickerBag, 80) + ' <span>₪</span></label>' +
       '<label class="cprow"><span>שקית קטנה</span>' + cNum('id="cbagS"', cg.bagSmall, 80) + ' <span>₪</span></label>' +
       '<label class="cprow"><span>שקית גדולה</span>' + cNum('id="cbagB"', cg.bagBig, 80) + ' <span>₪</span></label>' +
-      '<label class="cprow"><span>מדבקת מיתוג לשקית</span>' + cNum('id="cstbag"', cg.stickerBag, 80) + ' <span>₪</span></label>' +
       '<details style="margin-top:8px"><summary class="meta">קיבולת שקית (איך נקבע מספר השקיות)</summary>' +
       '<p class="meta" style="margin:4px 0 6px">לכל קופסה יש "נפח" בנקודות. שקית גדולה מחזיקה את הנקודות שלמטה; מה שנשאר אחרי השקיות הגדולות הולך לשקית קטנה אם נכנס בה, ואחרת לעוד שקית גדולה.</p>' +
       '<label class="cprow"><span>קיבולת שקית גדולה</span>' + cNum('id="ccapB"', cg.capBig, 70) + '</label>' +
@@ -2386,7 +2386,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v11.12-14:35 · thumbs76</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v11.12-14:40 · thumbs77</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
