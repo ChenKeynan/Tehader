@@ -850,20 +850,20 @@ section.rcat .rc { text-align: right; }
       sal('s13', 'פלפל חריף', 'פלפלים ירוקים ואדומים חריפים קלויים בשמן זית', 18, 34, 'images/hot-peppers.jpg'),
       sal('s14', 'פלפלים קלויים', 'פלפלים צהובים אדומים וירוקים קלויים מתובלים', 18, 34, 'images/roasted-peppers.jpg'),
       sal('s15', 'חציל בטחינה', 'חציל קלוי בטחינה', 16, 30, ''),
-      sal('s16', 'חציל במיונז', 'חציל קלוי במיונז', 16, 30, ''),
+      sal('s16', 'חציל במיונז', 'חציל קלוי במיונז', 16, 30, 'images/hatzil-bemayonez.jpg'),
       sal('s17', 'טחינה', 'טחינה ביתית', 16, 30, 'images/thina.jpg')
     ] },
     { id: 'sides', name: 'תוספות', emoji: '🍚', note: 'תוספות בקופסת 500 או בקופסת ליטר', items: [
-      sid('d1', 'אורז לבן', 'אורז לבן', 16, 32, 'images/rice.jpg'),
+      sid('d1', 'אורז לבן', 'אורז לבן', 16, 32, 'images/orez.jpg'),
       sid('d2', 'אורז צהוב', 'אורז מתובל בכורכום', 16, 32, ''),
-      sid('d3', 'קוסקוס עבודת יד', 'קוסקוס מפורר ביד, רך ומאודה', 20, 40, ''),
+      sid('d3', 'קוסקוס עבודת יד', 'קוסקוס מפורר ביד, רך ומאודה', 20, 40, 'images/kuskus.jpg'),
       sid('d4', 'תפודים', 'תפוחי אדמה מוזהבים', 20, 40, 'images/tapudim.jpg'),
       sid('d5', 'פירה', 'פירה תפוחי אדמה חלק וקרמי', 25, 50, 'images/pire.jpg'),
       sid('d6', 'אנטיפסטי', 'ירקות קלויים בשמן זית ועשבי תיבול', 25, 50, ''),
       sid('d7', 'אפונה', 'אפונה מבושלת בתיבול ביתי', 16, 32, ''),
       sid('d8', 'שעועית', 'שעועית ירוקה מוקפצת עם שומשום', 16, 32, ''),
       sid('d9', 'זיתים מרוקאים', 'זיתים בתיבול מרוקאי', 25, 50, ''),
-      sid('d10', 'מרק לקוסקוס', 'מרק ירקות ביתי ועשיר', 20, 40, 'images/soup.jpg'),
+      sid('d10', 'מרק לקוסקוס', 'מרק ירקות ביתי ועשיר', 20, 40, 'images/marak-kuskus.jpg'),
       sid('d11', 'פתיתים', 'פתיתים מוזהבים בתיבול פפריקה', 18, 35, 'images/couscous.jpg'),
       sid('d12', 'פסטה', 'פסטה ברוטב עגבניות', 18, 35, '')
     ] },
@@ -2386,7 +2386,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v11.12-14:40 · thumbs77</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v13.12-22:10 · thumbs78</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
