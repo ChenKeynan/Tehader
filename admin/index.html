@@ -1011,7 +1011,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs91';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs92';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1859,7 +1859,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function bomUnitTxt(u, n) { u = u || 'גרם'; return u === 'גרם' ? "גר'" : pnUnitTxt(u, n); }
   function bomHtml() {
     function bomRow(b, i) {
-      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + ' = ' + esc(b.prod) + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
+      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span>' + esc(b.prod) + ' <b>' + esc(b.name) + '</b> <b style="font-size:1.25em">=</b> ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
     }
     var groups = BOM_CATS.slice(), rows = '';
     BOM.forEach(function (b) { if (b.cat && groups.indexOf(b.cat) < 0) groups.push(b.cat); });
@@ -1874,10 +1874,13 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     var BU = PN_UNITS.slice(); BU.splice(1, 0, 'מ"ל');
     var usel = '<select id="bomunit" aria-label="יחידת מידה">' + BU.map(function (u) { return '<option' + (u === 'גרם' ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select>';
     var form = '<div class="rc bomf"><h3 style="margin:0 0 6px">שורה חדשה</h3>' +
-      '<div class="bomrow"><label class="field" style="flex:2"><span>חומר גלם</span><input id="bomname" type="text" maxlength="40"></label><label class="field" style="flex:1"><span>כמות</span><input id="bomraw" type="number" min="0" step="any" inputmode="decimal"></label></div>' +
+      '<div class="bomrow"><label class="field" style="flex:1"><span>כמות</span><input id="bomlq" type="number" min="0" step="any" inputmode="decimal" value="1"></label>' +
+      '<label class="field" style="flex:2"><span>יחידת מידה</span><select id="bomprod">' + BOM_PRODS.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field" style="flex:2"><span>חומר גלם</span><input id="bomname" type="text" maxlength="40"></label></div>' +
+      '<div class="bomrow" style="align-items:flex-end"><b style="font-size:1.8rem;line-height:1.2;padding:0 6px">=</b><label class="field" style="flex:1"><span>כמות</span><input id="bomraw" type="number" min="0" step="any" inputmode="decimal"></label>' +
+      '<label class="field" style="flex:1"><span>יחידת מידה</span>' + usel + '</label></div>' +
       '<div class="bomrow"><label class="field" style="flex:1"><span>קטגוריה</span><select id="bomcat">' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label></div>' +
-      '<div class="bomrow"><label class="field" style="flex:1"><span>יחידת מידה</span>' + usel + '</label>' +
-      '<label class="field" style="flex:2"><span>מייצר</span><select id="bomprod">' + BOM_PRODS.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('') + '</select></label></div><button type="button" class="btn" id="bomadd" style="margin-top:6px">➕ הוסף</button></div>';
+      '<button type="button" class="btn" id="bomadd" style="margin-top:6px">➕ הוסף</button></div>';
     return '<section class="rcat"><h2>BOM</h2>' + rows + form + '</section>';
   }
   function bomSave() { return store.saveBom({ items: BOM }); }
@@ -2394,7 +2397,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v14.12-14:00 · thumbs91</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v14.12-14:15 · thumbs92</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2799,7 +2802,8 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var gb = e.target.closest('[data-gobom]'); if (gb) { tab = 'bom'; paint(); try { window.scrollTo({ top: 0 }); } catch (x) { } return; }
       var bd = e.target.closest('[data-bomdel]'); if (bd) { if (!confirm('למחוק את השורה?')) return; BOM.splice(Number(bd.dataset.bomdel), 1); bomSave(); paint(); return; }
       if (e.target.id === 'bomadd') {
-        var bn = $('#bomname').value.trim(), br = Number($('#bomraw').value), bp = $('#bomprod').value.trim();
+        var bn = $('#bomname').value.trim(), br = Number($('#bomraw').value), bp = $('#bomprod').value.trim(), lq = Number($('#bomlq') ? $('#bomlq').value : 1);
+        if (lq > 0 && lq !== 1) bp = lq + ' ' + bp;
         if (!bn || !(br > 0) || !bp) { alert('יש למלא חומר גלם וכמות'); return; }
         BOM.push({ name: bn.slice(0, 40), raw: br, unit: $('#bomunit').value || 'גרם', prod: bp.slice(0, 40), cat: $('#bomcat') ? $('#bomcat').value : '' }); bomSave(); paint(); return;
       }
