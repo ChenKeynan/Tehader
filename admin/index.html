@@ -272,10 +272,10 @@ body:has(.gnav) .lf.bl, body:has(.gnav) .lf.br { bottom: calc(var(--lf) * .05 + 
 header.hero { background: transparent; color: var(--ink); text-align: center; padding: 22px 0 18px; border-radius: 0; }
 header.hero .wrap { display: flex; flex-direction: column; align-items: center; }
 .hlrow { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.hlrow .hic { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #1f4a1e; text-align: center; }
+.hlrow .hic { margin: 0 -12px; position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #1f4a1e; text-align: center; }
 .hlrow .hic img { width: 36px; height: auto; max-height: 34px; object-fit: contain; display: block; }
 .hlrow .hic b { font-size: .8rem; line-height: 1.1; font-weight: 700; }
-header.hero .hlogo { width: min(40vw, 190px); height: auto; margin: 6px auto 6px; border: 0; border-radius: 0; padding: 0; background: none; box-shadow: none; }
+header.hero .hlogo { width: min(48vw, 230px); height: auto; margin: 6px auto 6px; border: 0; border-radius: 0; padding: 0; background: none; box-shadow: none; }
 header.hero .bsd { color: var(--ink); opacity: .75; z-index: 6; right: auto; left: 50%; transform: translateX(-50%); top: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .hand { font-family: 'Gveret Levin', 'Heebo', cursive; font-size: 1.7rem; margin: 0 0 4px; color: var(--ink); opacity: 1; }
@@ -856,7 +856,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       sal('s12', 'גזר חי', 'גזר מגורר טרי ומתובל', 16, 30, '../images/gezer-hai.jpg'),
       sal('s13', 'פלפל חריף', 'פלפלים ירוקים ואדומים חריפים קלויים בשמן זית', 18, 34, '../images/hot-peppers.jpg'),
       sal('s14', 'פלפלים קלויים', 'פלפלים צהובים אדומים וירוקים קלויים מתובלים', 18, 34, '../images/roasted-peppers.jpg'),
-      sal('s15', 'חציל בטחינה', 'חציל קלוי בטחינה', 16, 30, ''),
+      sal('s15', 'חציל בטחינה', 'חציל קלוי בטחינה', 16, 30, '../images/hatzil-bethina.jpg'),
       sal('s16', 'חציל במיונז', 'חציל קלוי במיונז', 16, 30, '../images/hatzil-bemayonez.jpg'),
       sal('s17', 'טחינה', 'טחינה ביתית', 16, 30, '../images/thina.jpg')
     ] },
@@ -866,18 +866,18 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       sid('d3', 'קוסקוס עבודת יד', 'קוסקוס מפורר ביד, רך ומאודה', 20, 40, '../images/kuskus.jpg'),
       sid('d4', 'תפודים', 'תפוחי אדמה מוזהבים', 20, 40, '../images/tapudim.jpg'),
       sid('d5', 'פירה', 'פירה תפוחי אדמה חלק וקרמי', 25, 50, '../images/pire.jpg'),
-      sid('d6', 'אנטיפסטי', 'ירקות קלויים בשמן זית ועשבי תיבול', 25, 50, ''),
+      sid('d6', 'אנטיפסטי', 'ירקות קלויים בשמן זית ועשבי תיבול', 25, 50, '../images/antipasti.jpg'),
       sid('d7', 'אפונה', 'אפונה מבושלת בתיבול ביתי', 16, 32, ''),
       sid('d8', 'שעועית', 'שעועית ירוקה מוקפצת עם שומשום', 16, 32, ''),
       sid('d9', 'זיתים מרוקאים', 'זיתים בתיבול מרוקאי', 25, 50, ''),
       sid('d10', 'מרק לקוסקוס', 'מרק ירקות ביתי ועשיר', 20, 40, '../images/marak-kuskus.jpg'),
       sid('d11', 'פתיתים', 'פתיתים מוזהבים בתיבול פפריקה', 18, 35, '../images/couscous.jpg'),
-      sid('d12', 'פסטה', 'פסטה ברוטב עגבניות', 18, 35, '')
+      sid('d12', 'פסטה (א-תותי א-פסטה)', 'פסטה ברוטב עגבניות', 18, 35, '')
     ] },
     { id: 'mains', name: 'עיקריות', emoji: '🍗', note: 'העיקריות נמכרות לפי יחידה אחת', items: [
       { id: 'm1', name: 'שניצל', desc: 'שניצל פריך וזהוב', price: 16, img: '../images/shnitzel.jpg' },
       { id: 'm2', name: 'צלי כתף', desc: 'צלי כתף רך ברוטב', price: 30, img: '' },
-      { id: 'm3', name: 'עוף בתנור', desc: 'עוף אפוי בתנור בתיבול ביתי', price: 25, img: '' },
+      { id: 'm3', name: 'עוף בתנור', desc: 'עוף אפוי בתנור בתיבול ביתי', price: 25, img: '../images/of-batanur.jpg' },
       { id: 'm4', name: 'דג מושט', desc: 'דג מושט ברוטב מרוקאי', price: 20, img: '../images/dag-musht.jpg' },
       { id: 'm5', name: 'דג סלומון', desc: 'פילה סלומון בתיבול עדין', price: 30, img: '' },
       { id: 'm6', name: 'קציצות בשר', desc: 'קציצות בשר ברוטב עגבניות ופלפלים', price: 9, img: '../images/meatballs.jpg' },
@@ -1978,7 +1978,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       p250: n('p250', C_PTS_DEF.p250), ps500: n('ps500', C_PTS_DEF.ps500), pd500: n('pd500', C_PTS_DEF.pd500), pL: n('pL', C_PTS_DEF.pL)
     };
   }
-  function cCatId(name) { var a = cAllItems(); for (var i = 0; i < a.length; i++) if (a[i].it.name === name) { for (var j = 0; j < MENU.length; j++) if (MENU[j].name === a[i].cat) return MENU[j].id; } return ''; }
+  function cCatId(name) { var a = cAllItems(), fi = cFindItem(name); for (var i = 0; i < a.length; i++) if (a[i].it === fi) { for (var j = 0; j < MENU.length; j++) if (MENU[j].name === a[i].cat) return MENU[j].id; } return ''; }
   // כמה שקיות גדולות וקטנות להזמנה, לפי נפח הקופסאות שבה
   function cOrderBags(o) {
     var g = cBagCfg(), pts = 0, any = false;
@@ -2000,7 +2000,8 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   }
   function cMonthKey(ms) { var d = new Date(ms); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
   function cMonthLbl(k) { var p = k.split('-'); return C_MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
-  function cFindItem(name) { var a = cAllItems(); for (var i = 0; i < a.length; i++) if (a[i].it.name === name) return a[i].it; return null; }
+  var NAME_ALIAS = { 'פסטה': 'd12' };   // שמות ישנים של מנות שהוחלפו – הזמנות ישנות ממשיכות להתחבר למנה
+  function cFindItem(name) { var a = cAllItems(); for (var i = 0; i < a.length; i++) if (a[i].it.name === name) return a[i].it; if (NAME_ALIAS[name]) { for (i = 0; i < a.length; i++) if (a[i].it.id === NAME_ALIAS[name]) return a[i].it; } return null; }
   // תקופה: חודש (YYYY-MM), רבעון (Q:YYYY-N) או שנה (Y:YYYY). כל החודשים שנראו נשמרים ב-COSTS.months ולא נעלמים
   function cKnownMonths(orders) {
     var ks = {}, now = cMonthKey(Date.now());
@@ -2388,7 +2389,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v14.12-00:30 · thumbs83</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v14.12-13:20 · thumbs86</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
