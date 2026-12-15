@@ -1013,7 +1013,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs99';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs100';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -2409,7 +2409,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v15.12-18:45 · thumbs99</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v15.12-18:55 · thumbs100</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2524,14 +2524,16 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     else { COOK_MEAS.some(function (e) { if (e[0].test(name || '')) { m = [e[1], e[2], e[3]]; return true; } return false; }); }
     var t, T, c;
     if (m) { t = m[0]; T = m[1]; c = m[2]; } else { t = 5; T = 10; c = 0; if (q > 15 && q <= 120) { /* ברירת מחדל כללית: כפית 5, כף 10 */ } }
-    if (q < (t ? t * 0.4 : 4) || q > (c ? c * 4 : 120)) return '';
+    if (q < (t ? t * 0.1 : 4) || q > (c ? c * 4 : 120)) return '';
     var unitQ, one, many, step = 2;
     if (t && q <= t * 3) { unitQ = t; one = 'כפית'; many = 'כפיות'; }
     else if (c && q >= c / (T ? 2 : 4)) { unitQ = c; one = 'כוס'; many = 'כוסות'; step = 4; }
     else if (T && q <= T * 8) { unitQ = T; one = 'כף'; many = 'כפות'; }
     else if (!m && q > 15) { unitQ = liquid ? 15 : 10; one = 'כף'; many = 'כפות'; }
     else return '';
-    var r = Math.round(q / unitQ * step) / step; if (!r) return '';
+    var r = Math.round(q / unitQ * step) / step;
+    if (step === 2 && q / unitQ < 1) { var FS = [[0.125, '\u215B'], [0.25, '\u00BC'], [1 / 3, '\u2153'], [0.5, '\u00BD'], [0.75, '\u00BE'], [1, '']], bi = 0; FS.forEach(function (e, k) { if (Math.abs(e[0] - q / unitQ) < Math.abs(FS[bi][0] - q / unitQ)) bi = k; }); return bi === 5 ? ' (≈ ' + one + ')' : ' (≈ ' + FS[bi][1] + ' ' + one + ')'; }
+    if (!r) return '';
     var w = Math.floor(r), fr = ['', '¼', '½', '¾'][Math.round((r - w) * 4)] || '';
     var t2 = r === 0.5 && step === 2 ? 'חצי ' + one : (r === 1 ? one : (w ? '⁦' + w + fr + '⁩' : fr) + ' ' + (r > 1 ? many : one));
     return ' (≈ ' + t2 + ')';
