@@ -218,7 +218,7 @@ footer a { color: inherit; }
 .tbl .nw { white-space: nowrap; direction: ltr; text-align: right; }
 section.rcat > .tip { text-align: right; margin: 6px 0 4px; }
 .bomr .bomcs { flex: none; max-width: 38%; padding: 1px 4px; font-size: .75rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); }
-.bomr { padding: 3px 12px !important; margin: 0 0 6px !important; line-height: 1.3; }
+.bomr { padding: 3px 12px !important; margin: 0 16px 6px 0 !important; line-height: 1.3; }
 .bomf { padding: 8px 12px !important; }
 .bomf .bomrow { display: flex; gap: 8px; margin: 0 0 6px; align-items: flex-end; }
 .bomf .field { margin: 0; min-width: 0; }
@@ -1010,7 +1010,7 @@ section.rcat .rc { text-align: right; }
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs95';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs99';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1851,14 +1851,14 @@ section.rcat .rc { text-align: right; }
       BOM_PRODS.push('\u215B ' + u[0], '\u00BC ' + u[0], (u[0] === 'כפית' ? '\u2153 ' + u[0] : null), '\u00BD ' + u[0], '\u00BE ' + u[0], u[0]);
       for (var q = 1.25; q <= 4; q += 0.25) { var w = Math.floor(q), fr = FR[Math.round((q - w) * 4)]; BOM_PRODS.push('\u2066' + w + fr + '\u2069 ' + (q > 1 ? u[1] : u[0])); }
     });
-    BOM_PRODS = BOM_PRODS.filter(function (x) { return x !== null; }).concat(['קורט', 'קורט נדיב', 'כוס חד פעמית (שתייה קרה)', 'ק"ג', 'שקית', 'חבילה', 'מגשית', 'צרור', 'בקבוק', 'מארז', 'מיכל'], BOM_BOXES);
+    BOM_PRODS = BOM_PRODS.filter(function (x) { return x !== null; }).concat(['קורט', 'קורט נדיב', 'כפית שטוחה', 'כפית כמעט מלאה (0.9 כפית)', 'כוס חד פעמית (שתייה קרה)', 'ק"ג', 'שקית', 'חבילה', 'מגשית', 'צרור', 'בקבוק', 'מארז', 'מיכל'], BOM_BOXES);
   })();
   var BOM_CATS = ["ירקות", "לימון", "בצל (לבן / סגול)", "שום", "עלים ירוקים", "פלפל חריף", "סלק", "פטריות", "עשבי תיבול", "מכולת לחים", "שימורים", "מכולת יבשים", "שמנים", "מיצים ורטבים", "שמרים", "מים", "ביצים", "תבלינים", "קפואים", "בשר, עוף ודגים"];
   var BOM = [{ name: 'אורז בסמטי', raw: 133, unit: 'גרם', prod: "קופסא לתוספות 500 גר'", cat: 'מכולת יבשים' }];
   function bomUnitTxt(u, n) { u = u || 'גרם'; return u === 'גרם' ? "גר'" : pnUnitTxt(u, n); }
   function bomHtml() {
     function bomRow(b, i) {
-      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span>' + esc(b.prod) + ' <b>' + esc(b.name) + '</b> <b style="font-size:1.25em">=</b> ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
+      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + esc(b.prod === 'כפית' || b.prod === 'כף' ? '1 ' + b.prod : b.prod) + ' = ' + (Number(b.raw) || 0) + ' ' + esc(bomUnitTxt(b.unit, Number(b.raw))) + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
     }
     var groups = BOM_CATS.slice(), rows = '';
     BOM.forEach(function (b) { if (b.cat && groups.indexOf(b.cat) < 0) groups.push(b.cat); });
@@ -2406,7 +2406,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v14.12-22:30 · thumbs95</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v15.12-18:45 · thumbs99</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2511,13 +2511,27 @@ section.rcat .rc { text-align: right; }
     if (q >= 1000) return Number((q / 1000).toFixed(2)) + (liquid ? ' ליטר' : ' ק"ג');
     return cookNum(q) + (liquid ? ' מ"ל' : " גר'");
   }
-  function cookSpoon(q, liquid) {   // קירוב בכפיות / כפות לכמויות קטנות (כפית = 5, כף = 15 מ"ל נוזל או 10 גר' יבש)
-    if (q < 4 || q > 120) return '';
-    var unitQ, one, many;
-    if (q <= 15) { unitQ = 5; one = 'כפית'; many = 'כפיות'; } else { unitQ = liquid ? 15 : 10; one = 'כף'; many = 'כפות'; }
-    var r = Math.round(q / unitQ * 2) / 2, w = Math.floor(r), half = r % 1 ? '½' : '';
-    var t = r === 0.5 ? 'חצי ' + one : (r === 1 ? one : (w ? w : '') + half + ' ' + many);
-    return ' (≈ ' + t + ')';
+  // מידות לפי "לוח המידות והמשקולות" של השולחן: גרם לכפית (t) / כף (T) / כוס (c). כפית סוכר מחושבת כשליש כף.
+  var COOK_MEAS = [[/וניל/, 3, 10, 140], [/סוכר/, 4, 12, 200], [/מלח/, 6, 20, 250], [/אורז/, 0, 0, 200], [/אבקת אפייה|סודה לשתייה/, 3, 8, 0], [/שמרים/, 0, 10, 0],
+    [/קורנפלור|עמילן/, 0, 10, 140], [/קקאו/, 0, 10, 140], [/קמח/, 0, 10, 140], [/פירורי לחם/, 0, 0, 125], [/דבש|סילאן/, 0, 22, 360], [/חמאה/, 0, 15, 240],
+    [/פפריקה/, 2.3, 6.9, 0], [/כמון/, 2.1, 6.3, 0], [/פלפל שחור/, 2.3, 6.9, 0], [/מרק עוף/, 4, 12, 0]];   // תבלינים טחונים: לפי טבלת מידות לתבלינים; מרק עוף = הערכה
+  function cookSpoon(q, liquid, name) {   // קירוב בכפיות / כפות / כוסות (לפי מוצר: טבלת השולחן; נוזלים: כפית 5, כף 15, כוס 240 מ"ל)
+    var m = null;
+    if (liquid) m = [5, 15, 240];
+    else { COOK_MEAS.some(function (e) { if (e[0].test(name || '')) { m = [e[1], e[2], e[3]]; return true; } return false; }); }
+    var t, T, c;
+    if (m) { t = m[0]; T = m[1]; c = m[2]; } else { t = 5; T = 10; c = 0; if (q > 15 && q <= 120) { /* ברירת מחדל כללית: כפית 5, כף 10 */ } }
+    if (q < (t ? t * 0.4 : 4) || q > (c ? c * 4 : 120)) return '';
+    var unitQ, one, many, step = 2;
+    if (t && q <= t * 3) { unitQ = t; one = 'כפית'; many = 'כפיות'; }
+    else if (c && q >= c / (T ? 2 : 4)) { unitQ = c; one = 'כוס'; many = 'כוסות'; step = 4; }
+    else if (T && q <= T * 8) { unitQ = T; one = 'כף'; many = 'כפות'; }
+    else if (!m && q > 15) { unitQ = liquid ? 15 : 10; one = 'כף'; many = 'כפות'; }
+    else return '';
+    var r = Math.round(q / unitQ * step) / step; if (!r) return '';
+    var w = Math.floor(r), fr = ['', '¼', '½', '¾'][Math.round((r - w) * 4)] || '';
+    var t2 = r === 0.5 && step === 2 ? 'חצי ' + one : (r === 1 ? one : (w ? '⁦' + w + fr + '⁩' : fr) + ' ' + (r > 1 ? many : one));
+    return ' (≈ ' + t2 + ')';
   }
   function cookCalc(orders) {
     var open = (orders || []).filter(function (o) { return cookScope === 'new' ? o.status === 'new' : (o.status === 'new' || o.status === 'prep'); });
@@ -2595,7 +2609,7 @@ section.rcat .rc { text-align: right; }
       Object.keys(D.lines).forEach(function (k) {
         var R = D.lines[k], p = R.p, cnt = cIsCnt(p.unit), liquid = /ליטר|מ"ל/.test(p.unit), val;
         if (cnt) val = Number(R.base.toFixed(1)) + ' ' + (p.unit === 'מארז' ? 'מארזים' : 'יחידות');
-        else val = cookFmt(R.base, liquid) + cookSpoon(R.base, liquid);
+        else val = cookFmt(R.base, liquid) + cookSpoon(R.base, liquid, p.name);
         h += '<div class="stmr"><span>' + esc(p.name) + '</span><b>' + esc(val) + '</b></div>';
         txt.push('• ' + p.name + ': ' + val);
       });
