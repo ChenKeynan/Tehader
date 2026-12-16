@@ -1018,7 +1018,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs129';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs130';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -2433,7 +2433,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v16.12-08:20 · thumbs129</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v16.12-08:35 · thumbs130</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2726,6 +2726,20 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         '<button type="button" id="ordcustx" class="btn" style="padding:2px 12px;min-height:0;line-height:1.4;font-size:inherit;white-space:nowrap">✕ נקה</button></div></div>' +
         '<p class="meta" style="margin:4px 0 0">' + (ordCust ? 'מוצגות הזמנות הלקוח בלבד. ללחיצה על "נקה" יוצגו כל ההזמנות.' : 'מציג את כל ההזמנות (' + orders.length + ').') + '</p>';
     }
+    var SI = {   // איקונים לסיכום לקוח (קו ירוק כהה על רקע כתום בהיר)
+      orders: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+      sum: '<circle cx="12" cy="12" r="9"/><path d="M9 17V8h3.5a2.5 2.5 0 0 1 0 5H9M15 7v9h-3.5"/>',
+      avg: '<path d="M5 20V11M12 20V5M19 20v-6"/><path d="M3 12h18" stroke-dasharray="2 2.5"/>',
+      min: '<path d="M12 4v12M7 11.5l5 5 5-5M5 20h14"/>',
+      max: '<path d="M12 20V8M7 12.5l5-5 5 5M5 4h14"/>',
+      first: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="15" r="1.3" fill="currentColor"/>',
+      last: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2.2 2.2L15.5 13"/>',
+      every: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/><path d="M12 8v4l2.5 1.5"/>',
+      days: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="2.4"/>',
+      hours: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+      fav: '<path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z" fill="#f59a1b" stroke="#1f4a1e"/>'
+    };
+    function siIcon(k) { return '<span style="flex:0 0 auto;width:32px;height:32px;border-radius:11px;background:#fde7c3;display:inline-flex;align-items:center;justify-content:center;color:#1f4a1e;box-shadow:inset 0 0 0 1px #f2c98a"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SI[k] + '</svg></span>'; }
     function ordCustSummary(list) {
       if (!list.length) return '';
       var sum = 0, first = Infinity, last = 0, dishes = {}, days = {}, hrs = {}, DN = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
@@ -2737,16 +2751,16 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var topDay = Object.keys(days).sort(function (a, b) { return days[b] - days[a]; })[0], topHr = Object.keys(hrs).sort(function (a, b) { return hrs[b] - hrs[a]; })[0];
       var mx = Math.max.apply(null, list.map(function (o) { return Number(o.total) || 0; })), mn = Math.min.apply(null, list.map(function (o) { return Number(o.total) || 0; }));
       var gap = list.length > 1 && isFinite(first) ? Math.round((last - first) / 86400000 / (list.length - 1)) : 0;
-      var row = function (lbl, v) { return '<div>' + lbl + ': <b>' + v + '</b></div>'; }, sh = function (n) { return Math.round(n) + ' ש"ח'; };
+      var row = function (k, lbl, v) { return '<div style="display:flex;gap:10px;align-items:flex-start;margin:7px 0">' + siIcon(k) + '<div style="flex:1 1 0;min-width:0;padding-top:3px;line-height:1.5">' + lbl + ': <b>' + v + '</b></div></div>'; }, sh = function (n) { return Math.round(n) + ' ש"ח'; };
       return '<div style="margin-top:10px;line-height:1.7"><b>סיכום לקוח</b>' +
-        row('סה"כ הזמנות', list.length) +
-        row('סה"כ סכום', sh(sum)) +
-        row('ממוצע להזמנה', sh(sum / list.length)) +
-        row('הזמנה קטנה', sh(mn)) +
-        row('הזמנה גדולה', sh(mx)) +
-        (isFinite(first) ? row('הזמנה ראשונה', dmyOnly(first)) + row('הזמנה אחרונה', dmyOnly(last)) + (gap ? row('בממוצע מזמין כל', gap + ' ימים') : '') : '') +
-        (topDay != null ? row('ימי הזמנה', Object.keys(days).sort(function (x, y) { return days[y] - days[x]; }).map(function (d) { return DN[d] + ' (' + days[d] + ')'; }).join(' · ')) + row('שעות הזמנה', Object.keys(hrs).sort(function (x, y) { return hrs[y] - hrs[x]; }).map(function (h) { return '\u2066' + pad2(h) + ':00–' + pad2(Number(h) + 4) + ':00\u2069 (' + hrs[h] + ')'; }).join(' · ')) : '') +
-        '<div>הכי אוהב:</div>' + (top.length ? top.map(function (n) { return '<div style="padding-right:14px"><b>' + esc(n) + '</b> (' + dishes[n] + ')</div>'; }).join('') : '<div style="padding-right:14px">—</div>') + '</div>';
+        row('orders', 'סה"כ הזמנות', list.length) +
+        row('sum', 'סה"כ סכום', sh(sum)) +
+        row('avg', 'ממוצע להזמנה', sh(sum / list.length)) +
+        row('min', 'הזמנה קטנה', sh(mn)) +
+        row('max', 'הזמנה גדולה', sh(mx)) +
+        (isFinite(first) ? row('first', 'הזמנה ראשונה', dmyOnly(first)) + row('last', 'הזמנה אחרונה', dmyOnly(last)) + (gap ? row('every', 'בממוצע מזמין כל', gap + ' ימים') : '') : '') +
+        (topDay != null ? row('days', 'ימי הזמנה', Object.keys(days).sort(function (x, y) { return days[y] - days[x]; }).map(function (d) { return DN[d] + ' (' + days[d] + ')'; }).join(' · ')) + row('hours', 'שעות הזמנה', Object.keys(hrs).sort(function (x, y) { return hrs[y] - hrs[x]; }).map(function (h) { return '\u2066' + pad2(h) + ':00–' + pad2(Number(h) + 4) + ':00\u2069 (' + hrs[h] + ')'; }).join(' · ')) : '') +
+        '<div style="display:flex;gap:10px;align-items:flex-start;margin:7px 0">' + siIcon('fav') + '<div style="flex:1 1 0;min-width:0;padding-top:3px;line-height:1.5">הכי אוהב:' + (top.length ? top.map(function (n) { return '<div><b>' + esc(n) + '</b> (' + dishes[n] + ')</div>'; }).join('') : '<div>—</div>') + '</div></div></div>';
     }
     function paint() { paintCore(); chrome(); }
     function paintCore() {
