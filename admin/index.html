@@ -1029,7 +1029,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs137';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs142';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1867,8 +1867,8 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function uicKey(s) { return String(s || '').replace(/[\u2066\u2069]/g, '').replace(/^1 /, '').replace(/^חצי /, '\u00BD ').trim(); }
   function uicImg(k, tb) { return UIC[k] ? '<img class="uic' + (tb ? ' uicT' : '') + (/כוס/.test(k) ? ' uicC' : '') + '" alt="" src="' + UIC[k] + '">' : ''; }
   var VEGEM = { 'תפוח אדמה': '\uD83E\uDD54', 'בצל': '\uD83E\uDDC5', 'חציל': '\uD83C\uDF46' };
+  function vegEm(n) { var m = String(n || '').match(/^(תפוח אדמה|בצל|חציל) (קטן|בינוני|גדול)$/); return m ? ' <span style="font-size:' + ({ 'קטן': '.7em', 'בינוני': '1em', 'גדול': '1.5em' })[m[2]] + ';line-height:0;vertical-align:middle">' + VEGEM[m[1]] + '</span>' : ''; }
   function uic(s) {
-    var vm = String(s || '').replace(/[\u2066\u2069]/g, '').match(/^(תפוח אדמה|בצל|חציל) (קטן|בינוני|גדול)$/); if (vm) return ' ' + VEGEM[vm[1]];
     var mm = uicKey(s).match(/^(\d+)([\u00BC\u00BD\u00BE\u2153\u2154]?) (כפיות|כפות|כוסות)$/);   // כמות שלמה / מספר מעורב: איור לכל יחידה שלמה + איור לשבר
     if (mm) {
       var tb2 = mm[3] === 'כפות', base = mm[3] === 'כוסות' ? 'כוס' : 'כפית', n = Number(mm[1]), o = '';
@@ -1887,7 +1887,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       BOM_PRODS.push('\u215B ' + u[0], '\u00BC ' + u[0], '\u2153 ' + u[0], '\u00BD ' + u[0], '\u2154 ' + u[0], '\u00BE ' + u[0], u[0], u[0] + ' שטוחה');
       for (var q = 1.25; q <= 4; q += 0.25) { var w = Math.floor(q), fr = FR[Math.round((q - w) * 4)]; BOM_PRODS.push('\u2066' + w + fr + '\u2069 ' + (q > 1 ? u[1] : u[0])); }
     });
-    BOM_PRODS = BOM_PRODS.filter(function (x, i, arr) { return x !== null && arr.indexOf(x) === i; }).concat(['\u00BC כוס', '\u2153 כוס', '\u00BD כוס', '\u00BE כוס', 'כוס', 'קורט', 'קורט נדיב', 'כפית שטוחה', 'כפית כמעט מלאה (0.9 כפית)', 'כוס חד פעמית (שתייה קרה)', 'ק"ג', 'שקית', 'חבילה', 'מגשית', 'צרור', 'בקבוק', 'מארז', 'מיכל'].concat(['תפוח אדמה', 'בצל', 'חציל'].reduce(function (r, n) { return r.concat([n + ' קטן', n + ' בינוני', n + ' גדול']); }, [])), BOM_BOXES);
+    BOM_PRODS = BOM_PRODS.filter(function (x, i, arr) { return x !== null && arr.indexOf(x) === i; }).concat(['\u00BC כוס', '\u2153 כוס', '\u00BD כוס', '\u2154 כוס', '\u00BE כוס', 'כוס'].concat((function () { var o = [], FR = [['', 0], ['\u00BC', .25], ['\u2153', 1 / 3], ['\u00BD', .5], ['\u2154', 2 / 3], ['\u00BE', .75]]; for (var w = 1; w <= 4; w++) FR.forEach(function (f) { var q = w + f[1]; if (q > 1 && q <= 4) o.push('\u2066' + w + f[0] + '\u2069 כוסות'); }); return o; })(), ['קורט', 'קורט נדיב', 'כפית שטוחה', 'כפית כמעט מלאה (0.9 כפית)', 'כוס חד פעמית (שתייה קרה)', 'ק"ג', 'שקית', 'חבילה', 'מגשית', 'צרור', 'בקבוק', 'מארז', 'מיכל']), BOM_BOXES);
   })();
   var BOM_CATS = ["ירקות", "לימון", "בצל (לבן / סגול)", "שום", "עלים ירוקים", "פלפל חריף", "סלק", "פטריות", "עשבי תיבול", "מכולת לחים", "שימורים", "מכולת יבשים", "שמנים", "מיצים ורטבים", "שמרים", "מים", "ביצים", "תבלינים", "קפואים", "בשר, עוף ודגים"];
   var BOM = [{ name: 'אורז בסמטי', raw: 133, unit: 'גרם', prod: "קופסא לתוספות 500 גר'", cat: 'מכולת יבשים' }];
@@ -1895,10 +1895,10 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function bomHtml() {
     function bomRow(b, i) {
       var pp = b.prod === 'כפית' || b.prod === 'כף' ? '1 ' + b.prod : b.prod, nn = Number(b.raw) || 0, uu = bomUnitTxt(b.unit, nn);
-      var sA = esc(pp) + uic(pp), sB = esc(nn === 1 && /^[\u2066\u215B\u2153\u00BC-\u00BE\d]/.test(uu) ? uu : nn + ' ' + uu) + uic(uu);
-      var isM = function (s) { return /(^|\s)(כפית|כפיות|כף|כפות|כוס|כוסות|קורט)(\s|$)|[\u00BC-\u00BE\u215B\u2153]/.test(String(s).replace(/[\u2066\u2069]/g, '')); };
+      var sA = esc(pp) + uic(pp), sB = esc(nn === 1 && /^[\u2066\u215B\u2153\u2154\u00BC-\u00BE\d]/.test(uu) ? uu : nn + ' ' + uu) + uic(uu);
+      var isM = function (s) { return /(^|\s)(כפית|כפיות|כף|כפות|כוס|כוסות|קורט)(\s|$)|[\u00BC-\u00BE\u215B\u2153\u2154]/.test(String(s).replace(/[\u2066\u2069]/g, '')); };
       if (isM(uu) && !isM(pp)) { var sw = sA; sA = sB; sB = sw; }   // כפיות / כפות / כוסות תמיד מימין ל-=, גרם / מ"ל משמאל
-      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>: ' + sA + ' = ' + sB + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
+      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>' + vegEm(b.name) + ': ' + sA + ' = ' + sB + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
     }
     var groups = BOM_CATS.slice(), rows = '';
     BOM.forEach(function (b) { if (b.cat && groups.indexOf(b.cat) < 0) groups.push(b.cat); });
@@ -1911,24 +1911,25 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     BOM.forEach(function (b, i) { if (!b.cat) noCat += bomRow(b, i); });
     if (noCat) rows += '<div class="tip"><div class="tiph">ללא קטגוריה</div></div>' + noCat;
     var UL = BOM_PRODS.slice(); BOM.forEach(function (b) { var u = b.unit === 'גרם' ? "גר'" : b.unit; if (u && UL.indexOf(u) < 0) UL.push(u); });   // רשימת יחידות אחת לשני השדות
-    var isVegU = function (u) { return /^(תפוח אדמה|בצל|חציל) (קטן|בינוני|גדול)$/.test(u); };
-    var uopts = UL.filter(function (u) { return !isVegU(u); }).map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('') + ['תפוח אדמה', 'בצל', 'חציל'].map(function (n) { return '<optgroup label="' + VEGEM[n] + ' ' + n + '">' + UL.filter(function (u) { return isVegU(u) && u.indexOf(n + ' ') === 0; }).map(function (u) { return '<option value="' + esc(u) + '">' + VEGEM[n] + ' ' + esc(u.slice(n.length + 1)) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+    var uopts = UL.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('');
     var UW = 'flex:0 1 13em;min-width:9em';
     var nameSel = '';
     if ((COSTS.prods || []).length) {   // חומר גלם: כל הרכיבים מהרכב מנות (פרודוקטים)
       nameSel = '<select id="bomname" aria-label="חומר גלם"><option value="">בחר חומר גלם</option>' + PN_CATS.concat([['', 'אחר']]).map(function (c) {
-        var a = COSTS.prods.filter(function (p) { return c[0] ? p.cat === c[0] : !PN_CATS.some(function (k) { return k[0] === p.cat; }); }); if (!a.length) return '';
-        return '<optgroup label="' + esc(c[1]) + '">' + a.map(function (p) { return '<option>' + esc(p.name || '—') + '</option>'; }).join('') + '</optgroup>';
+        var a = COSTS.prods.filter(function (p) { return c[0] ? p.cat === c[0] : !PN_CATS.some(function (k) { return k[0] === p.cat; }); }), ex = '';
+        if (c[0] === 'veg') ['תפוח אדמה', 'בצל', 'חציל'].forEach(function (n) { ['קטן', 'בינוני', 'גדול'].forEach(function (s) { var nm = n + ' ' + s; if (!a.some(function (p) { return p.name === nm; })) ex += '<option value="' + nm + '">' + VEGEM[n] + ' ' + nm + '</option>'; }); });
+        if (!a.length && !ex) return '';
+        return '<optgroup label="' + esc(c[1]) + '">' + ex + a.map(function (p) { return '<option>' + esc(p.name || '—') + '</option>'; }).join('') + '</optgroup>';
       }).join('') + '</select>';
     } else nameSel = '<input id="bomname" type="text" maxlength="40">';
     var form = '<div class="rc bomf"><h3 style="margin:0 0 6px">שורה חדשה</h3>' +
       '<div class="bomrow"><label class="field" style="flex:0 0 3.4em"><span>כמות</span><input id="bomlq" type="number" min="0" step="any" inputmode="decimal" value="1"></label>' +
       '<label class="field" style="flex:1 1 0;min-width:0"><span>יחידה<i id="bomprodic"></i></span><select id="bomprod">' + uopts + '</select></label>' +
       '<label class="field" style="flex:1.2 1 0;min-width:0"><span>חומר גלם</span>' + nameSel + '</label></div>' +
-      '<div style="text-align:center;font-weight:900;font-size:2.6rem;line-height:1;margin:2px 0 18px" aria-hidden="true">=</div>' +
-      '<div class="bomrow" style="flex-wrap:wrap"><label class="field" style="flex:0 0 4em"><span>כמות</span><input id="bomraw" type="number" min="0" step="any" inputmode="decimal"></label>' +
-      '<label class="field" style="' + UW + '"><span>יחידת מידה<i id="bomunitic"></i></span><select id="bomunit">' + uopts + '</select></label></div>' +
-      '<div class="bomrow"><label class="field" style="flex:1"><span>קטגוריה</span><select id="bomcat">' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label></div>' +
+      '<div style="text-align:center;font-weight:900;font-size:2.6rem;line-height:1;margin:8px 0 5px" aria-hidden="true">=</div>' +
+      '<div class="bomrow"><label class="field" style="flex:0 0 3.4em"><span>כמות</span><input id="bomraw" type="number" min="0" step="any" inputmode="decimal"></label>' +
+      '<label class="field" style="flex:1 1 0;min-width:0"><span>יחידה<i id="bomunitic"></i></span><select id="bomunit">' + uopts + '</select></label>' +
+      '<label class="field" style="flex:1.2 1 0;min-width:0"><span>קטגוריה</span><select id="bomcat">' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="bomrow"><label class="field" style="flex:1"><span>יחידת מידה חדשה (אופציונלי)</span><input id="bomnewunit" type="text" maxlength="20" placeholder="למשל: חופן"></label></div>' +
       '<button type="button" class="btn" id="bomadd" style="margin-top:6px">➕ הוסף</button></div>';
     return '<section class="rcat"><h2>BOM</h2>' + rows + form + '</section>';
@@ -2447,7 +2448,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v19.12-22:15 · thumbs137</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v19.12-23:05 · thumbs142</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
