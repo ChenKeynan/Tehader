@@ -1029,7 +1029,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs142';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs143';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1917,7 +1917,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     if ((COSTS.prods || []).length) {   // חומר גלם: כל הרכיבים מהרכב מנות (פרודוקטים)
       nameSel = '<select id="bomname" aria-label="חומר גלם"><option value="">בחר חומר גלם</option>' + PN_CATS.concat([['', 'אחר']]).map(function (c) {
         var a = COSTS.prods.filter(function (p) { return c[0] ? p.cat === c[0] : !PN_CATS.some(function (k) { return k[0] === p.cat; }); }), ex = '';
-        if (c[0] === 'veg') ['תפוח אדמה', 'בצל', 'חציל'].forEach(function (n) { ['קטן', 'בינוני', 'גדול'].forEach(function (s) { var nm = n + ' ' + s; if (!a.some(function (p) { return p.name === nm; })) ex += '<option value="' + nm + '">' + VEGEM[n] + ' ' + nm + '</option>'; }); });
+        if (c[0] === 'veg') ['תפוח אדמה', 'בצל', 'חציל'].forEach(function (n) { ['קטן', 'בינוני', 'גדול'].forEach(function (s) { var nm = n + ' ' + s; if (!a.some(function (p) { return p.name === nm; })) ex += '<option value="' + nm + '" style="font-size:' + ({ 'קטן': '.8em', 'בינוני': '1em', 'גדול': '1.4em' })[s] + '">' + VEGEM[n] + ' ' + nm + '</option>'; }); });
         if (!a.length && !ex) return '';
         return '<optgroup label="' + esc(c[1]) + '">' + ex + a.map(function (p) { return '<option>' + esc(p.name || '—') + '</option>'; }).join('') + '</optgroup>';
       }).join('') + '</select>';
@@ -2448,7 +2448,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v19.12-23:05 · thumbs142</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v19.12-23:15 · thumbs143</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
