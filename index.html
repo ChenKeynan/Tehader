@@ -694,11 +694,12 @@ nav.rcnav .row { padding-bottom: 10px; }
 .cdc { flex: none; white-space: nowrap; font-weight: 700; font-size: calc(.9rem + 1pt); }
 .stm .stmr { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .stm .stmr:first-of-type { border-top: 0; }
-.stm .stmr > span { white-space: nowrap; flex: none; }
+.stm .stmr > span:not(.gg) { white-space: nowrap; flex: none; }
+.stm .stmr > .gg { flex: 1 1 auto; max-width: none; min-width: 120px; }
 .stm .stmr b.stv { display: flex; align-items: flex-start; flex: 1; min-width: 0; justify-content: flex-end; }
 .stm .stv1 { white-space: nowrap; flex: none; }
 .stm .stv2 { min-width: 0; }
-.gg { flex: 1 1 auto; min-width: 120px; max-width: 230px; align-self: flex-start; margin: -3px 4px 0; }   /* המשולש העליון בדיוק 3px מתחת לקו המפריד (6px padding של השורה - 3px) */
+.gg { flex: 1 1 auto; min-width: 120px; max-width: none; align-self: flex-start; margin: -3px 8px 0; }   /* המשולש העליון בדיוק 3px מתחת לקו המפריד (6px padding של השורה - 3px) */
 .gg .ggb { position: relative; display: block; height: 15px; margin: 7px 0; border-radius: 8px; background: linear-gradient(to left, #12702f 0%, #12702f 6%, #4f9a34 30%, #f2a31b 50%, #d4491a 72%, #8f1d14 94%, #8f1d14 100%); }
 .lvp { display: inline-block; padding: 2px 9px; border-radius: 999px; color: #fff; font-weight: 800; font-size: .74rem; white-space: nowrap; }
 .lvp.lv0 { background: #8f1d14; } .lvp.lv1 { background: #d4491a; } .lvp.lv2 { background: #e89a0c; } .lvp.lv3 { background: #4f9a34; } .lvp.lv4 { background: #12702f; }
@@ -1028,7 +1029,7 @@ section.rcat .rc { text-align: right; }
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs146';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs149';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1879,7 +1880,7 @@ section.rcat .rc { text-align: right; }
     return uic1(s);
   }
   function uic1(s) { var k = uicKey(s), tb = /(^|\s)כף( שטוחה)?$/.test(k); if (tb) k = k.replace('כף', 'כפית'); return UIC[k] ? ' <img class="uic' + (tb ? ' uicT' : '') + (/כוס/.test(k) ? ' uicC' : '') + '" alt="" src="' + UIC[k] + '">' : ''; }   // כף: אותו איור מוגדל ב-50%
-  document.addEventListener('change', function (e) { var t = e.target; if (t && (t.id === 'bomprod' || t.id === 'bomunit')) { var w = document.getElementById(t.id + 'ic'); if (w) w.innerHTML = uic(t.value); } if (t && t.id === 'bomname') { var w2 = document.getElementById('bomnameic'); if (w2) w2.innerHTML = vegEm(t.value) + spEm(t.value); } });
+  document.addEventListener('change', function (e) { var t = e.target; if (t && (t.id === 'bomprod' || t.id === 'bomunit')) { var w = document.getElementById(t.id + 'ic'); if (w) w.innerHTML = uic(t.value); } if (t && t.id === 'bomname') { var w2 = document.getElementById('bomnameic'); if (w2) w2.innerHTML = spEm(t.value); } });
   var BOM_BOXES = ["קופסא לסלט 250 גר'", "קופסא לסלט 500 גר'", "קופסא לתוספות 500 גר'", "קופסא לתוספות 1000 גר'"];
   var BOM_PRODS = ['יחידה', "גר'", 'מ"ל'];
   (function () {   // כפיות וכפות: 1/8, 1/4, 1/2, 3/4, כפית, ואז בקפיצות של רבע עד 4
@@ -1899,7 +1900,7 @@ section.rcat .rc { text-align: right; }
       var sA = esc(pp) + uic(pp), sB = esc(nn === 1 && /^[\u2066\u215B\u2153\u2154\u00BC-\u00BE\d]/.test(uu) ? uu : nn + ' ' + uu) + uic(uu);
       var isM = function (s) { return /(^|\s)(כפית|כפיות|כף|כפות|כוס|כוסות|קורט)(\s|$)|[\u00BC-\u00BE\u215B\u2153\u2154]/.test(String(s).replace(/[\u2066\u2069]/g, '')); };
       if (isM(uu) && !isM(pp)) { var sw = sA; sA = sB; sB = sw; }   // כפיות / כפות / כוסות תמיד מימין ל-=, גרם / מ"ל משמאל
-      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><b>' + esc(b.name) + '</b>' + vegEm(b.name) + spEm(b.name) + ': ' + sA + ' = ' + sB + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
+      return '<div class="rc bomr" style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span>' + (vegEm(b.name) + spEm(b.name)).replace(/^ /, '') + ' <b>' + esc(b.name) + '</b>: ' + sA + ' = ' + sB + '</span>' + (b.cat ? '' : '<select class="bomcs" data-bomcat="' + i + '" aria-label="קטגוריה"><option value="">בחר קטגוריה</option>' + BOM_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>') + '<button type="button" class="pdel" data-bomdel="' + i + '" aria-label="מחק שורה">✕</button></div>';
     }
     var groups = BOM_CATS.slice(), rows = '';
     BOM.forEach(function (b) { if (b.cat && groups.indexOf(b.cat) < 0) groups.push(b.cat); });
@@ -2274,7 +2275,7 @@ section.rcat .rc { text-align: right; }
       sel('cqtr', 'q', 'רבעון', qs.map(function (q) { var p = q.split('-'); return ['Q:' + q, 'רבעון ' + p[1] + '/' + p[0].slice(2)]; })) +
       sel('cyr', 'y', 'שנה', ys.map(function (y) { return ['Y:' + y, cPeriodLbl('Y:' + y)]; })) + '</div></div>';
   }
-  function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + money2(v) + ' ₪</b></div>'; }
+  function cRow(lbl, v, cls, gauge) { return '<div class="stmr ' + (cls || '') + '"><span>' + lbl + '</span>' + (gauge || '') + '<b class="' + (v < 0 ? 'neg' : '') + '" dir="ltr">' + (function (s) { return s.charAt(0) === '-' ? '-₪ ' + s.slice(1) : '₪ ' + s; })(String(money2(v))) + '</b></div>'; }
   // סרגל צבעים: ירוק (טוב) ← כתום (בינוני) ← אדום (גרוע). הספים נלקחים מ-cTh ואפשר לשנות אותם בבדיקת הרווחיות
   // רכיבים שיש להם BOM: מופיעה לידם תווית BOM שמעבירה ללשונית BOM במזווה
   document.addEventListener('load', function (e) {
@@ -2449,7 +2450,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v19.12-23:55 · thumbs146</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v20.12-20:05 · thumbs149</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
