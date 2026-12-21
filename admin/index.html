@@ -1038,7 +1038,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs153';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs154';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1287,7 +1287,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       if (!pk) { m0.className = 'msg err'; m0.textContent = 'יש להזין מספר טלפון תקין'; return; }
       if (!confirm('להפסיק לקבל פרסום ודיוור מתהדר?')) return;
       b.disabled = true;
-      store.saveUnsub({ phone: pk, name: (phoneKey(mk0.phone) === pk && mk0.name) || '' }).then(function () { var m = mktGet(); if (phoneKey(m.phone) === pk) { m.consent = false; m.off = 1; mktSet(m); } m0.className = 'msg'; m0.textContent = 'הפסקנו את הדיוור. תודה!'; b.remove(); }).catch(function () { b.disabled = false; m0.className = 'msg err'; m0.textContent = 'ייתכן שכבר ביקשתם להפסיק, או שהפעולה לא הצליחה כרגע. אפשר לפנות אלינו ונטפל בזה.'; });
+      store.saveUnsub({ phone: pk, name: (phoneKey(mk0.phone) === pk && mk0.name) || '' }).then(function () { var m = mktGet(); if (phoneKey(m.phone) === pk) { m.consent = false; m.off = 1; mktSet(m); } m0.className = 'msg'; m0.textContent = 'הפסקנו את הדיוור. תודה!'; b.remove(); }).catch(function (er3) { try { console.error('unsub failed:', er3 && (er3.code || er3.message || er3)); } catch (x) { } b.disabled = false; m0.className = 'msg err'; m0.textContent = 'ייתכן שכבר ביקשתם להפסיק, או שהפעולה לא הצליחה כרגע. אפשר לפנות אלינו ונטפל בזה.'; });
     };
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-legal]')) { e.preventDefault(); legalOpen(); } });
@@ -1616,7 +1616,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now(), coupon: 'WELCOME5' };
       mktSet(rec);
       try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }
-      try { store.saveSignup({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
+      try { store.saveSignup({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email }).catch(function (er2) { try { console.error('signup failed:', er2 && (er2.code || er2.message || er2)); } catch (x) { } }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
       d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה אחת (שימוש חד פעמי). הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
       d.querySelector('#mkok2').addEventListener('click', function () { d.remove(); });
       d.querySelector('#mkcp').addEventListener('click', function (e) { try { navigator.clipboard.writeText('WELCOME5'); e.target.textContent = 'הועתק ✓'; } catch (x) { } });
@@ -2496,7 +2496,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v21.12-22:40 · thumbs153</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v21.12-23:00 · thumbs154</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
