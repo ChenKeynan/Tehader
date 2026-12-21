@@ -978,6 +978,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       watchCoupons: function (cb) { cb(lsGet('salads.coupons', DEMO_COUPONS)); },
       saveCoupon: function (c) { var a = lsGet('salads.coupons', DEMO_COUPONS).filter(function (x) { return x.code !== c.code; }); a.push(c); lsSet('salads.coupons', a); return Promise.resolve(); },
       watchCustomers: function (cb) { cb(lsGet('salads.customers', [])); },
+      saveSignup: function (u) { var a = lsGet('salads.signups', []).filter(function (x) { return x.phone !== u.phone; }); a.push(Object.assign({ ts: Date.now() }, u)); lsSet('salads.signups', a); return Promise.resolve(); }, watchSignups: function (cb) { cb(lsGet('salads.signups', [])); },
       saveUnsub: function (u) { var a = lsGet('salads.unsubs', []).filter(function (x) { return x.phone !== u.phone; }); a.push(u); lsSet('salads.unsubs', a); return Promise.resolve(); }, watchUnsubs: function (cb) { cb(lsGet('salads.unsubs', [])); },
       saveCustomer: function (c) { var a = lsGet('salads.customers', []), i = -1; a.forEach(function (x, j) { if (x.phone === c.phone) i = j; }); if (i >= 0) a[i] = Object.assign({}, a[i], c); else a.push(c); lsSet('salads.customers', a); return Promise.resolve(); },
       deleteCoupon: function (code) { lsSet('salads.coupons', lsGet('salads.coupons', DEMO_COUPONS).filter(function (x) { return x.code !== code; })); return Promise.resolve(); }
@@ -989,7 +990,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     return loadScript(base + 'app-compat.js').then(function () { return loadScript(base + 'firestore-compat.js'); }).then(function () { return loadScript(base + 'auth-compat.js'); }).then(function () { return CONFIG.appCheckKey ? loadScript(base + 'app-check-compat.js') : 0; }).then(function () {
       firebase.initializeApp(CONFIG.firebase);
       if (CONFIG.appCheckKey) { try { var AC = firebase.appCheck, prov = AC.ReCaptchaEnterpriseProvider ? new AC.ReCaptchaEnterpriseProvider(CONFIG.appCheckKey) : CONFIG.appCheckKey; firebase.appCheck().activate(prov, true); } catch (e) {} } var db = firebase.firestore(); fb = { db: db, auth: firebase.auth() };
-      var O = db.collection('orders'), C = db.collection('coupons'), P = db.collection('pulse'), ST = db.collection('settings'), RC = db.collection('recipes'), PN = db.collection('pantry'), CU = db.collection('customers'), UN = db.collection('unsubs');
+      var O = db.collection('orders'), C = db.collection('coupons'), P = db.collection('pulse'), ST = db.collection('settings'), RC = db.collection('recipes'), PN = db.collection('pantry'), CU = db.collection('customers'), UN = db.collection('unsubs'), SG = db.collection('signups');
       return {
         mode: 'firebase',
         saveOrder: function (o) { var d = Object.assign({}, o); d.ts = firebase.firestore.FieldValue.serverTimestamp(); var wr; if (o.coupon === 'WELCOME5') { var bt = db.batch(); bt.set(O.doc(o.id), d); bt.set(db.collection('welcomeUsed').doc(o.phone), { ts: firebase.firestore.FieldValue.serverTimestamp() }); wr = bt.commit(); } else wr = O.doc(o.id).set(d); return wr.then(function () { try { var pd = { ts: firebase.firestore.FieldValue.serverTimestamp() }; if (o.city) pd.city = o.city; P.doc(o.id).set(pd).catch(function () { }); } catch (e) { } }); },
@@ -1020,6 +1021,8 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         watchCoupons: function (cb) { C.onSnapshot(function (s) { cb(s.docs.map(function (d) { return d.data(); })); }, function (e) { cb(null, e); }); },
         saveCoupon: function (c) { return C.doc(c.code).set(c); },
         watchCustomers: function (cb) { CU.onSnapshot(function (s) { cb(s.docs.map(function (d) { return d.data(); })); }, function (e) { cb(null, e); }); },
+        saveSignup: function (u) { return SG.doc(u.phone).set({ phone: u.phone, name: u.name, email: u.email, ts: firebase.firestore.FieldValue.serverTimestamp() }); },
+        watchSignups: function (cb) { SG.onSnapshot(function (s) { cb(s.docs.map(function (d) { var x = d.data(); x.phone = d.id; x.ts = x.ts && x.ts.toMillis ? x.ts.toMillis() : Date.now(); return x; })); }, function () { cb([]); }); },
         saveUnsub: function (u) { return UN.doc(u.phone).set({ phone: u.phone, name: u.name, ts: firebase.firestore.FieldValue.serverTimestamp() }); },
         watchUnsubs: function (cb) { UN.onSnapshot(function (s) { cb(s.docs.map(function (d) { var x = d.data(); x.phone = d.id; x.ts = x.ts && x.ts.toMillis ? x.ts.toMillis() : Date.now(); return x; })); }, function () { cb([]); }); },
         saveCustomer: function (c) { return CU.doc(c.phone).set(JSON.parse(JSON.stringify(c)), { merge: true }); },
@@ -1035,7 +1038,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs151';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs153';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1595,23 +1598,25 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     if (document.getElementById('mk') || location.hash === '#admin') return;
     var d = document.createElement('div'); d.id = 'mk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'אישור קבלת פרסום ודיוור');
     d.innerHTML = '<div class="hkc"><h2>רוצים לשמוע על מבצעים?</h2><p class="mkgift">🎁 מצטרפים וזוכים ב-<b>5% הנחה</b> להזמנה</p>' +
-      '<input id="mkname" type="text" autocomplete="name" maxlength="40" placeholder="שם מלא" aria-label="שם מלא">' +
-      '<input id="mkphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="טלפון נייד" aria-label="טלפון נייד" dir="ltr">' +
-      '<input id="mkmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="כתובת מייל" aria-label="כתובת מייל" dir="ltr">' +
+      '<form id="mkform" autocomplete="on" method="post" action="#" novalidate><input id="mkname" name="name" type="text" autocomplete="name" maxlength="40" placeholder="שם מלא" aria-label="שם מלא">' +
+      '<input id="mkphone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="טלפון נייד" aria-label="טלפון נייד" dir="ltr">' +
+      '<input id="mkmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="כתובת מייל" aria-label="כתובת מייל" dir="ltr">' +
       '<div class="mkr"><span>אני מאשר/ת קבלת פרסום ודיוור. אפשר להפסיק בכל רגע.</span><button type="button" class="sw" id="mksw" role="switch" aria-checked="false" aria-label="אישור פרסום ודיוור"><i></i></button></div>' +
-      '<div class="mkerr" id="mkerr" aria-live="polite"></div><div class="mkb"><button type="button" id="mkok" disabled>אישור</button><button type="button" id="mkno">לא תודה</button></div></div>';
+      '<div class="mkerr" id="mkerr" aria-live="polite"></div><div class="mkb"><button type="submit" id="mkok" disabled>אישור</button><button type="button" id="mkno">לא תודה</button></div></form></div>';
     document.body.appendChild(d);
     var sw = d.querySelector('#mksw'), ok = d.querySelector('#mkok'), nm = d.querySelector('#mkname'), ph = d.querySelector('#mkphone'), mail = d.querySelector('#mkmail'), er = d.querySelector('#mkerr');
+    d.querySelector('#mkform').addEventListener('submit', function (e) { e.preventDefault(); if (!ok.disabled) ok.click(); });
     function mobile() { var p = validPhone(ph.value.trim()); return p && /^05\d{8}$/.test(p) ? p : null; }
     function valid() { return nm.value.trim().length >= 2 && mobile() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()); }
     function upd() { ok.disabled = !(sw.classList.contains('on') && valid()); }
     sw.addEventListener('click', function () { var on = !sw.classList.contains('on'); sw.classList.toggle('on', on); sw.setAttribute('aria-checked', String(on)); upd(); });
-    [nm, ph, mail].forEach(function (i) { i.addEventListener('input', function () { er.textContent = ''; upd(); }); });
+    [nm, ph, mail].forEach(function (i) { i.addEventListener('input', function () { er.textContent = ''; upd(); }); i.addEventListener('change', function () { upd(); }); });
     ok.addEventListener('click', function () {
       if (ok.disabled) return;
       var rec = { asked: 1, consent: true, name: nm.value.trim().slice(0, 40), phone: mobile(), email: mail.value.trim().slice(0, 80), ts: Date.now(), coupon: 'WELCOME5' };
       mktSet(rec);
-      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
+      try { store.saveCustomer({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email, consent: true, consentTs: rec.ts, mktOff: false }).catch(function () { }); } catch (e) { }
+      try { store.saveSignup({ phone: phoneKey(rec.phone), name: rec.name, email: rec.email }).catch(function () { }); } catch (e) { }   // אם השרת לא מאשר כתיבה, ההסכמה תירשם עם ההזמנה הראשונה
       d.querySelector('.hkc').innerHTML = '<h2>תודה, ' + esc(rec.name.split(' ')[0]) + '! 🎉</h2><p>קוד ההנחה שלך: <b dir="ltr" style="letter-spacing:1px;font-size:1.2rem">WELCOME5</b><br>5% הנחה להזמנה אחת (שימוש חד פעמי). הקוד יוזן בשבילך בקופה.</p><div class="mkb"><button type="button" id="mkcp">העתק קוד</button><button type="button" id="mkok2">סגור</button></div>';
       d.querySelector('#mkok2').addEventListener('click', function () { d.remove(); });
       d.querySelector('#mkcp').addEventListener('click', function (e) { try { navigator.clipboard.writeText('WELCOME5'); e.target.textContent = 'הועתק ✓'; } catch (x) { } });
@@ -2419,7 +2424,16 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   }
   function remStop() { remQueue = []; if (remBox) { remBox.remove(); remBox = null; } if (window._remTimer) { clearInterval(window._remTimer); window._remTimer = null; } }
   // ---- לקוחות לשיווק: נגזרים מההזמנות ונשמרים בנפרד (גם אם ההזמנה נמחקת); הדירוג נשמר ידנית ----
-  var CUSTOMERS = [], custReady = false, custErr = false, UNSUBS = [], leftToast = {};
+  var CUSTOMERS = [], custReady = false, custErr = false, UNSUBS = [], SIGNUPS = [], leftToast = {};
+  function applySignups() {
+    SIGNUPS.forEach(function (s) {
+      var c = CUSTOMERS.filter(function (x) { return x.phone === s.phone; })[0];
+      if (c && (c.consent || c.mktOff)) return;
+      var upd = { phone: s.phone, name: s.name || (c && c.name) || '', email: s.email || (c && c.email) || '', consent: true, consentTs: s.ts || Date.now(), mktOff: false };
+      if (c) Object.assign(c, upd); else CUSTOMERS.push(upd);
+      store.saveCustomer(upd).catch(function () { });
+    });
+  }
   function leftN() { return CUSTOMERS.filter(function (c) { return c.leftNew; }).length; }
   function applyUnsubs() {
     UNSUBS.forEach(function (u) {
@@ -2482,7 +2496,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v21.12-22:00 · thumbs151</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v21.12-22:40 · thumbs153</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -3082,12 +3096,13 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     });
     $('#ap').addEventListener('toggle', function (e) { var d = e.target; if (d && d.classList && d.classList.contains('rc') && d.open) { var sm = d.querySelector('summary'); if (sm) sm.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, true);
     function loadRecipes() { store.watchRecipes(function (r) { if (r) { RECIPES = r; if (tab === 'recipes') paint(); } }); }
+    function loadSignups() { store.watchSignups(function (u) { SIGNUPS = u || []; if (custReady) { applySignups(); if (tab === 'consent' || tab === 'customers') paint(); } }); }
     function loadUnsubs() { store.watchUnsubs(function (u) { UNSUBS = u || []; if (custReady) { applyUnsubs(); if (tab === 'consent') paint(); } }); }
     function loadPantry() { store.getPnSet().then(function (v) { if (v && Number(v.thr) > 0) { PN_THR = Number(v.thr); if (tab === 'pantry' && !pnForm) paint(); } }); store.watchPantry(function (r) { if (r) { PANTRY = r; if (tab === 'pantry' && !pnForm) paint(); } }); }
     function loadCustomers() {
       store.watchCustomers(function (c, err) {
         if (err) { custErr = true; if (tab === 'customers') paint(); return; }
-        custErr = false; CUSTOMERS = c || []; custReady = true; applyUnsubs(); if (tab === 'customers' || tab === 'consent') paint();
+        custErr = false; CUSTOMERS = c || []; custReady = true; applySignups(); applyUnsubs(); if (tab === 'customers' || tab === 'consent') paint();
         syncCustomers(orders, store, function () { if (store.mode === 'local') loadCustomers(); });
       });
     }
@@ -3101,7 +3116,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       if (tab === 'costs' || tab === 'cook') paint();
     });
     store.getBom().then(function (v) { if (v && Array.isArray(v.items)) { BOM = v.items; BOM.forEach(function (x) { if (!x.cat && bomNorm(x.name) === 'אורז בסמטי') x.cat = 'מכולת יבשים'; }); if (tab === 'bom') paint(); } });
-    loadRecipes(); loadPantry(); loadCustomers(); loadUnsubs();
+    loadRecipes(); loadPantry(); loadCustomers(); loadUnsubs(); loadSignups();
     if (window._rcSpy) window.removeEventListener('scroll', window._rcSpy);
     window._rcSpy = function () {
       var pan = tab === 'pantry';
