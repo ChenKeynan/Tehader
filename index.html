@@ -776,6 +776,7 @@ section.rcat .rc { text-align: right; }
 .pr .pn { flex: 1; min-width: 0; font-weight: 800; overflow-wrap: anywhere; }
 .pr .pmain { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .pr .ptop { display: flex; align-items: center; gap: 8px; }
+.pr .pnote { font-size: .72rem; line-height: 1.3; color: #7a6a4a; margin: -1px 0 3px; font-weight: 400; }
 .pr .pb { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px 10px; }
 .pr .pb { gap: 6px 0; }
 .pr .stepper { gap: 2px; padding: 2px; }
@@ -1035,7 +1036,7 @@ section.rcat .rc { text-align: right; }
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs154';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs156';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1859,9 +1860,14 @@ section.rcat .rc { text-align: right; }
   var PN_THR = 25;   // אחוז מהמינימום שמתחתיו מתחילים להמליץ. משותף לכל הבעלים (נשמר ב-settings/pantry)
   function pnThr() { return PN_THR; }
   function pnRec(it) { var mn = Number(it.min) || 0, sk = Number(it.stock) || 0; if (sk > mn * pnThr() / 100) return 0; return Math.max(0, pnRound(mn - sk)); }
+  /* שמות והערות קטנות מתחת לשם הפריט במזווה (תצוגה בלבד; לא משנה את הנתונים) */
+  var PN_INFO = {"מלח": {"n": "מלח", "t": "1 ק\"ג | סלית"}, "פלפל שחור": {"n": "פלפל שחור טחון", "t": "100 גר | במשקל"}, "פלפל שחור טחון": {"n": "פלפל שחור טחון", "t": "100 גר | במשקל"}, "כמון": {"n": "כמון", "t": "100 גר' | במשקל"}, "פפריקה מתוקה": {"n": "פפריקה מתוקה", "t": "100 גר' | במשקל"}, "בהרט": {"n": "בהרט", "t": "100 גר' | במשקל"}, "סוכר": {"n": "סוכר", "t": "1 ק\"ג | שופרסל"}, "כורכום": {"n": "כורכום", "t": "100 גר' | במשקל"}, "מלח גס": {"n": "מלח גס", "t": "1 ק\"ג | שופרסל"}, "פלפל שחור גרוס": {"n": "פלפל שחור גרוס", "t": "100 גר' | במשקל"}, "ראס אל חנות": {"n": "ראס אל חנות", "t": "100 גר' | במשקל"}, "מרק עוף": {"n": "מרק עוף", "t": "400 גר' | אסם"}, "בשר טחון": {"n": "בשר טחון", "t": "1 ק\"ג | נתח בשרים"}, "פרגיות": {"n": "פרגיות", "t": "1 ק\"ג | כללי"}, "חזה עוף": {"n": "חזה עוף", "t": "1 ק\"ג | כללי"}, "צלי כתף": {"n": "צלי כתף", "t": "1 ק\"ג | היימיט"}, "שוקיים": {"n": "שוקיים", "t": "1 ק\"ג | עוף הגליל"}, "דג מושט": {"n": "פילה אמנון (מושט) עם עור", "t": "יחידה כ-200 גר | רמי לוי"}, "פילה אמנון (מושט) עם עור": {"n": "פילה אמנון (מושט) עם עור", "t": "יחידה כ-200 גר | רמי לוי"}, "סלמון": {"n": "סלמון", "t": "1 ק\"ג | דגת הארץ"}, "שניצל עוף טרי": {"n": "שניצל עוף טרי", "t": "1 ק\"ג | כללי"}, "דלעת": {"n": "דלעת ארוזה", "t": "כ-600 גר' למארז | תקומה עשבי תיבול"}, "דלעת ארוזה": {"n": "דלעת ארוזה", "t": "כ-600 גר' למארז | תקומה עשבי תיבול"}, "קישוא": {"n": "קישוא", "t": "יחידות | כ-200 גר' ליחידה"}, "תפודים": {"n": "תפודים", "t": "שקית | כ-700 גר' | תקומה עשבי תיבול"}, "תפוח אדמה": {"n": "תפוח אדמה", "t": "1 ק\"ג | כ-175 גר' ליחידה בינונית | קטיף"}, "לימון": {"n": "לימון", "t": "1 ק\"ג | כ-115 גר' ליחידה בינונית | קטיף"}, "בצל": {"n": "בצל", "t": "1 ק\"ג | כ-118 גר' ליחידה בינונית | קטיף"}, "שום": {"n": "שום", "t": "מארז | 4 ראשים | כ-44 שיני שום | קטיף"}, "גזר": {"n": "גזר", "t": "1 ק\"ג | כ-80 גר' ליחידה בינונית | קטיף"}, "כרפס": {"n": "כרפס (סלרי)", "t": "יחידה | תקומה עשבי תיבול"}, "כרפס (סלרי)": {"n": "כרפס (סלרי)", "t": "יחידה | תקומה עשבי תיבול"}, "שמיר": {"n": "שמיר", "t": "יחידה | תקומה עשבי תיבול"}, "כוסברה": {"n": "כוסברה", "t": "יחידה | תקומה עשבי תיבול"}, "פטרוזיליה": {"n": "פטרוזיליה", "t": "יחידה | תקומה עשבי תיבול"}, "שומר": {"n": "שומר", "t": "1 ק\"ג | כ-200 גר' ליחידה בינונית | קטיף"}, "עגבניה": {"n": "עגבניה", "t": "1 ק\"ג | כ-160 גר' ליחידה בינונית | קטיף"}, "פלפל חריף": {"n": "פלפל חריף", "t": "1 ק\"ג | כ-25 גר' ליחידה בינונית | קטיף"}, "פלפל אדום": {"n": "פלפל אדום", "t": "1 ק\"ג | כ-165 גר' ליחידה בינונית | קטיף"}, "פלפל אדום חריף": {"n": "פלפל אדום חריף (צ'ילי)", "t": "מארז כ-70 גר' | כ-12.5 גר ליחידה | תקומה עשבי תיבול"}, "פלפל אדום חריף (צ'ילי)": {"n": "פלפל אדום חריף (צ'ילי)", "t": "מארז כ-70 גר' | כ-12.5 גר ליחידה | תקומה עשבי תיבול"}, "סלק": {"n": "סלק מבושל בואקום", "t": "מארז כ-500 גר' | קטיף"}, "סלק מבושל בואקום": {"n": "סלק מבושל בואקום", "t": "מארז כ-500 גר' | קטיף"}, "כרוב לבן": {"n": "כרוב לבן", "t": "1 ק\"ג | כ-1.35 ק\"ג ליחידה בינונית | קטיף"}, "כרוב סגול": {"n": "כרוב סגול", "t": "1 ק\"ג | כ-1.35 ק\"ג ליחידה בינונית | קטיף"}, "חציל": {"n": "חציל", "t": "1 ק\"ג | כ-330 גר' ליחידה בינונית | קטיף"}, "פלפל צהוב": {"n": "פלפל צהוב", "t": "1 ק\"ג | כ-165 גר' ליחידה בינונית | קטיף"}, "פלפל ירוק": {"n": "פלפל ירוק", "t": "1 ק\"ג | כ-165 גר' ליחידה בינונית | קטיף"}, "בטטה": {"n": "בטטה", "t": "1 ק\"ג | כ-185 גר' ליחידה בינונית | קטיף"}, "בצל סגול": {"n": "בצל סגול", "t": "1 ק\"ג | כ-135 גר' ליחידה בינונית | קטיף"}, "טימין טרי": {"n": "טימין טרי (קורנית)", "t": "מארז | כ-1.5 גר' לענף"}, "טימין טרי (קורנית)": {"n": "טימין טרי (קורנית)", "t": "מארז | כ-1.5 גר' לענף"}, "פטריות שמפיניון": {"n": "פטריות שמפיניון", "t": "מארז | כ-300 גר' למארז | קטיף"}};
+  function pnNorm(n) { return String(n || '').replace(/\s+/g, ' ').trim(); }
+  function pnInfo(n) { return PN_INFO[pnNorm(n)] || null; }
+  function pnDisp(n) { var i = pnInfo(n); return i ? i.n : n; }
   function pnRow(it) {
     return '<div class="pr" data-pid="' + esc(it.id) + '">' + (function () { var src = it.img || pnPic(it.name); return src ? '<img class="pi" alt="" src="' + esc(src) + '" onerror="var d=document.createElement(\'span\');d.className=\'pi\';d.textContent=\'📦\';this.replaceWith(d)">' : '<span class="pi" aria-hidden="true">📦</span>'; })() +
-      '<div class="pmain"><div class="ptop"><span class="pn">' + esc(it.name) + '</span><button type="button" class="pdel" data-pdel="' + esc(it.id) + '" aria-label="מחק פריט">✕</button></div>' +
+      '<div class="pmain"><div class="ptop"><span class="pn">' + esc(pnDisp(it.name)) + '</span><button type="button" class="pdel" data-pdel="' + esc(it.id) + '" aria-label="מחק פריט">✕</button></div>' + (function () { var i = pnInfo(it.name); return i ? '<div class="pnote">(' + esc(i.t) + ')</div>' : ''; })() +
       '<div class="pb"><span class="pm">מלאי מינימום: <b>' + (Number(it.min) || 0) + '</b> ' + pnUnitSel(it.unit || 'יחידה', 'data-punit') + '</span>' +
       '<span class="stepper"><button type="button" data-pstep="-1" aria-label="הפחת">−</button><input type="number" min="0" step="any" inputmode="decimal" data-pstock value="' + (Number(it.stock) || 0) + '" aria-label="מלאי קיים"><button type="button" data-pstep="1" aria-label="הוסף">+</button></span>' +
       '</div></div><span class="prec" data-prec>כמות מומלצת להזמנה: ' + pnRec(it) + '</span></div>';
@@ -1872,7 +1878,7 @@ section.rcat .rc { text-align: right; }
     var out = [];
     PN_CATS.forEach(function (c) {
       var a = PANTRY.filter(function (x) { return x.cat === c[0] && pnRec(x) > 0; });
-      if (a.length) out.push('*' + c[1] + '*\n' + a.map(function (x) { return '• ' + x.name + ' – ' + pnRec(x) + ' ' + pnUnitTxt(x.unit, pnRec(x)); }).join('\n'));
+      if (a.length) out.push('*' + c[1] + '*\n' + a.map(function (x) { return '• ' + pnDisp(x.name) + ' – ' + pnRec(x) + ' ' + pnUnitTxt(x.unit, pnRec(x)); }).join('\n'));
     });
     return out.length ? '🛒 רשימת קניות\n\n' + out.join('\n\n') : '';
   }
@@ -2493,7 +2499,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v21.12-23:00 · thumbs154</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v25.12-11:45 · thumbs156</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2774,7 +2780,7 @@ section.rcat .rc { text-align: right; }
     function ordCustLabel(c) { var ph = /^n:/.test(c.k) ? '' : ' · ' + c.k; return c.name + ph; }
     function ordCustBar() {
       var m = {}, k;
-      orders.forEach(function (o) { k = ordCustKey(o); if (!m[k]) m[k] = { k: k, name: o.name || '', n: 0, sum: 0 }; m[k].n++; m[k].sum += Number(o.total) || 0; m[k].name = o.name || m[k].name; });
+      orders.forEach(function (o) { k = ordCustKey(o); if (!m[k]) m[k] = { k: k, name: '', names: [], n: 0, sum: 0 }; m[k].n++; m[k].sum += Number(o.total) || 0; var nm0 = String(o.name || '').trim(); if (nm0 && m[k].names.indexOf(nm0) < 0) m[k].names.push(nm0); m[k].name = m[k].names.join(' / '); });
       var arr = Object.keys(m).map(function (x) { return m[x]; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'he'); }), cur = '';
       ordCustMap = {};
       arr.forEach(function (c) { var l = ordCustLabel(c); ordCustMap[l] = c.k; if (c.k === ordCust) cur = l; });
@@ -2983,7 +2989,8 @@ section.rcat .rc { text-align: right; }
     $('#ap').addEventListener('change', menuChange);
     function ordCustList(q) {   // רשימת לקוחות מותאמת (עובדת גם במובייל): מסננת לפי מה שהוקלד
       var box = $('#ordcustlist'); if (!box) return;
-      var s = String(q || '').trim(), sd = s.replace(/\D/g, ''), ks = Object.keys(ordCustMap).filter(function (l) { return !s || l.indexOf(s) >= 0 || (sd && l.replace(/\D/g, '').indexOf(sd) >= 0); });
+      var nz = function (x) { return String(x || '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\u00A0]/g, ' ').replace(/[\u0591-\u05C7]/g, '').replace(/["'\u05F3\u05F4]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); };
+      var s = nz(q), sd = s.replace(/\D/g, ''), toks = s.split(' ').filter(Boolean), ks = Object.keys(ordCustMap).filter(function (l) { var ln = nz(l); return !s || toks.every(function (t) { return ln.indexOf(t) >= 0; }) || (sd && l.replace(/\D/g, '').indexOf(sd) >= 0); });
       box.innerHTML = ks.length ? ks.map(function (l) { return '<div data-ordpick="' + esc(ordCustMap[l]) + '" style="padding:6px 12px;cursor:pointer;border-bottom:1px solid #eee3cf">' + esc(l) + '</div>'; }).join('') : '<div style="padding:6px 12px;color:#8a7a5a">לא נמצא לקוח</div>';
       box.hidden = false;
     }
