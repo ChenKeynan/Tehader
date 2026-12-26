@@ -908,7 +908,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       { id: 'm4', name: 'דג מושט', desc: 'דג מושט ברוטב מרוקאי', price: 20, img: '../images/dag-musht.jpg' },
       { id: 'm5', name: 'דג סלומון', desc: 'פילה סלומון בתיבול עדין', price: 30, img: '' },
       { id: 'm6', name: 'קציצות בשר', desc: 'קציצות בשר ברוטב עגבניות ופלפלים', price: 9, img: '../images/meatballs.jpg' },
-      { id: 'm7', name: 'סטייק פרגית', desc: 'סטייק פרגית עסיסי', price: 18, img: '' }
+      { id: 'm7', name: 'סטייק פרגית', desc: 'סטייק פרגית עסיסי', price: 18, img: '../images/steak-pargit.jpg' }
     ] },
     { id: 'challah', name: 'חלות', emoji: '🥖', items: [
       { id: 'c1', name: 'חלה ביתית', desc: 'חלה קלועה, מבריקה, מכוסה שומשום', price: 16, img: '../images/challah.jpg' },
@@ -1041,7 +1041,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs159';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs160';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -2504,7 +2504,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v26.12-18:52 · thumbs159</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v26.12-18:58 · thumbs160</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
