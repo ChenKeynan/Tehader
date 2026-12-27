@@ -1046,7 +1046,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs165';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs166';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1074,6 +1074,13 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       it.price = a; if (it.opts && it.opts[1] && b != null) it.opts[1].d = b - a;
     }); });
     setTimeout(syncPrices, 1500);
+  }
+  // אזהרה בניהול: סכום הפריטים בהזמנה לא שווה לסכום השורות (ייתכן שהלקוח שלח סכום נמוך) – מציג את הסכום הנכון לגבייה
+  function subWarn(o) {
+    var s = 0; (o.items || []).forEach(function (l) { s += (Number(l.price) || 0) * (Number(l.qty) || 0); });
+    if (!(o.items && o.items.length) || Math.abs(s - (Number(o.subtotal) || 0)) <= 0.011) return '';
+    var due = Math.max(0, s - (Number(o.discount) || 0)) + (Number(o.fee) || 0);
+    return '<div role="alert" style="background:#fde2e0;border:2px solid #c0392b;color:#7a1f14;border-radius:10px;padding:8px 10px;margin:6px 0;font-weight:800">⚠️ הסכום בהזמנה (' + money(o.total) + ') לא תואם לשורות. סכום השורות ' + money(s) + (o.discount ? ', אחרי הנחה ' : '') + (o.fee ? ' ועם משלוח ' : '') + ' – לגבות ' + money(due) + '</div>';
   }
   function menuSave() { return store.saveMenu(MENUX); }
   // טבלת מחירים לאימות בצד השרת: כללי Firestore בודקים שמחיר כל שורה בהזמנה זהה למחיר כאן (settings/prices). נכתבת רק מהניהול.
@@ -2535,7 +2542,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-18:05 · thumbs165</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-18:35 · thumbs166</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2874,7 +2881,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         if (ordCust && !shown.length) { ordCust = ''; shown = orders; }
         p.innerHTML = ordCustBar() + (ordCust ? ordCustSummary(shown) : '') + '</div>' + shown.map(function (o) {
           var tm = o.tsd ? hmdmy(new Date(o.tsd)) : '', pw = pickWhen(o.pickup, o.tsd) || o.pickup || '';
-          return '<div class="ord"><header><span>#' + esc(o.id) + ' · ' + esc(o.name) + '</span><span class="hr"><span class="st ' + esc(o.status) + '">' + esc(STAT[o.status] || o.status) + '</span><button type="button" class="trash" data-delord="' + esc(o.id) + '" aria-label="מחק הזמנה" title="מחק הזמנה">' + TRASH + '</button></span></header><div>📞 <a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></div><div class="ot sm"><span>תאריך ושעת הזמנה:</span><bdi dir="ltr">' + esc(tm) + '</bdi></div><div class="ot sm"><span>' + (o.delivery ? 'תאריך ושעת משלוח מבוקשת:' : 'תאריך ושעת איסוף מבוקשת:') + '</span><bdi dir="ltr">' + esc(pw) + '</bdi></div><div class="ot"><span>שיטת משלוח:</span><bdi>' + (o.delivery ? 'משלוח' + (o.zone ? ' לאזור ' + o.zone : '') + ' (' + money(o.fee) + ')' : 'איסוף עצמי') + '</bdi></div>' + (o.delivery ? '<div><b>כתובת: ' + esc(o.address) + (o.city && String(o.address).indexOf(o.city) < 0 ? ', ' + esc(o.city) : '') + '</b></div>' : '') + '<ul>' + o.items.map(function (i) { return '<li>' + i.qty + '× ' + esc(i.name) + (i.opt ? ' (' + esc(i.opt) + ')' : '') + '</li>'; }).join('') + '</ul>' + (o.coupon ? '<div><b>קופון ' + esc(o.coupon) + ' (−' + money(o.discount) + ')</b></div>' : '') + '<div class="ot"><span>סה"כ:</span><b>' + money(o.total) + '</b></div>' + (o.note ? '<div><b>הערה:</b><br><i style="text-decoration:underline">' + esc(o.note) + '</i></div>' : '') + '<div class="oacts">' + (o.phone ? '<a class="btn wabtn" target="_blank" rel="noopener" href="https://wa.me/' + waPhone(o.phone) + '?text=' + encodeURIComponent(custMsg(o)) + '">💬 ' + (o.status === 'ready' ? 'עדכן לקוח: ההזמנה מוכנה' : 'שלח הודעה ללקוח') + '</a>' : '') + (NEXT[o.status] ? '<button class="btn alt" data-adv="' + esc(o.id) + '" data-to="' + NEXT[o.status] + '">סמן: ' + STAT[NEXT[o.status]] + '</button>' : '') + '</div></div>';
+          return '<div class="ord"><header><span>#' + esc(o.id) + ' · ' + esc(o.name) + '</span><span class="hr"><span class="st ' + esc(o.status) + '">' + esc(STAT[o.status] || o.status) + '</span><button type="button" class="trash" data-delord="' + esc(o.id) + '" aria-label="מחק הזמנה" title="מחק הזמנה">' + TRASH + '</button></span></header>' + subWarn(o) + '<div>📞 <a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></div><div class="ot sm"><span>תאריך ושעת הזמנה:</span><bdi dir="ltr">' + esc(tm) + '</bdi></div><div class="ot sm"><span>' + (o.delivery ? 'תאריך ושעת משלוח מבוקשת:' : 'תאריך ושעת איסוף מבוקשת:') + '</span><bdi dir="ltr">' + esc(pw) + '</bdi></div><div class="ot"><span>שיטת משלוח:</span><bdi>' + (o.delivery ? 'משלוח' + (o.zone ? ' לאזור ' + o.zone : '') + ' (' + money(o.fee) + ')' : 'איסוף עצמי') + '</bdi></div>' + (o.delivery ? '<div><b>כתובת: ' + esc(o.address) + (o.city && String(o.address).indexOf(o.city) < 0 ? ', ' + esc(o.city) : '') + '</b></div>' : '') + '<ul>' + o.items.map(function (i) { return '<li>' + i.qty + '× ' + esc(i.name) + (i.opt ? ' (' + esc(i.opt) + ')' : '') + '</li>'; }).join('') + '</ul>' + (o.coupon ? '<div><b>קופון ' + esc(o.coupon) + ' (−' + money(o.discount) + ')</b></div>' : '') + '<div class="ot"><span>סה"כ:</span><b>' + money(o.total) + '</b></div>' + (o.note ? '<div><b>הערה:</b><br><i style="text-decoration:underline">' + esc(o.note) + '</i></div>' : '') + '<div class="oacts">' + (o.phone ? '<a class="btn wabtn" target="_blank" rel="noopener" href="https://wa.me/' + waPhone(o.phone) + '?text=' + encodeURIComponent(custMsg(o)) + '">💬 ' + (o.status === 'ready' ? 'עדכן לקוח: ההזמנה מוכנה' : 'שלח הודעה ללקוח') + '</a>' : '') + (NEXT[o.status] ? '<button class="btn alt" data-adv="' + esc(o.id) + '" data-to="' + NEXT[o.status] + '">סמן: ' + STAT[NEXT[o.status]] + '</button>' : '') + '</div></div>';
         }).join('');
       } else if (tab === 'coupons') {
         p.innerHTML = '<div class="tblwrap"><table class="tbl cpt"><tr><th>קוד</th><th>הנחה</th><th>מינימום</th><th class="nw">תוקף</th><th></th></tr>' + coupons.map(function (c) { return '<tr><td><b>' + esc(c.code) + '</b></td><td>' + (c.type === 'percent' ? c.value + '%' : money(c.value)) + '</td><td>' + (c.min ? money(c.min) : '—') + '</td><td class="nw">' + esc(c.expires ? dmy(c.expires) : '—') + '</td><td><button class="opt" data-del="' + esc(c.code) + '">מחק</button></td></tr>'; }).join('') + '</table></div>' +
