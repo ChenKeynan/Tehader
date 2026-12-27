@@ -965,6 +965,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       saveCosts: function (v) { lsSet('salads.costs', v); return Promise.resolve(); },
       getMenu: function () { return Promise.resolve(lsGet('salads.menu', null)); },
       saveMenu: function (v) { lsSet('salads.menu', v); return Promise.resolve(); },
+      savePrices: function () { return Promise.resolve(); },
       getBom: function () { return Promise.resolve(lsGet('salads.bom', null)); },
       saveBom: function (v) { lsSet('salads.bom', v); return Promise.resolve(); },
       savePnSet: function (v) { lsSet('salads.pnset', v); return Promise.resolve(); },
@@ -1013,6 +1014,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         saveCosts: function (v) { return ST.doc('costs').set(JSON.parse(JSON.stringify(v))); },
         getMenu: function () { return ST.doc('menu').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
         saveMenu: function (v) { return ST.doc('menu').set(JSON.parse(JSON.stringify(v))); },
+        savePrices: function (tb) { return ST.doc('prices').set({ t: tb, ts: firebase.firestore.FieldValue.serverTimestamp() }); },
         getBom: function () { return ST.doc('bom').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
         saveBom: function (v) { return ST.doc('bom').set(v); },
         getPnSet: function () { return ST.doc('pantry').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
@@ -1042,7 +1044,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs163';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs164';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1069,8 +1071,25 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       if (pv && pv.length) { if (isFinite(Number(pv[0]))) a = Number(pv[0]); if (pv.length > 1 && isFinite(Number(pv[1])) && b != null) b = Number(pv[1]); }
       it.price = a; if (it.opts && it.opts[1] && b != null) it.opts[1].d = b - a;
     }); });
+    setTimeout(syncPrices, 1500);
   }
   function menuSave() { return store.saveMenu(MENUX); }
+  // טבלת מחירים לאימות בצד השרת: כללי Firestore בודקים שמחיר כל שורה בהזמנה זהה למחיר כאן (settings/prices). נכתבת רק מהניהול.
+  var priceSig = '', priceTry = 0;
+  function priceTable() {
+    var tb = {};
+    MENU.forEach(function (c) { c.items.forEach(function (it) {
+      if (it.opts && it.opts.length) it.opts.forEach(function (o) { tb[it.name + '|' + o.n] = it.price + o.d; });
+      else tb[it.name + '|'] = it.price;
+    }); });
+    return tb;
+  }
+  function syncPrices() {
+    if (location.hash !== '#admin' || !store || !store.savePrices) return;
+    var tb = priceTable(), sig = JSON.stringify(tb);
+    if (sig === priceSig) return;
+    store.savePrices(tb).then(function () { priceSig = sig; priceTry = 0; }).catch(function () { if (++priceTry < 4) setTimeout(syncPrices, 8000); });
+  }
   function findItem(id) { for (var i = 0; i < MENU.length; i++) for (var j = 0; j < MENU[i].items.length; j++) if (MENU[i].items[j].id === id) return MENU[i].items[j]; return null; }
   function linePrice(l) { var it = findItem(l.id), p = it.price; if (l.opt != null && it.opts) { p += it.opts[l.opt].d; } return p; }
   function lines() { return Object.keys(cart).map(function (k) { return cart[k]; }).filter(function (l) { return l.qty > 0; }); }
@@ -2505,7 +2524,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v26.12-19:16 · thumbs163</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-17:30 · thumbs164</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -3200,7 +3219,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   mountSideTab();
   mountA11y();
   init.then(function (s) {
-    store = s; route(); store.getMenu().then(function (v) { if (v) { applyMenuX(v); if (location.hash !== '#admin') renderMenuKeep(); } }); setTimeout(hanukahPopup, 3000); startPromo(); mktInit();
+    store = s; setTimeout(syncPrices, 5000); route(); store.getMenu().then(function (v) { if (v) { applyMenuX(v); if (location.hash !== '#admin') renderMenuKeep(); } }); setTimeout(hanukahPopup, 3000); startPromo(); mktInit();
     if (s.mode === 'firebase' && fb && fb.auth) {
       var unsub = null;
       fb.auth.onAuthStateChanged(function (u) {
