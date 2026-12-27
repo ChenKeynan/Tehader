@@ -966,6 +966,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       getMenu: function () { return Promise.resolve(lsGet('salads.menu', null)); },
       saveMenu: function (v) { lsSet('salads.menu', v); return Promise.resolve(); },
       savePrices: function () { return Promise.resolve(); },
+      getPrices: function () { return Promise.resolve(null); },
       getBom: function () { return Promise.resolve(lsGet('salads.bom', null)); },
       saveBom: function (v) { lsSet('salads.bom', v); return Promise.resolve(); },
       savePnSet: function (v) { lsSet('salads.pnset', v); return Promise.resolve(); },
@@ -1014,6 +1015,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
         saveCosts: function (v) { return ST.doc('costs').set(JSON.parse(JSON.stringify(v))); },
         getMenu: function () { return ST.doc('menu').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
         saveMenu: function (v) { return ST.doc('menu').set(JSON.parse(JSON.stringify(v))); },
+        getPrices: function () { return ST.doc('prices').get().then(function (d) { return d.exists ? d.data().t : null; }); },
         savePrices: function (tb) { return ST.doc('prices').set({ t: tb, ts: firebase.firestore.FieldValue.serverTimestamp() }); },
         getBom: function () { return ST.doc('bom').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }); },
         saveBom: function (v) { return ST.doc('bom').set(v); },
@@ -1044,7 +1046,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs164';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs165';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -1777,8 +1779,17 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     var h = '<div style="margin:6px 0 8px;font-weight:700">לא הצלחנו לקבל את ההזמנה דרך האתר. ההזמנה שלכם לא אבדה, אפשר ללחוץ "נסה שוב" או לשלוח אותה אלינו ישירות:</div>';
     if (CONFIG.whatsapp) h += '<a class="btn alt big" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp) + '?text=' + encodeURIComponent(waText(order)) + '">שלח את ההזמנה בוואטסאפ</a>';
     if (CONFIG.phone) h += '<a class="btn ghost big" style="display:block;text-decoration:none;text-align:center" href="tel:' + esc(CONFIG.phone) + '">התקשר אלינו ' + esc(CONFIG.phone) + '</a>';
-    h += '<div style="margin-top:8px;font-size:.7rem;opacity:.6;direction:ltr;text-align:center">error: ' + esc(code) + '</div>';
+    h += '<div style="margin-top:8px;font-size:.7rem;opacity:.6;direction:ltr;text-align:center">error: ' + esc(code) + '</div><div id="pdiag" style="font-size:.7rem;opacity:.7;text-align:center;margin-top:4px"></div>';
     err.innerHTML = h;
+    // אבחון: משווה את שורות ההזמנה לטבלת המחירים שבשרת (settings/prices) ומציג מה לא תואם
+    if (/permission/i.test(code) && store.getPrices) store.getPrices().then(function (T) {
+      var m = [], d = document.getElementById('pdiag'); if (!d) return;
+      if (!T) { d.textContent = 'diag: no price table'; return; }
+      var sum = 0;
+      (order.items || []).forEach(function (l, i) { var k = l.name + '|' + l.opt; sum += l.price * l.qty; if (!(k in T)) m.push('#' + i + ' missing key [' + k + ']'); else if (T[k] !== l.price) m.push('#' + i + ' ' + k + ' table=' + T[k] + ' order=' + l.price); if (typeof l.qty !== 'number' || l.qty % 1) m.push('#' + i + ' qty=' + l.qty); });
+      if (Math.abs(sum - order.subtotal) > .011) m.push('sum ' + sum + ' != subtotal ' + order.subtotal);
+      d.textContent = 'diag: ' + (m.length ? m.join(' ; ') : 'items match table (n=' + (order.items || []).length + ', subtotal=' + order.subtotal + ', total=' + order.total + ', coupon=' + order.coupon + ')');
+    }).catch(function (x) { var d = document.getElementById('pdiag'); if (d) d.textContent = 'diag err: ' + (x && x.code); });
     try { err.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {}
   }
   function waText(o) {
@@ -2524,7 +2535,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-17:30 · thumbs164</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-18:05 · thumbs165</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
