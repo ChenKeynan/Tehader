@@ -494,6 +494,9 @@ html.a11y-links a { text-decoration: underline !important; background: #ffe74a !
 .cust .co { list-style: none; margin: 0 0 8px; padding: 0; font-size: .9rem; }
 .cust .co li { padding: 4px 0; border-top: 1px dashed var(--line); }
 .cust .co li:first-child { border-top: 0; }
+.cust .co .cday ul { list-style: disc; margin: 4px 18px 4px 0; padding: 0; }
+.cust .co .cday ul li { border: 0; padding: 1px 0; }
+.cust .co .ctot { font-weight: 800; margin-top: 2px; }
 .cust .cr { display: flex; align-items: center; gap: 2px; }
 .cust .star { width: 36px; height: 36px; padding: 4px; border: 0; background: none; cursor: pointer; }
 .cust .star svg { width: 100%; height: 100%; fill: none; stroke: #f5b301; stroke-width: 1.8; stroke-linejoin: round; }
@@ -1046,7 +1049,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs169';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs171';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -2545,7 +2548,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-20:05 · thumbs169</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v28.12-22:45 · thumbs171</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2581,6 +2584,39 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
     }).join('');
   }
   function tipsHtml() { return '<div class="tip"><div class="tiph">בשר טחון</div><p><span class="tips">צמצום פחת באפייה:</span> הפשרה איטית במקרר: להוציא את הנוזלים המיותרים כבר בשלב ההפשרה (למשל על רשת/מסננת מעל קערה) ולא בתוך המאפה עצמו.</p><p><span class="tips">סינון או ניצול הנוזלים:</span> אם מדובר במילוי לבצק/מאפה – כדאי לסנן היטב את הבשר המבושל/מאודה לפני המילוי כדי שהבצק לא יירטב ויתפרק. אם מדובר בתבנית קציצות או מאפה ביתי – הנוזלים והשומן שבתבנית הם לעיתים קרובות חלק מהטעם, ואפשר להשתמש בהם לרוטב או להשאיר אותם בתבנית אם זה מתאים למנה.</p><p><span class="tips">תכנון כמויות מראש:</span> אם את/ה צריך/ה 500 גרם בשר נטו למנה אחרי הפשרה ואפייה, כדאי לקחת בחשבון לפחות 700–800 גרם מהחבילה הקפואה כדי לא להיתקע עם כמות חסרה.</p></div><div class="tip"><div class="tiph">סוכר</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות ונמלים.</p></div><div class="tip"><div class="tiph">מלח</div><p>העבר את הסוכר מיד עם הפתיחה למיכל פלסטיק או זכוכית אטום כדי למנוע התגבשות</p></div><div class="tip"><div class="tiph">תבלינים במשקל</div><p>שמור את התבלינים בקופסאות אטומות במקום קריר וחשוך (לא מעל הכיריים/תנור), והוצא לקו העבודה רק צנצנות קטנות לשימוש יומיומי.</p></div><div class="tip"><div class="tiph">ציפוי שניצלים</div><p>שים בקערת הציפוי רק כמות מדודה לפי מספר השניצלים שבאותו סבב (כ-25–30 גרם ליחידה) והוסף מעט בהדרגה אם חסר — כך הפחת התפעולי יירד כמעט לאפס.</p></div>'; }
+  // סיכום הזמנות ללקוח לפי תאריך: כמה מכל סוג מנה (סלטים 250/500, תוספות 500/1000, עיקריות, חלות, לחמניות) וסכום כולל לכל תאריך
+  var ORDS = [];
+  function custDays(phone) {
+    var cat = {};
+    MENU.forEach(function (c) { c.items.forEach(function (it) { cat[it.name] = c.id; }); });
+    var G = [['s250', 'סלטים 250'], ['s500', 'סלטים 500'], ['d500', 'תוספות 500'], ['d1000', 'תוספות 1000'], ['mains', 'עיקריות'], ['bake', 'חלות / לחמניות'], ['other', 'אחר']];
+    var days = {}, keys = [];
+    (ORDS || []).forEach(function (o) {
+      if (phoneKey(o.phone) !== phone) return;
+      var k = dmyOnly(o.tsd); if (!days[k]) { days[k] = { d: o.tsd || 0, tot: 0, g: {} }; keys.push(k); }
+      var D = days[k]; D.tot += Number(o.total) || 0; if (o.tsd > D.d) D.d = o.tsd;
+      (o.items || []).forEach(function (i) {
+        var c = cat[i.name], opt = String(i.opt || ''), key;
+        if (/לחמני/.test(i.name)) key = 'bake';
+        else if (c === 'challah') key = 'bake';
+        else if (c === 'mains') key = 'mains';
+        else if (c === 'salads') key = /500/.test(opt) ? 's500' : 's250';
+        else if (c === 'sides') key = /ליטר|1000/.test(opt) ? 'd1000' : 'd500';
+        else key = 'other';
+        var g = D.g[key] || (D.g[key] = { n: 0, names: {}, order: [] }), q = Number(i.qty) || 0;
+        g.n += q; var nm = key === 'bake' ? (/לחמני/.test(i.name) ? 'לחמניות' : 'חלות') : i.name;
+        if (!g.names[nm]) { g.names[nm] = 0; g.order.push(nm); } g.names[nm] += q;
+      });
+    });
+    keys.sort(function (a, b) { return days[b].d - days[a].d; });
+    return keys.map(function (k) {
+      var D = days[k];
+      return '<li class="cday"><b dir="ltr">' + k + '</b><ul>' + G.filter(function (x) { return D.g[x[0]]; }).map(function (x) {
+        var g = D.g[x[0]];
+        return '<li>' + x[1] + ': <b>' + g.n + '</b> (' + g.order.map(function (n) { return x[0] === 'bake' ? esc(n) + ' ' + g.names[n] : esc(n) + (g.names[n] > 1 ? ' ×' + g.names[n] : ''); }).join(', ') + ')</li>';
+      }).join('') + '</ul><div class="ctot">סה״כ הזמנה: <b>' + money(D.tot) + '</b></div></li>';
+    }).join('');
+  }
   function customersHtml() {
     if (custErr) return '<p>אין הרשאה לקרוא או לשמור לקוחות. יש להוסיף ל-Firestore Rules כלל לאוסף <b>customers</b>.</p>';
     var lastOf = function (c) { var m = Number(c.last) || 0; (c.orders || []).forEach(function (o) { if ((o.d || 0) > m) m = o.d; }); return m; };   // תאריך ההזמנה האחרונה של הלקוח
@@ -2590,7 +2626,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       var r = Number(c.rating) || 0, ords = (c.orders || []).slice().sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
       return '<div class="cust"><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
         '<div class="ca">(' + (c.address ? esc(c.address) : 'ללא כתובת, איסוף עצמי') + ')</div>' +
-        '<ul class="co">' + ords.map(function (o) { return '<li><bdi dir="ltr">' + dmyOnly(o.d) + '</bdi> · ' + esc(o.items) + ' · <b>' + money(o.total) + '</b></li>'; }).join('') + '</ul>' +
+        '<ul class="co">' + (custDays(c.phone) || ords.map(function (o) { return '<li><bdi dir="ltr">' + dmyOnly(o.d) + '</bdi> · ' + esc(o.items) + ' · <b>' + money(o.total) + '</b></li>'; }).join('')) + '</ul>' +
         '<div class="cr" role="radiogroup" aria-label="דירוג לקוח">' + [1, 2, 3].map(function (n) { return '<button type="button" class="star' + (n <= r ? ' on' : '') + '" role="radio" aria-checked="' + (r === n) + '" data-ck="' + esc(c.phone) + '" data-rate="' + n + '" aria-label="' + RATE_T[n] + '" title="' + RATE_T[n] + '">' + STAR + '</button>'; }).join('') + '<span class="crl">' + RATE_T[r] + '</span></div>' +
         consentBox(c) + '<div class="cnote"><label for="cn-' + esc(c.phone) + '">הערת מנהל:</label><input id="cn-' + esc(c.phone) + '" type="text" maxlength="300" data-cnote="' + esc(c.phone) + '" value="' + esc(c.note || '') + '"><span class="cnmore" aria-hidden="true" title="להערה יש המשך">◀</span></div></div>';
     }).join('');
@@ -2893,7 +2929,7 @@ setTimeout(function () { var e = document.getElementById("splash"); if (!e) retu
       } else if (tab === 'promo') {
         p.innerHTML = '<h3 style="margin-top:0">הודעות מלאי / מבצע (בלשונית באתר)</h3><p style="margin:0 0 8px;color:var(--muted)">עד 5 שורות. כל שורה שאינה ריקה מוצגת בתורה. האימוג\'י נבחר אוטומטית לפי המילים בהודעה.</p>' + [0, 1, 2, 3, 4].map(function (i) { var PL = promo.lines && promo.lines.length ? promo.lines : [promo.text || '']; return '<label class="field"><span>שורה ' + (i + 1) + (i === 0 ? ' (למשל: נשארו 6 חלות להיום)' : '') + '</span><input class="ptext" type="text" maxlength="80" value="' + esc(PL[i] || '') + '"></label>'; }).join('') + '<label class="field" style="display:flex;gap:12px;align-items:center"><span style="margin:0">להציג באתר</span><span class="tg"><input id="pon" type="checkbox" role="switch"' + (promo.on ? ' checked' : '') + '><i></i></span></label><button class="btn alt" id="psave">שמור הודעות</button><div class="msg" id="pmsg"></div>';
       } else {
-        if (tab === 'customers') { p.innerHTML = customersHtml(); cnoteAll(p); }
+        if (tab === 'customers') { ORDS = orders; p.innerHTML = customersHtml(); cnoteAll(p); }
         else if (tab === 'recipes') p.innerHTML = recipesHtml();
         else if (tab === 'pantry') p.innerHTML = pantryHtml();
         else if (tab === 'bom') p.innerHTML = bomHtml();
