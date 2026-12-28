@@ -1043,7 +1043,7 @@ section.rcat .rc { text-align: right; }
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs168';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs169';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -2542,7 +2542,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-18:55 · thumbs168</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v27.12-20:05 · thumbs169</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -2567,11 +2567,12 @@ section.rcat .rc { text-align: right; }
     var list = CUSTOMERS.filter(function (c) { return c.consent || c.mktOff; });
     if (!list.length) return '<p>אין עדיין לקוחות שאישרו פרסום ודיוור. האישור ניתן רק על ידי הלקוח, בחלון שנפתח בכניסה לאתר.</p>';
     var on = list.filter(function (c) { return !c.mktOff; }).length;
-    return '<p class="custn">' + on + ' לקוחות מקבלים דיוור' + (list.length - on ? ' · ' + (list.length - on) + ' ביקשו להפסיק' : '') + '</p>' + list.map(function (c) {
+    return '<p class="custn">' + on + ' לקוחות מקבלים דיוור' + (list.length - on ? ' · ' + (list.length - on) + ' ביקשו להפסיק' : '') + (function () { var w = list.filter(function (c) { return !c.mktOff && !c.confirmed; }).length; return w ? ' · ' + w + ' ממתינים לאישור בוואטסאפ' : ''; })() + '</p><p class="meta" style="margin:0 0 8px">כל אחד יכול להזין מספר טלפון בטופס ההצטרפות, ולכן לפני שליחת דיוור ראשון מומלץ לאשר: ללחוץ "שלח הודעת אישור", ואם הלקוח משיב "כן" ללחוץ "סימון כאושר".</p>' + list.map(function (c) {
       var off = !!c.mktOff;
       return '<div class="cust"' + (c.leftNew ? ' style="border-color:#d4491a;border-width:2px"' : '') + '><h3 class="cn"><span>' + esc(c.name) + '</span><a class="cph" dir="ltr" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></h3>' +
         (c.leftNew ? '<p class="meta" style="color:#d4491a;font-weight:700;margin:2px 0 6px">🔕 הלקוח/ה הפסיק/ה לקבל דיוור. כדאי לפנות <a href="https://wa.me/972' + esc(String(c.phone).replace(/^0/, '')) + '" target="_blank" rel="noopener">וואטסאפ</a> <button type="button" class="btn ghost cbs" data-lefth="' + esc(c.phone) + '">סימון כטופל</button></p>' : '') +
         (c.email ? '<p class="cmail"><a dir="ltr" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' : '<p class="cmail" style="opacity:.6">אין מייל</p>') +
+        (off ? '' : (c.confirmed ? '<p class="meta" style="color:#2e6b2e;font-weight:700;margin:2px 0 6px">✓ אושר בוואטסאפ' + (c.confirmDate ? ' ב-' + esc(c.confirmDate) : '') + '</p>' : '<p class="meta" style="margin:2px 0 6px"><span style="color:#b25a00;font-weight:700">⏳ ממתין לאישור</span> <a href="https://wa.me/972' + esc(String(c.phone).replace(/^0/, '')) + '?text=' + encodeURIComponent('שלום ' + (c.name || '') + ', כאן תהדר. התקבלה בקשה להצטרפות לרשימת הדיוור שלנו עם המספר הזה. כדי לאשר, אפשר להשיב "כן". להפסקה בכל עת, השב/י "הסר".') + '" target="_blank" rel="noopener">שלח הודעת אישור</a> <button type="button" class="btn ghost cbs" data-cconf="' + esc(c.phone) + '">סימון כאושר</button></p>')) +
         '<div class="ccons"><button type="button" class="sw' + (off ? '' : ' on') + '" role="switch" aria-checked="' + (!off) + '" data-moff="' + esc(c.phone) + '" aria-label="דיוור פעיל"' + (off ? ' disabled title="רק הלקוח יכול לאשר שוב"' : '') + '><i></i></button><span>' + (off ? 'דיוור כבוי' : 'דיוור פעיל') + '</span>' +
         '<span class="mdt"><span>הצטרפות:</span><b class="mdd">' + (c.consentTs ? new Date(c.consentTs).toLocaleDateString('he-IL') : '-') + '</b><span>עזיבה:</span><b class="mdd">' + (off && c.mktOffDate ? new Date(c.mktOffDate).toLocaleDateString('he-IL') : '-') + '</b></span></div></div>';
     }).join('');
@@ -3056,6 +3057,8 @@ section.rcat .rc { text-align: right; }
       if (menuClick(e)) return;
       var ccb = e.target.closest('[data-cookcopy]');
       if (ccb) { try { navigator.clipboard.writeText(cookTxt); ccb.textContent = 'הועתק ✓'; setTimeout(function () { ccb.textContent = '📋 העתק רשימה'; }, 1500); } catch (x) { alert('ההעתקה נכשלה'); } return; }
+      var cf = e.target.closest('[data-cconf]');
+      if (cf) { var fc = CUSTOMERS.filter(function (x) { return x.phone === cf.dataset.cconf; })[0]; if (fc) { fc.confirmed = true; fc.confirmDate = todayIso(); paint(); store.saveCustomer({ phone: fc.phone, confirmed: true, confirmDate: fc.confirmDate }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var lh = e.target.closest('[data-lefth]');
       if (lh) { var lc = CUSTOMERS.filter(function (x) { return x.phone === lh.dataset.lefth; })[0]; if (lc) { lc.leftNew = false; lc.leftHandled = true; paint(); store.saveCustomer({ phone: lc.phone, leftNew: false, leftHandled: true }).catch(function () { alert('השמירה נכשלה'); }); } return; }
       var mo = e.target.closest('[data-moff]');
