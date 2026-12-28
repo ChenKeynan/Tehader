@@ -986,6 +986,8 @@ section.rcat .rc { text-align: right; }
       watchCustomers: function (cb) { cb(lsGet('salads.customers', [])); },
       saveSignup: function (u) { var a = lsGet('salads.signups', []).filter(function (x) { return x.phone !== u.phone; }); a.push(Object.assign({ ts: Date.now() }, u)); lsSet('salads.signups', a); return Promise.resolve(); }, watchSignups: function (cb) { cb(lsGet('salads.signups', [])); },
       saveUnsub: function (u) { var a = lsGet('salads.unsubs', []).filter(function (x) { return x.phone !== u.phone; }); a.push(u); lsSet('salads.unsubs', a); return Promise.resolve(); }, watchUnsubs: function (cb) { cb(lsGet('salads.unsubs', [])); },
+      deleteSignup: function (ph) { lsSet('salads.signups', lsGet('salads.signups', []).filter(function (x) { return x.phone !== ph; })); return Promise.resolve(); },
+      deleteUnsub: function (ph) { lsSet('salads.unsubs', lsGet('salads.unsubs', []).filter(function (x) { return x.phone !== ph; })); return Promise.resolve(); },
       deleteCustomer: function (ph) { lsSet('salads.customers', lsGet('salads.customers', []).filter(function (x) { return x.phone !== ph; })); return Promise.resolve(); },
       saveCustomer: function (c) { var a = lsGet('salads.customers', []), i = -1; a.forEach(function (x, j) { if (x.phone === c.phone) i = j; }); if (i >= 0) a[i] = Object.assign({}, a[i], c); else a.push(c); lsSet('salads.customers', a); return Promise.resolve(); },
       deleteCoupon: function (code) { lsSet('salads.coupons', lsGet('salads.coupons', DEMO_COUPONS).filter(function (x) { return x.code !== code; })); return Promise.resolve(); }
@@ -1034,6 +1036,8 @@ section.rcat .rc { text-align: right; }
         watchSignups: function (cb) { SG.onSnapshot(function (s) { cb(s.docs.map(function (d) { var x = d.data(); x.phone = d.id; x.ts = x.ts && x.ts.toMillis ? x.ts.toMillis() : Date.now(); return x; })); }, function () { cb([]); }); },
         saveUnsub: function (u) { return UN.doc(u.phone).set({ phone: u.phone, name: u.name, ts: firebase.firestore.FieldValue.serverTimestamp() }); },
         watchUnsubs: function (cb) { UN.onSnapshot(function (s) { cb(s.docs.map(function (d) { var x = d.data(); x.phone = d.id; x.ts = x.ts && x.ts.toMillis ? x.ts.toMillis() : Date.now(); return x; })); }, function () { cb([]); }); },
+        deleteSignup: function (ph) { return SG.doc(ph).delete(); },
+        deleteUnsub: function (ph) { return UN.doc(ph).delete(); },
         deleteCustomer: function (ph) { return CU.doc(ph).delete(); },
         saveCustomer: function (c) { return CU.doc(c.phone).set(JSON.parse(JSON.stringify(c)), { merge: true }); },
         deleteCoupon: function (code) { return C.doc(code).delete(); }
@@ -1048,7 +1052,7 @@ section.rcat .rc { text-align: right; }
   var applied = null;      // coupon object
   // ---- תפריט דינמי: מנות שנוספו מהאדמין (settings/menu) + הסתרת מנות. הרשימה הקבועה למעלה נשארת כברירת מחדל. ----
   var MENUX = { items: [], hide: [] };
-  var IMG_V = 'thumbs172';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
+  var IMG_V = 'thumbs173';   // מספר גרסה: מכריח את הדפדפן להוריד תמונות מנה מחדש אחרי כל עדכון
   function imgV(s) { s = String(s || ''); return (!s || /^(https?:|data:)/.test(s) || s.indexOf('?') > -1) ? s : s + '?v=' + IMG_V; }
   // תמונות המנות: קודם השם שהועלה ל-GitHub (תעתיק), ואם חסר - השם הישן
   (function () {
@@ -2547,7 +2551,7 @@ section.rcat .rc { text-align: right; }
   function mnSyncSet(id, s) { mnSync[id] = s; var el = document.querySelector('[data-mnsy="' + id + '"]'); if (el) { el.innerHTML = mnSyncIco(id); el.setAttribute('aria-label', s === 'busy' ? 'שומר מחיר' : s === 'ok' ? 'המחיר נשמר' : ''); } }
   var MN_CATS = [['salads', 'סלטים'], ['sides', 'תוספות'], ['mains', 'עיקריות'], ['challah', 'חלות']];
   function menuHtml() {
-    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v28.12-22:58 · thumbs172</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
+    var h = '<p class="meta" dir="ltr" style="text-align:center;margin:0 0 6px">code v28.12-23:12 · thumbs173</p><div class="rc"><div class="tiph">מנה חדשה</div><div class="grid2">' +
       '<label class="field"><span>קטגוריה</span><select id="mncat">' + MN_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>שם המנה</span><input id="mnname" type="text" maxlength="40"></label>' +
       '<label class="field"><span>מחיר ראשון ₪</span><input id="mnp1" type="number" min="0" step="any" inputmode="decimal"></label>' +
@@ -3099,8 +3103,12 @@ section.rcat .rc { text-align: right; }
       if (dc) {
         var dcc = CUSTOMERS.filter(function (x) { return x.phone === dc.dataset.delcust; })[0], dnm = (dcc && dcc.name) || dc.dataset.delcust;
         if (!confirm('למחוק את הלקוח ' + dnm + ' מהרשימה?\nההזמנות שלו לא נמחקות, ואם יש לו הזמנות הוא יחזור אוטומטית.' + (dcc && (dcc.consent || dcc.mktOff) ? '\nשים לב: יימחק גם רישום ההסכמה או ההפסקה של הדיוור.' : ''))) return;
-        CUSTOMERS = CUSTOMERS.filter(function (x) { return x.phone !== dc.dataset.delcust; }); paint();
-        store.deleteCustomer(dc.dataset.delcust).catch(function () { alert('המחיקה נכשלה'); });
+        var dph = dc.dataset.delcust;
+        CUSTOMERS = CUSTOMERS.filter(function (x) { return x.phone !== dph; });
+        SIGNUPS = SIGNUPS.filter(function (x) { return x.phone !== dph; }); UNSUBS = UNSUBS.filter(function (x) { return x.phone !== dph; });   // אחרת ההצטרפות/הפסקת הדיוור ימזגו אותו חזרה
+        paint();
+        store.deleteCustomer(dph).catch(function () { alert('המחיקה נכשלה'); });
+        store.deleteSignup(dph).catch(function () {}); store.deleteUnsub(dph).catch(function () {});
         return;
       }
       var cf = e.target.closest('[data-cconf]');
